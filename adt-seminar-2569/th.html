@@ -549,6 +549,11 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
 #a1r .cap{background:var(--tealSoft);border-color:#9FD3E0;color:#0B3B47}
 #a1r .cap .ico{color:var(--teal)}
 
+/* checklists instead of scores */
+#a1r .chk,#rub .chk{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:14px}
+#a1r .chk li,#rub .chk li{display:flex;gap:14px;align-items:flex-start;font-size:26px;line-height:1.38;color:var(--ink2);font-weight:600}
+#a1r .chk .ico,#rub .chk .ico{width:34px;height:34px;flex:none;margin-top:2px}
+#a1r .chk .ico{color:var(--teal)} #rub .chk .ico{color:var(--dtt)}
 /* click-to-build steps */
 .slide.steps .a{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:0s!important}
 .slide.steps .a.on{opacity:1;transform:none}
@@ -659,7 +664,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
     <div class="st card a d2" style="--c:var(--dtt);--cs:var(--dttSoft)"><div class="no">01</div><h3>Dean's Briefing</h3><div class="en">Briefing</div><p>อะไรเปลี่ยนไป และทำไมสำนักวิชาต้องเปลี่ยนตาม</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~30 นาที</span></div>
     <div class="st card a d3" style="--c:var(--violet);--cs:var(--violetSoft)"><div class="no">02</div><h3>ท้าทายสิ่งเดิม</h3><div class="en">Status Quo</div><p>AI กับพฤติกรรมการเรียน และบทบาทอาจารย์ที่ต้องถามใหม่</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~20 นาที</span></div>
     <div class="st card a d4" style="--c:var(--teal);--cs:var(--tealSoft)"><div class="no">03</div><h3>Program Exchange</h3><div class="en">กิจกรรม 1</div><p>หลักสูตรละ <b>1 โครงการกิจกรรมเสริมหลักสูตร</b> เพื่อนักศึกษา</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~75 นาที</span></div>
-    <div class="st card a d5" style="--c:var(--amber);--cs:var(--amberSoft)"><div class="no">04</div><h3>Initiative Lab</h3><div class="en">กิจกรรม 2</div><p>คณะทำงานละ <b>1 โครงการที่ต้องใช้งบ</b> แล้ว pitch + โหวต</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~120 นาที</span></div>
+    <div class="st card a d5" style="--c:var(--amber);--cs:var(--amberSoft)"><div class="no">04</div><h3>Initiative Lab</h3><div class="en">กิจกรรม 2</div><p>คณะทำงานละ <b>1 โครงการที่ต้องใช้งบ</b> แล้ว pitch</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~120 นาที</span></div>
   </div>
   <div class="q a d7"><small>คำถามตั้งต้นของวันนี้</small>ถ้าเราวัดความสำเร็จจาก “บัณฑิตที่ได้งาน” แทน “บัณฑิตที่จบ” สิ่งที่เราทำทุกวัน ต้องเปลี่ยนอะไรบ้าง?</div>
   <div class="foot"><span class="src">เวลาเป็นค่าประมาณ ปรับตามกำหนดการจริงของวันสัมมนา</span><span class="pg"><b>2</b> / 22</span></div>
@@ -869,16 +874,16 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
   <div class="grid">
     <div class="lb a d2">กลไก ARIC<small>ทุก 4 เดือน · ปีละ 3 รอบ</small></div>
     <div class="stg s1 a d2"><h3>SPARK<span>1 เดือน</span></h3><p>แฮกกาธอนจากโจทย์จริงของโรงพยาบาล เทศบาล SME และอุตสาหกรรม คัดเหลือ 3 ทีม</p></div>
-    <div class="stg s2 a d2"><h3>FORGE<span>2 เดือน</span></h3><p>สร้าง MVP และทดสอบกับผู้ใช้จริง ทุนทีมละ ฿100,000 + ที่ปรึกษาอุตสาหกรรม</p></div>
+    <div class="stg s2 a d2"><h3>FORGE<span>2 เดือน</span></h3><p>สร้าง MVP และทดสอบกับผู้ใช้จริง สนับสนุนแบบ in-kind: resources pool · การตลาด · เครื่องมือ + ที่ปรึกษาอุตสาหกรรม</p></div>
     <div class="stg s3 last a d2"><h3>LAUNCH<span>1 เดือน</span></h3><p>ออกบูธงานระดับประเทศ (SITE, Techsauce) พบลูกค้าและนักลงทุน</p></div>
     <div></div><div class="loop a d3"><span>↺ ลูกค้าที่พบในงาน Launch กลายเป็นโจทย์ของรอบถัดไป</span></div>
     <div class="lb a d4">นักศึกษา</div>
-    <div class="cell a d4"><b>ปี 1–2</b> ร่วมทีมแฮกกาธอน</div><div class="cell a d4"><b>ปี 3</b> เป็นนักพัฒนาในทีม มีค่าตอบแทน (฿40,000/รอบ)</div><div class="cell a d4"><b>ปี 4</b> capstone หรือเป็นผู้ก่อตั้ง → ได้งาน หรือมีบริษัทของตัวเอง</div>
+    <div class="cell a d4"><b>ปี 1–2</b> ร่วมทีมแฮกกาธอน</div><div class="cell a d4"><b>ปี 3</b> เป็นนักพัฒนาในทีม ได้ผลงานจริง ใช้เครื่องมือของศูนย์</div><div class="cell a d4"><b>ปี 4</b> capstone หรือเป็นผู้ก่อตั้ง → ได้งาน หรือมีบริษัทของตัวเอง</div>
     <div class="lb lec a d5">อาจารย์<small>บทบาทสำคัญ</small></div>
-    <div class="cell lec a d5"><b>นำ</b>โจทย์เข้ามา โค้ชทีม เป็นกรรมการ</div><div class="cell lec a d5"><b>เป็นที่ปรึกษา</b>ทีม: ค่าตอบแทนรายรอบ + หุ้นในส่วนของที่ปรึกษา</div><div class="cell lec a d5"><b>เปิดประตู</b>สู่ลูกค้า นักลงทุน และนายจ้าง</div>
+    <div class="cell lec a d5"><b>นำ</b>โจทย์เข้ามา โค้ชทีม เป็นกรรมการ</div><div class="cell lec a d5"><b>เป็นที่ปรึกษา</b>ทีม และมีส่วนในหุ้นของที่ปรึกษา</div><div class="cell lec a d5"><b>เปิดประตู</b>สู่ลูกค้า นักลงทุน และนายจ้าง</div>
   </div>
   <div class="take a d6"><svg class="ico"><use href="#i-target"/></svg><span>วัดผลที่ <b>ผู้ใช้จริง ลูกค้าที่จ่ายเงิน และบัณฑิตที่ได้งานหรือตั้งบริษัท</b> ไม่ใช่จำนวนบรรทัดโค้ด</span></div>
-  <div class="foot"><span class="src">แผนแนวคิด ARIC ศูนย์สร้างนวัตกรรม AI และหุ่นยนต์ (สำนักวิชา ADT มิ.ย. 2569): ปีละ 3 รอบ ทุนทีมละ ฿100,000 (ที่ปรึกษา 50,000 · นักพัฒนา 40,000 · วัสดุ 10,000) · บทบาทนักศึกษาและอาจารย์เป็นข้อเสนอของคณบดีเพื่อหารือ</span><span class="pg"><b>11</b> / 22</span></div>
+  <div class="foot"><span class="src">แผนแนวคิด ARIC ศูนย์สร้างนวัตกรรม AI และหุ่นยนต์ (สำนักวิชา ADT มิ.ย. 2569): ปีละ 3 รอบ การสนับสนุนช่วง Forge เป็นแบบ in-kind (resources pool · การตลาด · เครื่องมือ) ไม่มีค่าตอบแทนเป็นเงิน · บทบาทนักศึกษาและอาจารย์เป็นข้อเสนอของคณบดีเพื่อหารือ</span><span class="pg"><b>11</b> / 22</span></div>
 </section>
 
 <section class="slide" id="eq">
@@ -896,7 +901,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
   </div>
   <div class="gh a d4">ทุกทีมที่ผ่านการคัดเลือกได้รับ<span>ทุกรอบ 4 เดือน</span></div>
   <div class="gets">
-    <div class="gt card a d4" style="--c:#9E1B1F;--cs:#FBE3DC"><div class="bub"><svg class="ico"><use href="#i-coins"/></svg></div><b>฿100,000</b><p>ทุนสร้าง MVP ต่อทีม</p></div>
+    <div class="gt card a d4" style="--c:#9E1B1F;--cs:#FBE3DC"><div class="bub"><svg class="ico"><use href="#i-layers"/></svg></div><b>Resources pool</b><p>วัสดุ อุปกรณ์ และพื้นที่แล็บที่ทุกทีมใช้ร่วมกัน</p></div>
     <div class="gt card a d4" style="--c:#A87A2C;--cs:#FFF2D4"><div class="bub"><svg class="ico"><use href="#i-handshake"/></svg></div><b>ที่ปรึกษาอุตสาหกรรม</b><p>ประกบทีมจากไอเดียสู่ผู้ใช้ที่จ่ายเงิน</p></div>
     <div class="gt card a d4" style="--c:#9E1B1F;--cs:#FBE3DC"><div class="bub"><svg class="ico"><use href="#i-ai"/></svg></div><b>DGX + AI coding agent</b><p>เครื่องมือและพลังประมวลผลจากส่วนกลาง</p></div>
     <div class="gt card a d5" style="--c:#A87A2C;--cs:#FFF2D4"><div class="bub"><svg class="ico"><use href="#i-users"/></svg></div><b>Tech PM ประกบ</b><p>ดูแลทีมรายวันตลอดรอบ</p></div>
@@ -1022,16 +1027,12 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
 <section class="slide" id="a1r">
   <div class="part a"><span class="">Dean's Briefing</span><span class="">ท้าทายสิ่งเดิม</span><span class="on">Workshop</span></div>
   <div class="pad">
-    <span class="kicker a" style="background:var(--tealSoft);color:var(--teal)">กิจกรรม 1 · การคัดเลือก</span>
+    <span class="kicker a" style="background:var(--tealSoft);color:var(--teal)">กิจกรรม 1 · แนวทาง</span>
     <h1 class="t a d1">โครงการเพื่อนักศึกษาที่ดี <em>หน้าตาเป็นอย่างไร</em></h1>
   </div>
-  <div class="rb card a d2"><h4>เกณฑ์ให้คะแนน (100)</h4>
-    <div class="cr"><span class="l">ปิดช่องว่างความพร้อมทำงานที่เห็นใน Card ได้จริง</span><span class="v">30</span><div class="bar"><i class="growy" style="width:100%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">นักศึกษาได้ผลงานจริงที่โชว์นายจ้างได้</span><span class="v">25</span><div class="bar"><i class="growy" style="width:83%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">เข้าถึงนักศึกษาได้มาก ต่อปีและข้ามชั้นปี</span><span class="v">15</span><div class="bar"><i class="growy" style="width:50%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">มีพันธมิตร: บริษัท ศิษย์เก่า หลักสูตรอื่น</span><span class="v">15</span><div class="bar"><i class="growy" style="width:50%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">ใช้งบน้อย เริ่มได้ภาคการศึกษาหน้า</span><span class="v">15</span><div class="bar"><i class="growy" style="width:50%;transform-origin:left;"></i></div></div>
-    <div class="vote">ทุกคนได้ 3 ดาว โหวตโครงการของหลักสูตรอื่น · คณะกรรมการบริหารให้คะแนนตามเกณฑ์</div></div>
+  <div class="rb card a d2"><h4>โครงการที่ดีควรมี</h4>
+    <ul class="chk"><li><svg class="ico"><use href="#i-check"/></svg><span>ปิดช่องว่างความพร้อมทำงานที่เห็นใน Card ได้จริง</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>นักศึกษาได้ผลงานจริงที่โชว์นายจ้างได้</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>เข้าถึงนักศึกษาได้มาก ต่อปีและข้ามชั้นปี</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>มีพันธมิตร: บริษัท ศิษย์เก่า หลักสูตรอื่น</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>ใช้งบน้อย เริ่มได้ภาคการศึกษาหน้า</span></li></ul>
+    <div class="vote">ทุกหลักสูตรเล่าโครงการ 1 นาที คนอื่นเติมข้อเสนอแนะคนละ 1 ข้อบนโพสต์อิท</div></div>
   <div class="seeds a d3"><h4>ไอเดียตั้งต้น<span>ตัวอย่างจุดประกาย ไม่บังคับ</span></h4>
     <div class="sd">
       <div class="s card" style="--c:var(--dtt)"><h5><small>CE</small>Robotics &amp; Edge-AI Build Club</h5><p>สร้างหุ่นยนต์แก้โจทย์จริง ทีมเด่นต่อยอดใน ARIC Spark hackathon</p></div>
@@ -1042,7 +1043,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
       <div class="s card" style="--c:var(--amber)"><h5><small>บัณฑิตศึกษา</small>Research-to-Demo Mentors</h5><p>นักศึกษา ป.โท–เอก เป็นพี่เลี้ยงทีม ป.ตรี เปลี่ยนงานวิจัยเป็นต้นแบบ</p></div>
     </div></div>
   <div class="cap a d5"><svg class="ico"><use href="#i-coins"/></svg><span><b>กรอบงบประมาณต่อโครงการของหลักสูตร:</b> ______________ บาท <span style="color:var(--muted)">(คณบดีแจ้งในวันสัมมนา)</span></span></div>
-  <div class="foot"><span class="src">ไอเดียตั้งต้นเป็นเพียงตัวอย่าง แต่ละหลักสูตรเลือกโครงการเอง · น้ำหนักเกณฑ์ปรับได้ในวันสัมมนา</span><span class="pg"><b>19</b> / 22</span></div>
+  <div class="foot"><span class="src">ไอเดียตั้งต้นเป็นเพียงตัวอย่าง แต่ละหลักสูตรเลือกโครงการเอง</span><span class="pg"><b>19</b> / 22</span></div>
 </section>
 
 <section class="slide" id="a2">
@@ -1058,7 +1059,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
       <div><span class="n">1</span>เลือกปัญหาจาก Program Card<span class="m">20 นาที</span></div>
       <div><span class="n">2</span>ออกแบบด้วย Initiative Canvas<span class="m">40 นาที</span></div>
       <div><span class="n">3</span>ทำงบประมาณ + KPI<span class="m">20 นาที</span></div>
-      <div><span class="n">4</span>Pitch ทีมละ 3 นาที + โหวต<span class="m">40 นาที</span></div>
+      <div><span class="n">4</span>Pitch ทีมละ 3 นาที + ข้อเสนอแนะ<span class="m">40 นาที</span></div>
     </div>
   </div>
   <div class="cv card a d3">
@@ -1079,16 +1080,12 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
 <section class="slide" id="rub">
   <div class="part a"><span class="">Dean's Briefing</span><span class="">ท้าทายสิ่งเดิม</span><span class="on">Workshop</span></div>
   <div class="pad">
-    <span class="kicker a" style="background:var(--amberSoft);color:var(--amber)">กิจกรรม 2 · การคัดเลือก</span>
-    <h1 class="t a d1">เกณฑ์คัดเลือก และ<em>ไอเดียตั้งต้น</em></h1>
+    <span class="kicker a" style="background:var(--amberSoft);color:var(--amber)">กิจกรรม 2 · แนวทาง</span>
+    <h1 class="t a d1">โครงการที่ดีควรมีอะไร <em>และไอเดียตั้งต้น</em></h1>
   </div>
-  <div class="rb card a d2"><h4>เกณฑ์ให้คะแนน (100)</h4>
-    <div class="cr"><span class="l">ผลต่อการได้งานของบัณฑิต หรือการเปลี่ยนบทบาทอาจารย์</span><span class="v">35</span><div class="bar"><i class="growy" style="width:100%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">วัดผลได้จริง มี KPI ผลลัพธ์</span><span class="v">20</span><div class="bar"><i class="growy" style="width:57%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">คุ้มค่างบ (ผลลัพธ์ต่อบาท)</span><span class="v">20</span><div class="bar"><i class="growy" style="width:57%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">ทำได้จริงภายใน 1 ปี</span><span class="v">15</span><div class="bar"><i class="growy" style="width:43%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">ข้ามหลักสูตร หรือมีพันธมิตรร่วม</span><span class="v">10</span><div class="bar"><i class="growy" style="width:29%;transform-origin:left;"></i></div></div>
-    <div class="vote">ทุกคนได้ 3 ดาว โหวตโครงการที่ไม่ใช่ของทีมตัวเอง · คณะกรรมการบริหารให้คะแนนตามเกณฑ์</div></div>
+  <div class="rb card a d2"><h4>โครงการที่ดีควรมี</h4>
+    <ul class="chk"><li><svg class="ico"><use href="#i-check"/></svg><span>ช่วยให้บัณฑิตได้งาน หรือช่วยให้อาจารย์เปลี่ยนบทบาท</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>วัดผลได้จริง มี KPI ผลลัพธ์</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>คุ้มค่างบ</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>ทำได้จริงภายใน 1 ปี</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>ข้ามหลักสูตร หรือมีพันธมิตรร่วม</span></li></ul>
+    <div class="vote">ทุกทีม pitch 3 นาที คนอื่นให้ข้อเสนอแนะโครงการละ 1 ข้อ</div></div>
   <div class="seeds a d3"><h4>ไอเดียตั้งต้น<span>ตัวอย่างจุดประกาย ไม่บังคับ</span></h4>
     <div class="sd">
       <div class="s card" style="--c:var(--dtt)"><h5>นำร่อง ARIC 1 รอบ</h5><p>Spark → Forge → Launch 4 เดือน 3 ทีม โจทย์จริง นักศึกษาเป็นนักพัฒนา</p></div>
@@ -1099,7 +1096,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
       <div class="s card" style="--c:var(--pink)"><h5>Lecturer AI Sprint</h5><p>อาจารย์ทุกคนออกแบบ 1 วิชาใหม่ แบบ AI-first</p></div>
     </div></div>
   <div class="cap a d5"><svg class="ico"><use href="#i-coins"/></svg><span><b>กรอบงบประมาณต่อโครงการของคณะทำงาน:</b> ______________ บาท <span style="color:var(--muted)">(คณบดีแจ้งในวันสัมมนา)</span></span></div>
-  <div class="foot"><span class="src">น้ำหนักเกณฑ์เป็นข้อเสนอ ปรับได้ในวันสัมมนา</span><span class="pg"><b>21</b> / 22</span></div>
+  <div class="foot"><span class="src">ไอเดียตั้งต้นเป็นเพียงตัวอย่าง แต่ละคณะทำงานเลือกโครงการเอง</span><span class="pg"><b>21</b> / 22</span></div>
 </section>
 
 <section class="slide" id="end">
@@ -1108,7 +1105,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
     <h1 class="t a d1">จากไอเดีย สู่โครงการที่เดินได้จริง</h1>
   </div>
   <div class="tl">
-    <div class="p a d2"><div class="dot">1</div><div class="w">วันนี้</div><h4>ได้ร่างโครงการ 12 เรื่อง</h4><p>หลักสูตร 6 + คณะทำงาน 6 พร้อมคะแนนและโหวต</p></div>
+    <div class="p a d2"><div class="dot">1</div><div class="w">วันนี้</div><h4>ได้ร่างโครงการ 12 เรื่อง</h4><p>จากหลักสูตร 6 และคณะทำงาน 6</p></div>
     <div class="p a d3"><div class="dot">2</div><div class="w">ภายใน 2 สัปดาห์</div><h4>ทำข้อเสนอโครงการ + คำของบฉบับเต็ม</h4><p>หลักสูตรและคณะทำงานเจ้าของโครงการ</p></div>
     <div class="p a d4"><div class="dot">3</div><div class="w">ประชุมถัดไป</div><h4>เสนอคณะกรรมการประจำสำนักวิชา</h4><p>พิจารณารับรอง</p></div>
     <div class="p a d5"><div class="dot">4</div><div class="w">ตลอดปี</div><h4>เริ่มดำเนินการ + ติดตามรายไตรมาส</h4><p>รายงานผล KPI ผลลัพธ์</p></div>

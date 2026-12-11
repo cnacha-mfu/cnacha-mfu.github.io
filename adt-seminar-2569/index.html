@@ -549,6 +549,11 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
 #a1r .cap{background:var(--tealSoft);border-color:#9FD3E0;color:#0B3B47}
 #a1r .cap .ico{color:var(--teal)}
 
+/* checklists instead of scores */
+#a1r .chk,#rub .chk{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:14px}
+#a1r .chk li,#rub .chk li{display:flex;gap:14px;align-items:flex-start;font-size:26px;line-height:1.38;color:var(--ink2);font-weight:600}
+#a1r .chk .ico,#rub .chk .ico{width:34px;height:34px;flex:none;margin-top:2px}
+#a1r .chk .ico{color:var(--teal)} #rub .chk .ico{color:var(--dtt)}
 /* click-to-build steps */
 .slide.steps .a{opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:0s!important}
 .slide.steps .a.on{opacity:1;transform:none}
@@ -659,7 +664,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
     <div class="st card a d2" style="--c:var(--dtt);--cs:var(--dttSoft)"><div class="no">01</div><h3>Dean's Briefing</h3><div class="en">Briefing</div><p>What has changed, and why our school must change too</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~30 min</span></div>
     <div class="st card a d3" style="--c:var(--violet);--cs:var(--violetSoft)"><div class="no">02</div><h3>Challenge the Status Quo</h3><div class="en">Rethink</div><p>AI and learning behaviour; the changing role of lecturers</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~20 min</span></div>
     <div class="st card a d4" style="--c:var(--teal);--cs:var(--tealSoft)"><div class="no">03</div><h3>Program Exchange</h3><div class="en">Workshop 1</div><p>Each program designs <b>1 extra-curricular project</b> for its students</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~75 min</span></div>
-    <div class="st card a d5" style="--c:var(--amber);--cs:var(--amberSoft)"><div class="no">04</div><h3>Initiative Lab</h3><div class="en">Workshop 2</div><p>Each working team designs <b>1 funded project</b>, then pitch and vote</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~120 min</span></div>
+    <div class="st card a d5" style="--c:var(--amber);--cs:var(--amberSoft)"><div class="no">04</div><h3>Initiative Lab</h3><div class="en">Workshop 2</div><p>Each working team designs <b>1 funded project</b> and pitches it</p><span class="tm"><svg class="ico"><use href="#i-clock"/></svg>~120 min</span></div>
   </div>
   <div class="q a d7"><small>Today's question</small>If we measured success by “graduates who get jobs” instead of “graduates who finish”, what would we do differently every day?</div>
   <div class="foot"><span class="src">Times are approximate; adjust to the actual seminar schedule</span><span class="pg"><b>2</b> / 22</span></div>
@@ -869,16 +874,16 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
   <div class="grid">
     <div class="lb a d2">ARIC engine<small>every 4 months · 3 rounds a year</small></div>
     <div class="stg s1 a d2"><h3>SPARK<span>1 month</span></h3><p>Hackathon on real problems from hospitals, municipalities, SMEs, industry · 3 teams selected</p></div>
-    <div class="stg s2 a d2"><h3>FORGE<span>2 months</span></h3><p>Build an MVP and test it with real users · ฿100k per team + an industry advisor</p></div>
+    <div class="stg s2 a d2"><h3>FORGE<span>2 months</span></h3><p>Build an MVP and test it with real users · in-kind support: resources pool, marketing, tools + an industry advisor</p></div>
     <div class="stg s3 last a d2"><h3>LAUNCH<span>1 month</span></h3><p>Exhibit at national events (SITE, Techsauce) · meet customers and investors</p></div>
     <div></div><div class="loop a d3"><span>↺ customers met at Launch become the next round’s problems</span></div>
     <div class="lb a d4">Students</div>
-    <div class="cell a d4"><b>Years 1–2</b> join hackathon teams</div><div class="cell a d4"><b>Year 3</b> paid developer on a team (฿40k per round)</div><div class="cell a d4"><b>Year 4</b> capstone or founder → job offer or own company</div>
+    <div class="cell a d4"><b>Years 1–2</b> join hackathon teams</div><div class="cell a d4"><b>Year 3</b> developer on a team: real portfolio, with the center’s tools</div><div class="cell a d4"><b>Year 4</b> capstone or founder → job offer or own company</div>
     <div class="lb lec a d5">Lecturers<small>the key role</small></div>
-    <div class="cell lec a d5"><b>Bring</b> problems, coach teams, judge</div><div class="cell lec a d5"><b>Advise</b> a team: paid per round + a share of the advisor pool</div><div class="cell lec a d5"><b>Open doors</b> to customers, investors, employers</div>
+    <div class="cell lec a d5"><b>Bring</b> problems, coach teams, judge</div><div class="cell lec a d5"><b>Advise</b> a team and share in the advisor pool</div><div class="cell lec a d5"><b>Open doors</b> to customers, investors, employers</div>
   </div>
   <div class="take a d6"><svg class="ico"><use href="#i-target"/></svg><span>Success = <b>real users, paying customers, graduates hired or founding companies</b>, not lines of code</span></div>
-  <div class="foot"><span class="src">ARIC concept plan (AI &amp; Robotics Innovation Center, ADT, Jun 2026): 3 rounds a year, each team ฿100k (advisor 50k · developer 40k · materials 10k) · Student and lecturer roles are the Dean&#39;s proposal for discussion</span><span class="pg"><b>11</b> / 22</span></div>
+  <div class="foot"><span class="src">ARIC concept plan (AI &amp; Robotics Innovation Center, ADT, Jun 2026): 3 rounds a year; Forge support is in kind (resources pool, marketing, tools), not cash pay · Student and lecturer roles are the Dean&#39;s proposal for discussion</span><span class="pg"><b>11</b> / 22</span></div>
 </section>
 
 <section class="slide" id="eq">
@@ -896,7 +901,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
   </div>
   <div class="gh a d4">Every selected team gets<span>each 4-month round</span></div>
   <div class="gets">
-    <div class="gt card a d4" style="--c:#9E1B1F;--cs:#FBE3DC"><div class="bub"><svg class="ico"><use href="#i-coins"/></svg></div><b>฿100,000</b><p>MVP funding per team</p></div>
+    <div class="gt card a d4" style="--c:#9E1B1F;--cs:#FBE3DC"><div class="bub"><svg class="ico"><use href="#i-layers"/></svg></div><b>Resources pool</b><p>Materials, devices and lab space shared by all teams</p></div>
     <div class="gt card a d4" style="--c:#A87A2C;--cs:#FFF2D4"><div class="bub"><svg class="ico"><use href="#i-handshake"/></svg></div><b>Industry advisor</b><p>Guides the team from idea to paying users</p></div>
     <div class="gt card a d4" style="--c:#9E1B1F;--cs:#FBE3DC"><div class="bub"><svg class="ico"><use href="#i-ai"/></svg></div><b>DGX + AI coding agents</b><p>Compute and tools from the center</p></div>
     <div class="gt card a d5" style="--c:#A87A2C;--cs:#FFF2D4"><div class="bub"><svg class="ico"><use href="#i-users"/></svg></div><b>Tech PM by your side</b><p>Daily support through the round</p></div>
@@ -1022,16 +1027,12 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
 <section class="slide" id="a1r">
   <div class="part a"><span class="">Dean's Briefing</span><span class="">Status Quo</span><span class="on">Workshops</span></div>
   <div class="pad">
-    <span class="kicker a" style="background:var(--tealSoft);color:var(--teal)">Workshop 1 · Selection</span>
+    <span class="kicker a" style="background:var(--tealSoft);color:var(--teal)">Workshop 1 · Guide</span>
     <h1 class="t a d1">What makes a good <em>student project</em></h1>
   </div>
-  <div class="rb card a d2"><h4>Scoring (100 points)</h4>
-    <div class="cr"><span class="l">Closes a real employability gap from the Card</span><span class="v">30</span><div class="bar"><i class="growy" style="width:100%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Students build real work they can show employers</span><span class="v">25</span><div class="bar"><i class="growy" style="width:83%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Reach: students per year, across year levels</span><span class="v">15</span><div class="bar"><i class="growy" style="width:50%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Partners: companies, alumni, other programs</span><span class="v">15</span><div class="bar"><i class="growy" style="width:50%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Low cost, can start next semester</span><span class="v">15</span><div class="bar"><i class="growy" style="width:50%;transform-origin:left;"></i></div></div>
-    <div class="vote">Everyone gets 3 stars to vote for other programs’ projects · the executive team scores against the criteria</div></div>
+  <div class="rb card a d2"><h4>A good project</h4>
+    <ul class="chk"><li><svg class="ico"><use href="#i-check"/></svg><span>Closes a real employability gap from the Card</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Students build real work they can show employers</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Reaches many students, across year levels</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Has partners: companies, alumni, other programs</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Low cost, can start next semester</span></li></ul>
+    <div class="vote">Every program shares its project in 1 minute; others add one suggestion on a post-it</div></div>
   <div class="seeds a d3"><h4>Starter ideas<span>sparks only, not required</span></h4>
     <div class="sd">
       <div class="s card" style="--c:var(--dtt)"><h5><small>CE</small>Robotics &amp; Edge-AI Build Club</h5><p>Build robots for real problems; best teams go to the ARIC Spark hackathon</p></div>
@@ -1042,7 +1043,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
       <div class="s card" style="--c:var(--amber)"><h5><small>Grad</small>Research-to-Demo Mentors</h5><p>Graduate students mentor undergraduate teams and turn research into demos</p></div>
     </div></div>
   <div class="cap a d5"><svg class="ico"><use href="#i-coins"/></svg><span><b>Budget per program project:</b> ______________ baht <span style="color:var(--muted)">(announced by the Dean on the day)</span></span></div>
-  <div class="foot"><span class="src">Starter ideas are examples; each program chooses its own project · Criteria weights can be adjusted on the day</span><span class="pg"><b>19</b> / 22</span></div>
+  <div class="foot"><span class="src">Starter ideas are examples; each program chooses its own project</span><span class="pg"><b>19</b> / 22</span></div>
 </section>
 
 <section class="slide" id="a2">
@@ -1058,7 +1059,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
       <div><span class="n">1</span>Pick a problem from the Program Cards<span class="m">20 min</span></div>
       <div><span class="n">2</span>Design it on the Initiative Canvas<span class="m">40 min</span></div>
       <div><span class="n">3</span>Build the budget + KPIs<span class="m">20 min</span></div>
-      <div><span class="n">4</span>Pitch, 3 min per team + vote<span class="m">40 min</span></div>
+      <div><span class="n">4</span>Pitch, 3 min per team + feedback<span class="m">40 min</span></div>
     </div>
   </div>
   <div class="cv card a d3">
@@ -1079,16 +1080,12 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
 <section class="slide" id="rub">
   <div class="part a"><span class="">Dean's Briefing</span><span class="">Status Quo</span><span class="on">Workshops</span></div>
   <div class="pad">
-    <span class="kicker a" style="background:var(--amberSoft);color:var(--amber)">Workshop 2 · Selection</span>
-    <h1 class="t a d1">Selection criteria <em>and starter ideas</em></h1>
+    <span class="kicker a" style="background:var(--amberSoft);color:var(--amber)">Workshop 2 · Guide</span>
+    <h1 class="t a d1">What a good project has, <em>and starter ideas</em></h1>
   </div>
-  <div class="rb card a d2"><h4>Scoring (100 points)</h4>
-    <div class="cr"><span class="l">Impact on graduate jobs or lecturer role change</span><span class="v">35</span><div class="bar"><i class="growy" style="width:100%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Measurable, with outcome KPIs</span><span class="v">20</span><div class="bar"><i class="growy" style="width:57%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Value for money (outcome per baht)</span><span class="v">20</span><div class="bar"><i class="growy" style="width:57%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Feasible within 1 year</span><span class="v">15</span><div class="bar"><i class="growy" style="width:43%;transform-origin:left;"></i></div></div>
-    <div class="cr"><span class="l">Cross-program or with partners</span><span class="v">10</span><div class="bar"><i class="growy" style="width:29%;transform-origin:left;"></i></div></div>
-    <div class="vote">Everyone gets 3 stars to vote for other teams' projects · the executive team scores against the criteria</div></div>
+  <div class="rb card a d2"><h4>A good project</h4>
+    <ul class="chk"><li><svg class="ico"><use href="#i-check"/></svg><span>Helps graduates get jobs or helps lecturers change roles</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Measurable, with outcome KPIs</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Good value for the budget</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Feasible within 1 year</span></li><li><svg class="ico"><use href="#i-check"/></svg><span>Cross-program or with partners</span></li></ul>
+    <div class="vote">Each team pitches in 3 minutes; others give one suggestion per project</div></div>
   <div class="seeds a d3"><h4>Starter ideas<span>sparks only, not required</span></h4>
     <div class="sd">
       <div class="s card" style="--c:var(--dtt)"><h5>Pilot one ARIC round</h5><p>Spark → Forge → Launch in 4 months: 3 teams on real problems, students as developers</p></div>
@@ -1099,7 +1096,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
       <div class="s card" style="--c:var(--pink)"><h5>Lecturer AI Sprint</h5><p>Every lecturer redesigns 1 course AI-first</p></div>
     </div></div>
   <div class="cap a d5"><svg class="ico"><use href="#i-coins"/></svg><span><b>Budget cap per team project:</b> ______________ baht <span style="color:var(--muted)">(announced by the Dean on the day)</span></span></div>
-  <div class="foot"><span class="src">Criteria weights are a proposal and can be adjusted on the day</span><span class="pg"><b>21</b> / 22</span></div>
+  <div class="foot"><span class="src">Starter ideas are examples; each working team chooses its own project</span><span class="pg"><b>21</b> / 22</span></div>
 </section>
 
 <section class="slide" id="end">
@@ -1108,7 +1105,7 @@ ul.dots li::before{content:"";width:10px;height:10px;border-radius:50%;backgroun
     <h1 class="t a d1">From ideas to initiatives that actually run</h1>
   </div>
   <div class="tl">
-    <div class="p a d2"><div class="dot">1</div><div class="w">Today</div><h4>12 project drafts</h4><p>6 program + 6 working-team projects, scored and voted</p></div>
+    <div class="p a d2"><div class="dot">1</div><div class="w">Today</div><h4>12 project drafts</h4><p>from 6 programs and 6 working teams</p></div>
     <div class="p a d3"><div class="dot">2</div><div class="w">Within 2 weeks</div><h4>Complete full proposals + budget</h4><p>by each program and team owner</p></div>
     <div class="p a d4"><div class="dot">3</div><div class="w">Next meeting</div><h4>Submit to the School Committee</h4><p>for approval</p></div>
     <div class="p a d5"><div class="dot">4</div><div class="w">All year</div><h4>Launch + quarterly tracking</h4><p>report outcome KPIs</p></div>
