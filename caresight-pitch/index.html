@@ -430,7 +430,7 @@ h2 em{font-style:normal;font-weight:600;background:linear-gradient(90deg,var(--g
 .v3 .fb{position:absolute;inset:40px;display:grid;place-items:center}
 .v3 .fb svg{width:70%;height:auto}
 .v3.ready .fb{display:none}
-.p3{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:var(--navy);font:600 17px/34px "Prompt",sans-serif;text-align:center;box-shadow:0 0 0 3px var(--or),0 6px 14px rgba(0,0,0,.35);pointer-events:none;transition:opacity .25s}
+.pin3d{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:var(--navy);font:600 17px/34px "Prompt",sans-serif;text-align:center;box-shadow:0 0 0 3px var(--or),0 6px 14px rgba(0,0,0,.35);pointer-events:none;transition:opacity .25s}
 .v3hint{position:absolute;left:28px;top:22px;display:flex;align-items:center;gap:10px;font-size:17px;color:rgba(255,255,255,.75);pointer-events:none}
 .v3hint svg{width:22px;height:22px;stroke:#ffb48f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .v3bar{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;gap:12px;padding:0 22px;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.12)}
@@ -1292,7 +1292,7 @@ body.shot .sk .bone2,body.shot .cyc .rgo{stroke-dashoffset:0}
     const api = cfg.build({ scene, root, add, M, std, renderer });
     const anchors = api.anchors.map((a, i) => {
       const el = document.createElement('span');
-      el.className = 'p3'; el.textContent = i + 1; el.setAttribute('aria-hidden', 'true');
+      el.className = 'pin3d'; el.textContent = i + 1; el.setAttribute('aria-hidden', 'true');
       host.appendChild(el);
       return { ...a, el };
     });
