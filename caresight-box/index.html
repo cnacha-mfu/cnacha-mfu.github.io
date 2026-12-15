@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareSight Hub — Product Box Design</title>
+<meta name="claude:search" content="Packaging and product concept for CareSight Hub, a premium smart-speaker-style home device with an infrared camera behind a glass clock display, fabric speaker, microphones and one large help button, for fall detection and exercise coaching for older adults. Viewers rotate a 3D model of the device and a 3D retail box, read the three-step install guide, see the unboxing tray and quick-start card, and inspect a printable dieline. Navy, ivory and champagne-gold styling with Thai copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3F; --navy2:#122a52; --night:#081630;
+  --ivory:#F7F3EC; --ivory2:#EFE8DC; --white:#fff;
+  --gold:#C2A06A; --goldd:#7A5C2E; --goldl:#E6D3AE;
+  --or:#E8613C; --ort:#B8441F;
+  --ink:#14223A; --m:#45506a; --m2:#5f6880; --ln:#e4dccd;
+  --mm:2px;
+  --W:calc(240 * var(--mm)); --H:calc(180 * var(--mm)); --D:calc(120 * var(--mm));
+  --serif:"Noto Serif Thai","Noto Sans Thai",Georgia,serif;
+  --sans:"Noto Sans Thai","Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:20px}
+body{font:18px/1.7 var(--sans);color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.en{font-family:"Inter","Noto Sans Thai",sans-serif}
+a{color:var(--goldd)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header.top{background:var(--navy);color:var(--ivory)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;font:600 21px/1.2 var(--serif)}
+.brand small{display:block;font:500 13px/1.4 var(--sans);color:var(--goldl)}
+nav.jump{display:flex;gap:6px;flex-wrap:wrap}
+nav.jump a{color:var(--ivory);text-decoration:none;font-size:16px;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid rgba(230,211,174,.3)}
+nav.jump a:hover{background:rgba(230,211,174,.12)}
+.label{font:600 15px/1.4 var(--sans);color:var(--goldd)}
+h1{font:600 clamp(36px,4.6vw,54px)/1.2 var(--serif);margin:10px 0 18px;letter-spacing:-.005em}
+h2{font:600 clamp(28px,3vw,38px)/1.25 var(--serif);margin:6px 0 12px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.4}
+p.lead{font-size:19px;color:var(--m);max-width:62ch;margin:0}
+section.block{padding:84px 0;border-bottom:1px solid var(--ln)}
+section.block.alt{background:var(--white)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center;padding:64px 0 72px}
+.hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.fact{background:var(--white);border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 var(--ln),0 10px 30px -18px rgba(11,31,63,.25)}
+.fact b{display:block;font:600 32px/1.1 var(--serif);color:var(--navy)}
+.fact span{font-size:15px;color:var(--m)}
+
+/* 3D box */
+.stage{position:relative;height:620px;perspective:1800px;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 80%, #fff 0%, var(--ivory2) 70%);border-radius:28px;cursor:grab;user-select:none;touch-action:none;overflow:hidden}
+.stage:active{cursor:grabbing}
+.shadow{position:absolute;bottom:70px;left:50%;width:520px;height:60px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(11,31,63,.3),transparent 70%);filter:blur(6px)}
+.box3d{position:relative;width:var(--W);height:var(--H);transform-style:preserve-3d;transform:scale(.82) rotateX(-14deg) rotateY(-32deg);transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.box3d.dragging{transition:none}
+.face{position:absolute;left:50%;top:50%;overflow:hidden;backface-visibility:hidden}
+.f-front,.f-back{width:var(--W);height:var(--H);margin-left:calc(var(--W) / -2);margin-top:calc(var(--H) / -2)}
+.f-left,.f-right{width:var(--D);height:var(--H);margin-left:calc(var(--D) / -2);margin-top:calc(var(--H) / -2)}
+.f-top,.f-bottom{width:var(--W);height:var(--D);margin-left:calc(var(--W) / -2);margin-top:calc(var(--D) / -2)}
+.box3d .f-front{transform:translateZ(calc(var(--D) / 2))}
+.box3d .f-back{transform:rotateY(180deg) translateZ(calc(var(--D) / 2))}
+.box3d .f-right{transform:rotateY(90deg) translateZ(calc(var(--W) / 2))}
+.box3d .f-left{transform:rotateY(-90deg) translateZ(calc(var(--W) / 2))}
+.box3d .f-top{transform:rotateX(90deg) translateZ(calc(var(--H) / 2))}
+.box3d .f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--H) / 2))}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.btns button{font:500 17px var(--sans);min-height:52px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);background:var(--white);color:var(--navy);cursor:pointer}
+.btns button:hover{border-color:var(--gold)}
+.btns button[aria-pressed="true"]{background:var(--navy);color:var(--ivory);border-color:var(--navy)}
+.btns button:focus-visible,nav.jump a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hint{text-align:center;font-size:15px;color:var(--m2);margin:10px 0 0}
+
+/* face artwork */
+.art{position:absolute;inset:0;color:var(--navy)}
+.navyface{background:radial-gradient(ellipse at 70% 30%, #183463 0%, var(--navy) 55%, var(--night) 100%);color:var(--ivory)}
+.ivoryface{background:var(--ivory)}
+.foil{position:absolute;inset:10px;border:1px solid rgba(194,160,106,.65);border-radius:4px;pointer-events:none}
+.logo-row{display:flex;align-items:center;gap:10px}
+.logo-word{font:600 24px/1 var(--serif);letter-spacing:.01em}
+.logo-word i{font-style:normal;color:var(--gold)}
+.mini{font-size:10.5px;line-height:1.5}
+.icon{width:20px;height:20px;flex:none}
+.step-n{width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 15px/30px "Inter",sans-serif;text-align:center;flex:none}
+.barcode{display:flex;align-items:flex-end;gap:1px;height:40px}
+.barcode i{display:block;background:#111;height:100%}
+
+/* dieline */
+.dieline-scroll{overflow-x:auto;padding:24px;background:var(--white);border-radius:22px;margin-top:30px;box-shadow:0 1px 0 var(--ln)}
+.dieline{position:relative;display:grid;grid-template-columns:var(--D) var(--W) var(--D) var(--W) 30px;grid-template-rows:var(--D) var(--H) var(--D);width:max-content;zoom:.72;margin-top:18px}
+.dieline .cell{position:relative;outline:1px dashed #c3b9a6}
+.dieline .cell>.art{overflow:hidden}
+.dieline .glue{background:repeating-linear-gradient(45deg,#f1ece2 0 6px,#fff 6px 12px);outline:1px dashed #c3b9a6;border-radius:0 8px 8px 0;display:flex;align-items:center;justify-content:center}
+.dieline .glue span{writing-mode:vertical-rl;font-size:12px;color:var(--m2);letter-spacing:.1em}
+.facelabel{position:absolute;top:-24px;left:0;font:600 13px "Inter",sans-serif;color:var(--m2)}
+.dl-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:var(--m2)}
+.dl-legend i{display:inline-block;width:26px;border-top:1px dashed #c3b9a6;vertical-align:middle;margin-right:8px}
+
+/* device */
+.device-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:32px}
+.device-card{background:radial-gradient(ellipse at 50% 35%, #1b3a6c 0%, var(--navy) 55%, var(--night) 100%);border-radius:28px;padding:22px 22px 24px;color:var(--ivory)}
+.dev3d{position:relative;aspect-ratio:4/3;cursor:grab;touch-action:none;border-radius:18px;outline:none;user-select:none}
+.dev3d:active{cursor:grabbing}
+.dev3d:focus-visible{box-shadow:0 0 0 3px var(--gold)}
+.dev3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dev-fallback{width:100%;height:100%}
+.dev3d.ready .dev-fallback{display:none}
+.pin{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:var(--ivory);color:var(--navy);font:700 14px/28px "Inter",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--gold),0 4px 10px rgba(0,0,0,.35);pointer-events:none;transition:opacity .25s}
+.device-card .btns button{background:rgba(247,243,236,.08);color:var(--ivory);border-color:rgba(230,211,174,.35)}
+.device-card .btns button:hover{border-color:var(--gold)}
+.device-card .btns button[aria-pressed="true"]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.device-card .hint{color:rgba(247,243,236,.78)}
+.callouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.callout{background:var(--white);border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 var(--ln),0 10px 30px -20px rgba(11,31,63,.3)}
+.callout h3{display:flex;gap:10px;align-items:center;font-size:18px}
+.callout p{margin:0;font-size:16px;color:var(--m)}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--goldl);font:700 14px/28px "Inter",sans-serif;justify-content:center;flex:none}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.principle{border-top:2px solid var(--gold);padding-top:14px}
+.principle b{display:block;font:600 19px/1.35 var(--serif);color:var(--navy);margin-bottom:4px}
+.principle span{font-size:16px;color:var(--m)}
+
+/* install */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.step{background:var(--white);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 var(--ln),0 14px 34px -22px rgba(11,31,63,.3)}
+.step .pic{background:var(--ivory2);border-radius:16px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.step .t{display:flex;align-items:center;gap:12px}
+.step .t b{font:600 23px/1.2 var(--serif)}
+.step p{margin:0;color:var(--m);font-size:17px}
+.time{font:600 14px "Inter",sans-serif;color:var(--goldd)}
+.banner{margin-top:20px;background:var(--navy);color:var(--ivory);border-radius:20px;padding:20px 24px;display:flex;gap:18px;align-items:center;font-size:18px}
+.banner b{color:var(--goldl)}
+
+/* inside */
+.inside-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:30px}
+.panel{background:var(--white);border-radius:24px;padding:22px;box-shadow:0 1px 0 var(--ln)}
+table.spec{width:100%;border-collapse:collapse;font-size:16px;background:var(--white);border-radius:16px;overflow:hidden}
+table.spec caption{text-align:left;font:600 21px var(--serif);padding:0 0 12px}
+table.spec th,table.spec td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--ln);vertical-align:top}
+table.spec th{width:36%;color:var(--m2);font-weight:500;background:#fbf9f5}
+table.spec tr:last-child th,table.spec tr:last-child td{border-bottom:0}
+.contents{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.contents li{display:flex;gap:14px;align-items:flex-start;background:var(--white);border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 var(--ln)}
+.contents span.d{color:var(--m);font-size:16px}
+.tag{font:700 13px/1 "Inter",sans-serif;padding:7px 9px;border-radius:8px;background:var(--ivory2);color:var(--navy);flex:none;margin-top:3px}
+.tag.g{background:var(--gold);color:var(--navy)}
+
+/* quick start */
+.qsg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:24px;overflow:hidden;margin-top:30px;background:var(--white);box-shadow:0 1px 0 var(--ln)}
+.qsg>div{padding:30px}
+.qsg .l{background:var(--navy);color:var(--ivory)}
+.qsg ol{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.qsg li{display:flex;gap:14px;font-size:18px}
+.qsg li p{margin:2px 0 0;font-size:16px;opacity:.85}
+.voice{display:grid;gap:10px;margin-top:14px}
+.voice div{background:var(--ivory);border-radius:14px;padding:12px 16px;font-size:17px}
+.voice div b{color:var(--goldd)}
+.notes{display:grid;gap:14px}
+.note{background:var(--white);border-radius:18px;padding:18px 20px;font-size:16px;color:var(--m);box-shadow:0 1px 0 var(--ln)}
+.note h3{color:var(--navy);font:600 18px var(--serif)}
+footer{padding:40px 0 64px;color:var(--m2);font-size:15px}
+
+@media (max-width:960px){
+  .hero,.device-grid,.inside-grid,.qsg{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .principles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stage{height:480px}
+}
+@media (max-width:560px){
+  .hero-facts,.callouts,.principles{grid-template-columns:minmax(0,1fr)}
+  .stage{height:380px}
+}
+@media (prefers-reduced-motion:reduce){.box3d{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= SVG library ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9D6AE"/><stop offset=".5" stop-color="#C2A06A"/><stop offset="1" stop-color="#9C7A45"/>
+    </linearGradient>
+    <symbol id="mark" viewBox="0 0 40 40">
+      <rect x="1" y="1" width="38" height="38" rx="12" fill="url(#gGold)"/>
+      <path d="M9 21c3.2-5.2 7.1-7.8 11-7.8s7.8 2.6 11 7.8" fill="none" stroke="#0B1F3F" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="20" cy="23.5" r="4.4" fill="#0B1F3F"/>
+      <circle cx="20" cy="23.5" r="1.6" fill="#E9D6AE"/>
+    </symbol>
+
+    <!-- device, front elevation -->
+    <symbol id="devArt" viewBox="0 0 420 300">
+      <defs>
+        <linearGradient id="dvCap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF8F2"/><stop offset="1" stop-color="#E7E0D4"/></linearGradient>
+        <linearGradient id="dvGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2944"/><stop offset="1" stop-color="#070d1a"/></linearGradient>
+        <pattern id="heather" width="4" height="4" patternUnits="userSpaceOnUse">
+          <rect width="4" height="4" fill="#A0978A"/><rect width="1" height="1" fill="#8c8376"/><rect x="2" y="2" width="1" height="1" fill="#b3aa9d"/>
+        </pattern>
+        <radialGradient id="dvHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".75"/><stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse cx="210" cy="276" rx="190" ry="16" fill="url(#dvHalo)"/>
+      <rect x="86" y="258" width="248" height="12" rx="6" fill="url(#gGold)"/>
+      <rect x="36" y="128" width="348" height="134" rx="60" fill="url(#heather)"/>
+      <rect x="40" y="82" width="340" height="84" rx="42" fill="url(#dvCap)"/>
+      <rect x="276" y="72" width="80" height="12" rx="6" fill="url(#gGold)"/>
+      <rect x="290" y="65" width="52" height="10" rx="5" fill="#E8613C"/>
+      <rect x="166" y="76" width="44" height="8" rx="4" fill="url(#gGold)"/>
+      <rect x="180" y="40" width="16" height="40" rx="4" fill="url(#gGold)"/>
+      <rect x="108" y="4" width="160" height="50" rx="25" fill="#10264b"/>
+      <rect x="136" y="4" width="3" height="50" fill="#C2A06A"/>
+      <rect x="237" y="4" width="3" height="50" fill="#C2A06A"/>
+      <circle cx="126" cy="29" r="4" fill="#5a1a1a"/>
+      <circle cx="176" cy="29" r="15" fill="#03060c" stroke="#2c3a58" stroke-width="3"/>
+      <circle cx="171" cy="24" r="3.5" fill="#fff" opacity=".6"/>
+      <rect x="198" y="6" width="38" height="46" rx="18" fill="url(#gGold)"/>
+      <rect x="92" y="168" width="236" height="70" rx="35" fill="url(#dvGlass)"/>
+      <text x="210" y="211" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="34" fill="#F7F3EC">08:00</text>
+      <text x="210" y="229" text-anchor="middle" font-family="Noto Sans Thai,sans-serif" font-size="11" fill="#E6D3AE">วันพุธ · ดูแลอยู่</text>
+    </symbol>
+
+    <symbol id="deviceMini" viewBox="0 0 120 80">
+      <rect x="24" y="72" width="72" height="4" rx="2" fill="#C2A06A"/>
+      <rect x="10" y="36" width="100" height="38" rx="18" fill="#A0978A"/>
+      <rect x="11" y="22" width="98" height="24" rx="12" fill="#F3EEE6"/>
+      <rect x="78" y="18" width="22" height="5" rx="2.5" fill="#C2A06A"/>
+      <rect x="56" y="12" width="6" height="12" fill="#C2A06A"/>
+      <rect x="36" y="0" width="48" height="15" rx="7.5" fill="#10264b"/>
+      <circle cx="54" cy="7.5" r="4" fill="#000" stroke="#3a4766"/>
+      <rect x="62" y="1" width="12" height="13" rx="5" fill="#C2A06A"/>
+      <rect x="28" y="46" width="64" height="18" rx="9" fill="#0b1426"/>
+    </symbol>
+
+    <!-- add-on room camera, front view -->
+    <symbol id="camArt" viewBox="0 0 200 240">
+      <ellipse cx="100" cy="226" rx="70" ry="8" fill="#000" opacity=".18"/>
+      <rect x="40" y="208" width="120" height="16" rx="8" fill="url(#gGold)"/>
+      <rect x="94" y="150" width="12" height="62" rx="4" fill="url(#gGold)"/>
+      <ellipse cx="100" cy="92" rx="86" ry="82" fill="#F1EBE1"/>
+      <circle cx="100" cy="92" r="64" fill="url(#gGold)"/>
+      <circle cx="100" cy="92" r="58" fill="#0b1426"/>
+      <circle cx="100" cy="80" r="17" fill="#03060c" stroke="#2c3a58" stroke-width="3"/>
+      <circle cx="95" cy="75" r="4" fill="#fff" opacity=".6"/>
+      <circle cx="68" cy="80" r="4" fill="#5a1a1a"/><circle cx="132" cy="80" r="4" fill="#5a1a1a"/>
+      <rect x="118" y="62" width="30" height="34" rx="11" fill="url(#gGold)"/>
+      <g fill="#2c3a58"><circle cx="86" cy="122" r="2.4"/><circle cx="93" cy="122" r="2.4"/><circle cx="100" cy="122" r="2.4"/><circle cx="107" cy="122" r="2.4"/><circle cx="114" cy="122" r="2.4"/></g>
+      <circle cx="100" cy="134" r="3" fill="#3ddc84"/>
+    </symbol>
+
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 21l3-6 3 2v4M9 15l2-6 4 3h4M11 9 7 10l-2 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24"><path d="M7 3h10l-2 8a3 3 0 0 1-6 0z M12 14v6M8 21h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-umb" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 18 0zM12 12v7a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-recycle" viewBox="0 0 24 24"><path d="M7 19H4l3-5M17 19h3l-3-5M9 6l3-3 3 3M8 14l-2-3 4-7M16 14l2-3-3.5-6M7 19h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg>
+      <div>CareSight Hub<small>แนวคิดตัวเครื่องและบรรจุภัณฑ์</small></div>
+    </div>
+    <nav class="jump" aria-label="Sections">
+      <a href="#device">ตัวเครื่อง 3D</a>
+      <a href="#addon">กล้องเสริม</a>
+      <a href="#box">กล่อง</a>
+      <a href="#install">ติดตั้ง 3 ขั้น</a>
+      <a href="#inside">ในกล่อง</a>
+      <a href="#dieline">แบบคลี่กล่อง</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO + 3D BOX ================= -->
+<section id="box" class="wrap hero">
+  <div>
+    <div class="label">กล่องสำหรับบ้านและศูนย์ดูแล</div>
+    <h1>อยู่คนเดียว<br>แต่ไม่เคยอยู่ลำพัง</h1>
+    <p class="lead">CareSight Hub ดีไซน์เรียบหรูเหมือนลำโพงชั้นดีในห้องนั่งเล่น รวมกล้องอินฟราเรด ลำโพง ไมโครโฟน และ AI ไว้ในตัวเดียว ตรวจจับการล้มตอนกลางคืน เป็นโค้ชออกกำลังกายตอนกลางวัน ลูกหลานติดตั้งเองได้ใน 5 นาที</p>
+    <div class="hero-facts">
+      <div class="fact"><b>2</b><span>สายที่ต้องเสียบ</span></div>
+      <div class="fact"><b>1</b><span>ปุ่มใหญ่ขอความช่วยเหลือ</span></div>
+      <div class="fact"><b>0</b><span>วิดีโอที่ส่งออกนอกห้อง</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="stage" id="stage" aria-label="3D product box. Drag to rotate.">
+      <div class="shadow"></div>
+      <div class="box3d" id="box3d">
+        <div class="face f-front" data-face="front"></div>
+        <div class="face f-back" data-face="back"></div>
+        <div class="face f-left" data-face="left"></div>
+        <div class="face f-right" data-face="right"></div>
+        <div class="face f-top" data-face="top"></div>
+        <div class="face f-bottom" data-face="bottom"></div>
+      </div>
+    </div>
+    <div class="btns" role="group" aria-label="Box view">
+      <button type="button" data-view="hero" aria-pressed="true">มุมขาย</button>
+      <button type="button" data-view="front" aria-pressed="false">ด้านหน้า</button>
+      <button type="button" data-view="back" aria-pressed="false">ด้านหลัง</button>
+      <button type="button" data-view="right" aria-pressed="false">ข้าง: ติดตั้ง</button>
+      <button type="button" data-view="left" aria-pressed="false">ข้าง: ในกล่อง</button>
+      <button type="button" data-view="top" aria-pressed="false">ด้านบน</button>
+      <button type="button" data-view="spin" aria-pressed="false">หมุนอัตโนมัติ</button>
+    </div>
+    <p class="hint">ลากเพื่อหมุนกล่อง · ขนาดกล่อง 240 × 180 × 120 มม.</p>
+  </div>
+</section>
+
+<!-- ================= DEVICE ================= -->
+<section id="device" class="block alt">
+  <div class="wrap">
+    <div class="label">ตัวเครื่อง</div>
+    <h2>เรียบหรูเหมือนของแต่งบ้าน ใช้ง่ายแม้ไม่ถนัดเทคโนโลยี</h2>
+    <p class="lead">ผ้าถักโทนอุ่น ฝาบนสีงาช้าง และโลหะสีแชมเปญ ไม่ดูเหมือนกล้องวงจรปิด ตัวเครื่องมีปุ่มใหญ่เพียงปุ่มเดียว มีนาฬิกาตัวเลขใหญ่ที่อ่านได้จากเตียง และแสงนวลบนโต๊ะที่บอกสถานะได้จากทั่วห้อง</p>
+    <div class="device-grid">
+      <div class="device-card">
+        <div class="dev3d" id="dev3d" tabindex="0" role="img" aria-label="3D model of CareSight Hub: rounded pebble body in warm fabric with an ivory top, a dark glass clock display, a navy camera head on a gold stem on top with a gold privacy shutter, a large orange help button inside a gold volume ring, and a soft light on the table. Drag to rotate, scroll to zoom, arrow keys rotate.">
+          <svg class="dev-fallback" viewBox="0 0 420 300" aria-hidden="true"><use href="#devArt"/></svg>
+        </div>
+        <div class="btns" role="group" aria-label="Model controls">
+          <button type="button" id="dvSpin" aria-pressed="true">หมุนอัตโนมัติ</button>
+          <button type="button" id="dvShutter" aria-pressed="false">ปิดกล้อง</button>
+          <button type="button" id="dvLight">สถานะ: ปกติ</button>
+          <button type="button" id="dvReset">มุมเริ่มต้น</button>
+        </div>
+        <p class="hint">ลากเพื่อหมุน · เลื่อนลูกกลิ้งเพื่อซูม · ตัวเลขตรงกับคำอธิบายด้านขวา</p>
+      </div>
+      <div class="callouts">
+        <div class="callout"><h3><span class="num">1</span>นาฬิกาตัวใหญ่</h3><p>หน้าจอกระจกแสดงเวลาและข้อความภาษาไทยตัวโต อ่านได้จากเตียง หรี่แสงเองตอนกลางคืน</p></div>
+        <div class="callout"><h3><span class="num">2</span>หัวกล้องด้านบน</h3><p>กล้องอินฟราเรดเห็นในที่มืด ก้มเงยได้ ±20° เลื่อนฝาโลหะสีทองปิดได้ด้วยนิ้วเดียว</p></div>
+        <div class="callout"><h3><span class="num">3</span>ลำโพงหุ้มผ้า</h3><p>เสียงพูดไทยนุ่มชัด ดังพอสำหรับผู้ที่หูตึง ใช้ได้แม้ปิดทีวี</p></div>
+        <div class="callout"><h3><span class="num">4</span>ไมโครโฟน 4 ตัว</h3><p>ได้ยินแม้พูดเบาจากอีกฝั่งห้อง ตอบได้ว่า "ไม่เป็นไร" หรือ "ช่วยด้วย"</p></div>
+        <div class="callout"><h3><span class="num">5</span>แสงนวลบนโต๊ะ</h3><p>ขาวอุ่น = ปกติ · ส้ม = กำลังฟัง · แดงกะพริบ = กำลังแจ้งลูกหลาน</p></div>
+        <div class="callout"><h3><span class="num">6</span>ปุ่มใหญ่ปุ่มเดียว</h3><p>กดปุ่มส้มตรงกลางเพื่อขอความช่วยเหลือ หมุนวงแหวนทองเพื่อปรับเสียง</p></div>
+      </div>
+    </div>
+    <div class="principles">
+      <div class="principle"><b>ไม่ต้องจำวิธีใช้</b><span>พูดภาษาไทยได้เลย ไม่มีแอปให้ผู้สูงอายุต้องเปิด</span></div>
+      <div class="principle"><b>มองเห็นชัด</b><span>ตัวเลขสูง 2 ซม. สีตัดกันชัด แสงสถานะส่องบนโต๊ะ</span></div>
+      <div class="principle"><b>จับต้องง่าย</b><span>ปุ่มกว้าง 4 ซม. ขอบนูนให้รู้ตำแหน่งด้วยการสัมผัส</span></div>
+      <div class="principle"><b>เป็นส่วนตัว</b><span>เห็นได้ทันทีว่ากล้องปิดอยู่ ไม่ส่งวิดีโอออกนอกห้อง</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ADD-ON CAMERA ================= -->
+<section id="addon" class="block">
+  <div class="wrap">
+    <div class="label">กล้องเสริม · CareSight Room Camera</div>
+    <h2>ขยายการดูแลไปห้องนอนและห้องน้ำ</h2>
+    <p class="lead">การล้มจำนวนมากเกิดระหว่างทางไปห้องน้ำตอนกลางคืน กล้องเสริมขนาดเล็กจึงต่อกับฮับผ่าน Wi-Fi ในบ้าน ภาพถูกส่งไปประมวลผลที่ฮับเท่านั้น ไม่ออกนอกบ้าน และเมื่อตรวจพบการล้ม กล้องเสริมจะถามอาการด้วยเสียงในห้องนั้นได้ทันที</p>
+    <div class="device-grid">
+      <div class="device-card">
+        <div class="dev3d" id="cam3d" tabindex="0" role="img" aria-label="3D model of the add-on room camera: round ivory body with a navy glass face ringed in gold, an infrared lens with a gold privacy slider, a small speaker grille and status light, on a gold desk stand that can switch to a magnetic wall mount. Drag to rotate, scroll to zoom, arrow keys rotate.">
+          <svg class="dev-fallback" viewBox="0 0 200 240" aria-hidden="true"><use href="#camArt"/></svg>
+        </div>
+        <div class="btns" role="group" aria-label="Add-on camera controls">
+          <button type="button" id="acSpin" aria-pressed="true">หมุนอัตโนมัติ</button>
+          <button type="button" id="acShutter" aria-pressed="false">ปิดกล้อง</button>
+          <button type="button" id="acMount" aria-pressed="false">ดูแบบติดผนัง</button>
+          <button type="button" id="acReset">มุมเริ่มต้น</button>
+        </div>
+        <p class="hint">ลากเพื่อหมุน · เลื่อนลูกกลิ้งเพื่อซูม · ตัวเลขตรงกับคำอธิบายด้านขวา</p>
+      </div>
+      <div class="callouts">
+        <div class="callout"><h3><span class="num">1</span>กล้อง IR มุมกว้าง</h3><p>เห็นทั้งห้องแม้ปิดไฟ วางที่มุมห้องเพื่อให้เห็นเตียงและพื้น</p></div>
+        <div class="callout"><h3><span class="num">2</span>ฝาเลื่อนสีทอง</h3><p>ปิดกล้องด้วยนิ้วเดียว ฮับรู้ทันทีและแสดงบนหน้าจอว่าห้องนี้ปิดกล้องอยู่</p></div>
+        <div class="callout"><h3><span class="num">3</span>ลำโพงและไมค์ในตัว</h3><p>ถามอาการในห้องที่เกิดเหตุ "คุณยาย เป็นอะไรไหมคะ" และฟังคำตอบ</p></div>
+        <div class="callout"><h3><span class="num">4</span>ขาตั้งแม่เหล็ก</h3><p>วางบนโต๊ะ หรือดึงหัวกล้องไปติดแผ่นแม่เหล็กบนผนังได้โดยไม่ต้องเจาะ</p></div>
+      </div>
+    </div>
+
+    <div class="inside-grid" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+      <div class="panel">
+        <svg viewBox="0 0 1000 470" width="100%" role="img" aria-label="Floor plan: the hub sits under the TV in the living room; add-on cameras in the bedroom and bathroom connect to the hub over home Wi-Fi; only event alerts leave the house, by LINE to family and staff.">
+          <rect x="20" y="20" width="960" height="380" rx="16" fill="#F7F3EC" stroke="#0B1F3F" stroke-width="4"/>
+          <line x1="580" y1="20" x2="580" y2="400" stroke="#0B1F3F" stroke-width="4"/>
+          <line x1="580" y1="225" x2="980" y2="225" stroke="#0B1F3F" stroke-width="4"/>
+          <rect x="574" y="120" width="12" height="60" fill="#F7F3EC"/><rect x="574" y="300" width="12" height="56" fill="#F7F3EC"/>
+          <!-- living room -->
+          <text x="44" y="58" font-family="Noto Serif Thai,serif" font-weight="600" font-size="28" fill="#0B1F3F">ห้องนั่งเล่น</text>
+          <rect x="190" y="312" width="220" height="14" rx="4" fill="#cdbb9c"/>
+          <rect x="215" y="150" width="170" height="96" rx="6" fill="#0B1F3F"/>
+          <svg x="258" y="258" width="84" height="56" viewBox="0 0 120 80"><use href="#deviceMini"/></svg>
+          <text x="300" y="352" text-anchor="middle" font-family="Noto Sans Thai,sans-serif" font-weight="600" font-size="22" fill="#0B1F3F">CareSight Hub</text>
+          <text x="300" y="378" text-anchor="middle" font-family="Noto Sans Thai,sans-serif" font-size="18" fill="#45506a">AI ประมวลผลทุกกล้องที่นี่</text>
+          <rect x="70" y="110" width="120" height="70" rx="14" fill="#d9cdb6"/><text x="130" y="150" text-anchor="middle" font-family="Noto Sans Thai,sans-serif" font-size="18" fill="#45506a">โซฟา</text>
+          <!-- bedroom -->
+          <text x="604" y="58" font-family="Noto Serif Thai,serif" font-weight="600" font-size="28" fill="#0B1F3F">ห้องนอน</text>
+          <rect x="740" y="76" width="150" height="104" rx="10" fill="#e4d8c3"/><rect x="750" y="86" width="56" height="36" rx="8" fill="#fff"/>
+          <svg x="900" y="30" width="56" height="66" viewBox="0 0 200 240"><use href="#camArt"/></svg>
+          <text x="604" y="208" font-family="Noto Sans Thai,sans-serif" font-size="18" fill="#45506a">กล้องเสริมที่มุมห้อง</text>
+          <!-- bathroom -->
+          <text x="604" y="262" font-family="Noto Serif Thai,serif" font-weight="600" font-size="28" fill="#0B1F3F">ห้องน้ำ</text>
+          <rect x="860" y="290" width="64" height="70" rx="28" fill="#fff" stroke="#cdbb9c"/><rect x="740" y="290" width="90" height="50" rx="8" fill="#dfe8f2"/>
+          <svg x="900" y="236" width="56" height="66" viewBox="0 0 200 240"><use href="#camArt"/></svg>
+          <text x="604" y="390" font-family="Noto Sans Thai,sans-serif" font-size="18" fill="#45506a">กันละอองน้ำ · เก็บแค่โครงร่าง</text>
+          <!-- links -->
+          <path d="M900 64 C 760 120, 520 200, 340 272" fill="none" stroke="#C2A06A" stroke-width="3" stroke-dasharray="8 7"/>
+          <path d="M900 270 C 760 282, 520 290, 340 284" fill="none" stroke="#C2A06A" stroke-width="3" stroke-dasharray="8 7"/>
+          <rect x="370" y="196" width="190" height="38" rx="19" fill="#fff" stroke="#C2A06A"/>
+          <text x="465" y="222" text-anchor="middle" font-family="Noto Sans Thai,sans-serif" font-size="18" fill="#7A5C2E">Wi-Fi ภายในบ้าน</text>
+          <!-- out of the house -->
+          <path d="M262 290 C 170 320, 90 380, 80 430" fill="none" stroke="#E8613C" stroke-width="3"/>
+          <rect x="60" y="414" width="470" height="46" rx="23" fill="#0B1F3F"/>
+          <text x="295" y="444" text-anchor="middle" font-family="Noto Sans Thai,sans-serif" font-size="19" fill="#F7F3EC">LINE ถึงลูกหลาน · เฉพาะเหตุการณ์ ไม่มีวิดีโอ</text>
+        </svg>
+      </div>
+      <div class="notes">
+        <div class="note"><h3>เพิ่มกล้องใน 3 ขั้น</h3>1. เสียบสาย USB-C ที่กล้องเสริม<br>2. กดปุ่มหลังกล้องค้าง 3 วินาที<br>3. ฮับพูดว่า <b>"เพิ่มกล้องห้องนอนแล้วค่ะ"</b> แล้วเลือกชื่อห้องใน LINE</div>
+        <div class="note"><h3>ความเป็นส่วนตัวในห้องน้ำ</h3>ฮับเก็บเฉพาะจุดข้อต่อของร่างกาย ไม่บันทึกภาพ และกล้องเสริมมีฝาปิดของตัวเองทุกตัว</div>
+        <div class="note"><h3>ขายแยกเป็นชุดเสริม</h3>กล่องเล็กดีไซน์เดียวกับฮับ ในกล่องมีกล้อง ขาตั้ง แผ่นแม่เหล็กติดผนัง และสาย USB-C · ราคา [ใส่ราคา]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSTALL ================= -->
+<section id="install" class="block">
+  <div class="wrap">
+    <div class="label">ลูกหลานติดตั้งเองได้</div>
+    <h2>3 ขั้นตอน: วาง · เสียบ · ทักทาย</h2>
+    <p class="lead">สาย HDMI ต่อติดตัวเครื่องมาจากโรงงาน หัวสายใช้สีเดียวกับปลายทาง (ส้ม = ทีวี, กรมท่า = ปลั๊กไฟ) จึงไม่มีทางเสียบผิด ส่วนการตั้งค่า Wi-Fi ใช้ LINE สแกน QR บนจอทีวีแทนการพิมพ์</p>
+    <div class="steps">
+      <article class="step">
+        <div class="pic">
+          <svg viewBox="0 0 240 180" width="88%" role="img" aria-label="Device placed on TV stand below the TV, centred">
+            <rect x="30" y="18" width="180" height="104" rx="6" fill="#0B1F3F"/><rect x="36" y="24" width="168" height="92" rx="3" fill="#183463"/>
+            <rect x="20" y="146" width="200" height="10" rx="3" fill="#cdbb9c"/><rect x="34" y="156" width="10" height="18" fill="#b8a481"/><rect x="196" y="156" width="10" height="18" fill="#b8a481"/>
+            <svg x="90" y="104" width="60" height="44" viewBox="0 0 120 80"><use href="#deviceMini"/></svg>
+            <text x="120" y="80" text-anchor="middle" font-size="11" fill="#E6D3AE" font-family="Noto Sans Thai">กึ่งกลางทีวี</text>
+            <path d="M120 88 v12" stroke="#C2A06A" stroke-width="2" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <div class="t"><span class="step-n">1</span><b>วาง</b><span class="time">30 วินาที</span></div>
+        <p>วางบนชั้นใต้ทีวี ตรงกึ่งกลาง ให้หน้าจอหันเข้าหาห้อง ไม่ต้องเจาะผนัง ไม่ต้องใช้เครื่องมือ</p>
+      </article>
+      <article class="step">
+        <div class="pic">
+          <svg viewBox="0 0 240 180" width="88%" role="img" aria-label="Orange HDMI plug goes into the TV, navy power plug goes into the wall socket">
+            <rect x="14" y="24" width="120" height="72" rx="5" fill="#0B1F3F"/><rect x="138" y="44" width="16" height="22" rx="2" fill="#0B1F3F"/>
+            <svg x="30" y="110" width="80" height="54" viewBox="0 0 120 80"><use href="#deviceMini"/></svg>
+            <path d="M104 140 C150 140, 170 110, 160 66" fill="none" stroke="#cfc8bc" stroke-width="4" stroke-linecap="round"/>
+            <rect x="152" y="54" width="14" height="14" rx="3" fill="#E8613C"/>
+            <path d="M104 150 C170 160, 200 150, 206 124" fill="none" stroke="#cfc8bc" stroke-width="4" stroke-linecap="round"/>
+            <rect x="196" y="112" width="20" height="14" rx="3" fill="#0B1F3F"/>
+            <rect x="190" y="90" width="32" height="22" rx="5" fill="#fff" stroke="#e4dccd"/><circle cx="201" cy="101" r="2.4" fill="#0B1F3F"/><circle cx="211" cy="101" r="2.4" fill="#0B1F3F"/>
+            <text x="160" y="42" text-anchor="middle" font-size="11" fill="#B8441F" font-family="Inter" font-weight="700">ทีวี</text>
+            <text x="206" y="146" text-anchor="middle" font-size="11" fill="#0B1F3F" font-family="Noto Sans Thai" font-weight="700">ปลั๊กไฟ</text>
+          </svg>
+        </div>
+        <div class="t"><span class="step-n">2</span><b>เสียบ</b><span class="time">1 นาที</span></div>
+        <p>หัวสีส้มเสียบช่อง HDMI ของทีวี หัวสีกรมท่าเสียบปลั๊กไฟ ทีวีจะสลับมาที่ CareSight เองเมื่อถึงเวลาออกกำลังกายหรือมีการแจ้งเตือน</p>
+      </article>
+      <article class="step">
+        <div class="pic">
+          <svg viewBox="0 0 240 180" width="88%" role="img" aria-label="TV shows a QR code; phone with LINE scans it while the device greets in Thai">
+            <rect x="14" y="20" width="150" height="96" rx="6" fill="#0B1F3F"/>
+            <rect x="24" y="30" width="56" height="56" rx="4" fill="#fff"/>
+            <g fill="#0B1F3F"><rect x="29" y="35" width="14" height="14"/><rect x="61" y="35" width="14" height="14"/><rect x="29" y="67" width="14" height="14"/><rect x="48" y="40" width="6" height="6"/><rect x="50" y="56" width="8" height="8"/><rect x="62" y="62" width="6" height="12"/><rect x="47" y="72" width="8" height="6"/></g>
+            <text x="90" y="50" font-size="11" fill="#F7F3EC" font-family="Noto Sans Thai">สแกนด้วย</text>
+            <text x="90" y="67" font-size="12" fill="#E6D3AE" font-family="Inter" font-weight="700">LINE</text>
+            <rect x="176" y="70" width="44" height="80" rx="8" fill="#fff" stroke="#0B1F3F" stroke-width="3"/><rect x="183" y="82" width="30" height="30" fill="#EFE8DC"/>
+            <path d="M190 96 l5 5 10-10" fill="none" stroke="#C2A06A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="24" y="128" width="146" height="34" rx="17" fill="#fff" stroke="#e4dccd"/>
+            <text x="97" y="150" text-anchor="middle" font-size="12" fill="#0B1F3F" font-family="Noto Sans Thai">"สวัสดีค่ะ คุณยาย"</text>
+          </svg>
+        </div>
+        <div class="t"><span class="step-n">3</span><b>ทักทาย</b><span class="time">3 นาที</span></div>
+        <p>เครื่องทักทายเป็นภาษาไทยและแสดง QR บนทีวี ลูกหลานสแกนด้วย LINE เพื่อเชื่อม Wi-Fi และรับการแจ้งเตือน แล้วยืนให้กล้องเห็นเต็มตัว 1 ครั้งเพื่อตั้งมุม</p>
+      </article>
+    </div>
+    <div class="banner">
+      <svg class="icon" style="width:30px;height:30px;color:var(--goldl)" aria-hidden="true"><use href="#i-check"/></svg>
+      <div>เมื่อเครื่องพูดว่า <b>"พร้อมดูแลแล้วค่ะ"</b> ถือว่าติดตั้งเสร็จ แสงบนโต๊ะเปลี่ยนเป็นสีขาวอุ่น และ LINE ของลูกหลานได้รับข้อความยืนยัน</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INSIDE ================= -->
+<section id="inside" class="block alt">
+  <div class="wrap">
+    <div class="label">เปิดกล่องตามลำดับเลข</div>
+    <h2>เปิดฝาแล้วเห็นสิ่งที่ต้องทำก่อน</h2>
+    <p class="lead">กล่องแข็งสองชิ้น ฝายกขึ้นได้ ด้านในเป็นถาดเยื่อกระดาษสีกรมท่า แบ่งช่องตามลำดับการติดตั้ง แต่ละช่องมีริบบิ้นทองพิมพ์หมายเลข 1–3 และการ์ดเริ่มต้นใช้งานวางอยู่บนสุดใต้ฝา</p>
+    <div class="inside-grid">
+      <div class="panel" style="background:var(--ivory2)">
+        <svg viewBox="0 0 480 330" width="100%" role="img" aria-label="Top-down view of the open box: device in the centre cavity with ribbon 1, cable compartment with ribbon 2, accessories with ribbon 3">
+          <rect x="10" y="10" width="460" height="310" rx="10" fill="#0B1F3F"/>
+          <rect x="18" y="18" width="444" height="294" rx="7" fill="none" stroke="#C2A06A" stroke-opacity=".6"/>
+          <rect x="30" y="30" width="420" height="270" rx="6" fill="#122a52"/>
+          <rect x="44" y="44" width="256" height="242" rx="14" fill="#0d2246"/>
+          <svg x="58" y="82" width="228" height="164" viewBox="0 0 420 300"><use href="#devArt"/></svg>
+          <rect x="140" y="266" width="64" height="18" rx="9" fill="url(#gGold)"/><text x="172" y="279" text-anchor="middle" font-size="11" fill="#0B1F3F" font-family="Noto Sans Thai" font-weight="700">ดึง 1</text>
+          <rect x="314" y="44" width="122" height="118" rx="12" fill="#0d2246"/>
+          <path d="M338 72 c40 0 40 28 0 28 c-40 0 -40 28 0 28 h50" fill="none" stroke="#cfc8bc" stroke-width="5" stroke-linecap="round"/>
+          <rect x="386" y="122" width="14" height="12" rx="3" fill="#E8613C"/>
+          <rect x="346" y="140" width="60" height="18" rx="9" fill="url(#gGold)"/><text x="376" y="153" text-anchor="middle" font-size="11" fill="#0B1F3F" font-family="Noto Sans Thai" font-weight="700">ดึง 2</text>
+          <rect x="314" y="172" width="122" height="114" rx="12" fill="#0d2246"/>
+          <rect x="334" y="188" width="82" height="24" rx="5" fill="#0B1F3F" stroke="#3f5686"/>
+          <rect x="334" y="220" width="82" height="38" rx="4" fill="#F7F3EC"/>
+          <text x="375" y="243" text-anchor="middle" font-size="10" fill="#0B1F3F" font-family="Noto Sans Thai">สติกเกอร์ยินยอม</text>
+          <rect x="346" y="264" width="60" height="18" rx="9" fill="url(#gGold)"/><text x="376" y="277" text-anchor="middle" font-size="11" fill="#0B1F3F" font-family="Noto Sans Thai" font-weight="700">ดึง 3</text>
+        </svg>
+      </div>
+      <ul class="contents">
+        <li><span class="tag g">1</span><div><b>CareSight Hub</b><br><span class="d">ตัวเครื่อง พร้อมสาย HDMI ถักสีครีม 1.5 ม. ต่อติดมาแล้ว (หัวสีส้ม)</span></div></li>
+        <li><span class="tag g">2</span><div><b>อะแดปเตอร์ไฟ USB-C</b><br><span class="d">สายถัก 2 ม. หัวสีกรมท่า พร้อมสาย HDMI ต่อยาวสำรอง</span></div></li>
+        <li><span class="tag g">3</span><div><b>แผ่นรองกันลื่น และสติกเกอร์ยินยอม</b><br><span class="d">สติกเกอร์ "ห้องนี้มีกล้องดูแล" สำหรับขอความยินยอมก่อนติดตั้ง</span></div></li>
+        <li><span class="tag">QS</span><div><b>การ์ดเริ่มต้นใช้งาน</b><br><span class="d">ภาพ 3 ขั้น ตัวอักษรใหญ่ พร้อมเบอร์ศูนย์บริการ</span></div></li>
+      </ul>
+    </div>
+
+    <div class="qsg" aria-label="Quick-start card mock-up, two sides">
+      <div class="l">
+        <div class="logo-row"><svg width="36" height="36" aria-hidden="true"><use href="#mark"/></svg><div class="logo-word">Care<i>Sight</i></div></div>
+        <h3 style="margin-top:18px;font:600 26px var(--serif)">เริ่มใช้งานใน 5 นาที</h3>
+        <ol>
+          <li><span class="step-n">1</span><div><b>วางใต้ทีวี ตรงกลาง</b><p>หน้าจอหันเข้าหาห้อง ไม่มีอะไรบัง</p></div></li>
+          <li><span class="step-n">2</span><div><b>ส้ม → ทีวี · กรมท่า → ปลั๊กไฟ</b><p>เปิดทีวีไว้ ภาพ CareSight จะขึ้นเอง</p></div></li>
+          <li><span class="step-n">3</span><div><b>สแกน QR บนจอด้วย LINE</b><p>เชื่อม Wi-Fi และเพิ่มลูกหลานที่รับแจ้งเตือน</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="font:600 24px var(--serif)">พูดกับ CareSight ได้เลย</h3>
+        <p style="margin:0;color:var(--m);font-size:17px">ไม่ต้องใช้รีโมท ไม่ต้องจำคำสั่งยาก</p>
+        <div class="voice">
+          <div><b>"ออกกำลังกาย"</b> เริ่มโค้ช 5 ท่าบนทีวี</div>
+          <div><b>"โทรหาลูก"</b> วิดีโอคอลผ่านทีวี</div>
+          <div><b>"ช่วยด้วย"</b> หรือกดปุ่มส้ม แจ้งลูกหลานทาง LINE ทันที</div>
+          <div><b>"ปิดกล้อง"</b> หรือเลื่อนแผ่นทองปิดด้วยมือ</div>
+        </div>
+        <p style="margin:16px 0 0;font-size:15px;color:var(--m2)">ศูนย์บริการ: [เบอร์โทรศูนย์ฯ] · ทีม CareSight · ARIC มหาวิทยาลัยแม่ฟ้าหลวง</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DIELINE + SPEC ================= -->
+<section id="dieline" class="block">
+  <div class="wrap">
+    <div class="label">แบบพร้อมส่งโรงพิมพ์</div>
+    <h2>แบบคลี่กล่อง ทุกด้าน</h2>
+    <p class="lead">กระดาษแข็งหุ้มกระดาษผิวสัมผัสนุ่มสีกรมท่า ปั๊มฟอยล์สีแชมเปญ พิมพ์สีเดียว ไม่ใช้พลาสติก ถาดด้านในเป็นเยื่อกระดาษขึ้นรูป รีไซเคิลได้ทั้งหมด</p>
+    <div class="dieline-scroll">
+      <div class="dieline">
+        <div class="cell" style="outline:none"></div>
+        <div class="cell" data-face="top"><span class="facelabel">Top</span></div>
+        <div class="cell" style="outline:none"></div>
+        <div class="cell" style="outline:none"></div>
+        <div></div>
+        <div class="cell" data-face="left"><span class="facelabel">Side A</span></div>
+        <div class="cell" data-face="front"><span class="facelabel">Front</span></div>
+        <div class="cell" data-face="right"><span class="facelabel">Side B</span></div>
+        <div class="cell" data-face="back"><span class="facelabel">Back</span></div>
+        <div class="glue"><span class="en">GLUE</span></div>
+        <div class="cell" style="outline:none"></div>
+        <div class="cell" data-face="bottom"><span class="facelabel">Bottom</span></div>
+        <div class="cell" style="outline:none"></div>
+        <div class="cell" style="outline:none"></div>
+        <div></div>
+      </div>
+    </div>
+    <div class="dl-legend"><span><i></i>เส้นพับ / เส้นตัด</span><span>แสดงย่อ 72% · ขนาดจริง 240 × 180 × 120 มม.</span></div>
+
+    <div class="inside-grid" style="margin-top:48px">
+      <table class="spec">
+        <caption>สเปกเป้าหมายของตัวเครื่อง (ฉบับร่าง)</caption>
+        <tbody>
+          <tr><th>ขนาดเครื่อง</th><td>ประมาณ 190 × 90 × 95 มม. (กว้าง × ลึก × สูง)</td></tr>
+          <tr><th>วัสดุ</th><td>ผ้าถักกันฝุ่นโทนอุ่น ฝาบนผิวด้านสีงาช้าง ฐานและวงแหวนอะลูมิเนียมสีแชมเปญ</td></tr>
+          <tr><th>หน้าจอ</th><td>กระจกเข้ม แสดงนาฬิกาและข้อความไทยตัวใหญ่ ปรับแสงตามห้อง</td></tr>
+          <tr><th>หน่วยประมวลผล</th><td>NVIDIA Jetson Orin Nano ประมวลผลในเครื่อง</td></tr>
+          <tr><th>กล้อง</th><td>อินฟราเรดบนหัวกล้องด้านบน ก้มเงยได้ ±20° มีฝาเลื่อนปิดกล้อง</td></tr>
+          <tr><th>กล้องเสริม</th><td>เชื่อมต่อกับฮับผ่าน Wi-Fi ภายในบ้าน สูงสุด 3 ตัวต่อฮับ ประมวลผลที่ฮับ</td></tr>
+          <tr><th>เสียง</th><td>ลำโพงฟูลเรนจ์ + ไมโครโฟน 4 ตัวแบบ far-field</td></tr>
+          <tr><th>ปุ่ม</th><td>ปุ่มขอความช่วยเหลือขนาด 4 ซม. วงแหวนหมุนปรับเสียง ปุ่มปิดไมค์</td></tr>
+          <tr><th>การเชื่อมต่อ</th><td>HDMI ออกทีวี (HDMI-CEC สลับช่องอัตโนมัติ) · Wi-Fi · LAN สำรอง</td></tr>
+          <tr><th>ข้อมูลที่ส่งออก</th><td>เฉพาะเหตุการณ์ โครงร่าง และคะแนน ไม่ส่งวิดีโอออกนอกห้อง</td></tr>
+        </tbody>
+      </table>
+      <div class="notes">
+        <div class="note"><h3>ทำไมด้านหน้ากล่องไม่เน้นเทคโนโลยี</h3>ผู้ซื้อคือลูกหลานหรือสถานดูแล ด้านหน้าจึงขาย "ความสบายใจ" ด้วยถ้อยคำอบอุ่น ส่วนสเปกอยู่ด้านหลังสำหรับผู้ตัดสินใจเชิงเทคนิค</div>
+        <div class="note"><h3>ด้านข้างทำหน้าที่เป็นคู่มือ</h3>ด้านหนึ่งพิมพ์ขั้นตอนติดตั้ง อีกด้านพิมพ์ของในกล่อง อ่านได้ขณะกล่องวางเรียงบนชั้น</div>
+        <div class="note"><h3>ความเป็นส่วนตัวอยู่บนกล่อง</h3>"ไม่ส่งวิดีโอออกนอกห้อง" อยู่ด้านหน้า เพราะเป็นข้อกังวลแรกของครอบครัว (PDPA)</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  แนวคิดตัวเครื่องและบรรจุภัณฑ์สำหรับ CareSight · ทีม CareSight · ARIC มหาวิทยาลัยแม่ฟ้าหลวง ตัวเลขสเปกเป็นเป้าหมายการออกแบบ ยังไม่ใช่ค่าที่ทดสอบแล้ว ช่องในวงเล็บ [ ] ให้เติมข้อมูลจริงก่อนพิมพ์
+</footer>
+
+<!-- ================= FACE TEMPLATES ================= -->
+<template id="t-front">
+  <div class="art navyface">
+    <div class="foil"></div>
+    <div style="position:absolute;left:30px;top:30px;width:250px;display:flex;flex-direction:column;gap:14px">
+      <div class="logo-row"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg><div class="logo-word">Care<i>Sight</i></div></div>
+      <div style="font:600 25px/1.35 var(--serif);margin-top:8px">อยู่คนเดียว<br>แต่ไม่เคยอยู่ลำพัง</div>
+      <div style="font-size:11.5px;line-height:1.6;color:var(--goldl)">ตรวจจับการล้ม · โค้ชออกกำลังกาย<br>พูดคุยภาษาไทย</div>
+    </div>
+    <div style="position:absolute;right:14px;top:78px;width:236px">
+      <svg viewBox="0 0 420 300" width="100%" aria-hidden="true"><use href="#devArt"/></svg>
+    </div>
+    <div style="position:absolute;right:28px;top:28px;font-size:10.5px;color:var(--goldl);border:1px solid rgba(194,160,106,.6);border-radius:999px;padding:4px 10px">ติดตั้งเอง 5 นาที</div>
+    <div style="position:absolute;left:10px;right:10px;bottom:10px;height:58px;background:var(--ivory);color:var(--navy);display:flex;align-items:center;justify-content:space-around;padding:0 12px">
+      <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600"><svg class="icon" style="color:var(--goldd)"><use href="#i-moon"/></svg>เห็นในที่มืด</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600"><svg class="icon" style="color:var(--goldd)"><use href="#i-spk"/></svg>พูดไทย ถามอาการ</div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600"><svg class="icon" style="color:var(--goldd)"><use href="#i-lock"/></svg>ไม่ส่งวิดีโอออกนอกห้อง</div>
+    </div>
+  </div>
+</template>
+
+<template id="t-back">
+  <div class="art ivoryface" style="padding:24px 26px;display:grid;grid-template-columns:1.05fr 1fr;gap:18px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="font:600 16px/1.4 var(--serif)">กล้องเดียว 2 หน้าที่<br><span style="color:var(--goldd)">กลางคืนเฝ้าระวัง · กลางวันเป็นโค้ช</span></div>
+      <div style="display:grid;gap:7px">
+        <div style="display:flex;gap:8px"><svg class="icon" style="color:var(--goldd)"><use href="#i-eye"/></svg><div class="mini"><b>ตรวจจับการล้มตลอดคืน</b><br>AI วิเคราะห์ท่าทางในเครื่อง</div></div>
+        <div style="display:flex;gap:8px"><svg class="icon" style="color:var(--goldd)"><use href="#i-chat"/></svg><div class="mini"><b>ถามอาการด้วยเสียง</b><br>"คุณยาย เป็นอะไรไหมคะ"</div></div>
+        <div style="display:flex;gap:8px"><svg class="icon" style="color:var(--goldd)"><use href="#i-bell"/></svg><div class="mini"><b>แจ้งเตือนทาง LINE</b><br>ถึงลูกหลานและเจ้าหน้าที่ทุกเวลา</div></div>
+        <div style="display:flex;gap:8px"><svg class="icon" style="color:var(--goldd)"><use href="#i-run"/></svg><div class="mini"><b>โค้ชภาษาไทย 5 ท่า</b><br>นับครั้ง แนะนำท่า สรุปคะแนน</div></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="background:var(--navy);border-radius:12px;padding:8px">
+        <svg viewBox="0 0 420 300" width="100%" aria-hidden="true"><use href="#devArt"/></svg>
+      </div>
+      <div class="mini" style="color:var(--m)"><b style="color:var(--navy)">ในห้อง:</b> กล้อง → AI ในเครื่อง → ถามอาการ<br><b style="color:var(--navy)">นอกห้อง:</b> ส่งเฉพาะเหตุการณ์และคะแนน<br><b style="color:var(--goldd)">ต่อกล้องเสริมได้อีก 3 ห้อง</b></div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto">
+        <div class="mini" style="color:var(--m2)">ARIC · ม.แม่ฟ้าหลวง<br>[เลขทะเบียน / มอก.]</div>
+        <div class="barcode" aria-hidden="true" data-barcode></div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="t-right">
+  <div class="art navyface" style="padding:22px 18px;display:flex;flex-direction:column;gap:12px">
+    <div class="foil"></div>
+    <div style="font:600 17px/1.3 var(--serif)">ติดตั้ง 3 ขั้น</div>
+    <div style="display:flex;gap:9px"><span class="step-n" style="width:26px;height:26px;line-height:26px;font-size:13px">1</span><div class="mini"><b>วาง</b><br>ใต้ทีวี ตรงกลาง</div></div>
+    <div style="display:flex;gap:9px"><span class="step-n" style="width:26px;height:26px;line-height:26px;font-size:13px">2</span><div class="mini"><b>เสียบ</b><br>ส้ม → ทีวี<br>กรมท่า → ปลั๊กไฟ</div></div>
+    <div style="display:flex;gap:9px"><span class="step-n" style="width:26px;height:26px;line-height:26px;font-size:13px">3</span><div class="mini"><b>ทักทาย</b><br>สแกน QR บนจอด้วย LINE</div></div>
+    <div style="margin-top:auto;border-top:1px solid rgba(194,160,106,.4);padding-top:10px;color:var(--goldl)" class="mini">ไม่ต้องใช้เครื่องมือ<br>ไม่ต้องเจาะผนัง</div>
+  </div>
+</template>
+
+<template id="t-left">
+  <div class="art ivoryface" style="padding:22px 18px;display:flex;flex-direction:column;gap:10px">
+    <div style="font:600 17px/1.3 var(--serif)">ในกล่อง</div>
+    <div class="mini" style="display:grid;gap:9px">
+      <div><b style="color:var(--goldd)">1</b> CareSight Hub<br>+ สาย HDMI ติดเครื่อง</div>
+      <div><b style="color:var(--goldd)">2</b> อะแดปเตอร์ USB-C</div>
+      <div><b style="color:var(--goldd)">3</b> แผ่นรองกันลื่น<br>+ สติกเกอร์ยินยอม</div>
+      <div><b style="color:var(--goldd)">QS</b> การ์ดเริ่มใช้งาน</div>
+    </div>
+    <div style="margin-top:auto;display:flex;gap:8px;align-items:center;color:var(--m2)">
+      <svg class="icon" aria-hidden="true"><use href="#i-recycle"/></svg><span class="mini">กระดาษ 100%<br>รีไซเคิลได้</span>
+    </div>
+  </div>
+</template>
+
+<template id="t-top">
+  <div class="art navyface" style="display:flex;align-items:center;justify-content:space-between;padding:0 34px">
+    <div class="foil"></div>
+    <div class="logo-row"><svg width="40" height="40" aria-hidden="true"><use href="#mark"/></svg><div><div class="logo-word" style="font-size:28px">Care<i>Sight</i></div><div style="font-size:11px;color:var(--goldl);margin-top:6px">อยู่คนเดียว แต่ไม่เคยอยู่ลำพัง</div></div></div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+      <div style="width:54px;height:54px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center"><svg class="icon" style="color:var(--goldl);width:22px;height:22px"><use href="#i-up"/></svg></div>
+      <div class="mini" style="color:var(--goldl)">ยกฝาขึ้น</div>
+    </div>
+  </div>
+</template>
+
+<template id="t-bottom">
+  <div class="art ivoryface" style="padding:16px 24px;display:flex;gap:22px;align-items:center">
+    <div style="display:flex;gap:14px;color:var(--navy)">
+      <div style="text-align:center" class="mini"><svg class="icon" style="width:28px;height:28px"><use href="#i-up"/></svg><br>ด้านนี้ขึ้น</div>
+      <div style="text-align:center" class="mini"><svg class="icon" style="width:28px;height:28px"><use href="#i-glass"/></svg><br>ระวังแตก</div>
+      <div style="text-align:center" class="mini"><svg class="icon" style="width:28px;height:28px"><use href="#i-umb"/></svg><br>ห้ามเปียก</div>
+    </div>
+    <div class="mini" style="color:var(--m);flex:1">ผลิตโดย [ชื่อผู้ผลิต] · พัฒนาโดยศูนย์วิจัย ARIC มหาวิทยาลัยแม่ฟ้าหลวง<br>อุปกรณ์ช่วยเฝ้าระวัง ไม่ใช่อุปกรณ์การแพทย์ ไม่ทดแทนการดูแลโดยบุคลากร<br>[เลขทะเบียน กสทช. / มอก.] · [ประเทศที่ผลิต]</div>
+  </div>
+</template>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-face]').forEach(function(el){
+    var t=document.getElementById('t-'+el.dataset.face);
+    if(t) el.appendChild(t.content.cloneNode(true));
+  });
+  document.querySelectorAll('[data-barcode]').forEach(function(b){
+    [2,1,1,3,1,2,1,1,2,3,1,1,2,1,3,1,2,2,1,1,3,1,1,2,1,2,3,1,1,2].forEach(function(w,i){var s=document.createElement('i');s.style.width=w+'px';if(i%2)s.style.background='transparent';b.appendChild(s);});
+  });
+
+  var box=document.getElementById('box3d'), stage=document.getElementById('stage');
+  var small=function(){return matchMedia('(max-width:560px)').matches?.45:matchMedia('(max-width:960px)').matches?.6:.82;};
+  var rx=-14, ry=-32, spinTimer=null;
+  function apply(){ box.style.transform='scale('+small()+') rotateX('+rx+'deg) rotateY('+ry+'deg)'; }
+  var views={hero:[-14,-32],front:[0,0],back:[0,180],right:[0,-90],left:[0,90],top:[-90,0]};
+  var btns=document.querySelectorAll('[data-view]');
+  function press(v){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.view===v?'true':'false');});}
+  function stopSpin(){ if(spinTimer){clearInterval(spinTimer);spinTimer=null;box.classList.remove('dragging');} }
+  btns.forEach(function(b){ b.addEventListener('click',function(){
+    var v=b.dataset.view; stopSpin(); press(v);
+    if(v==='spin'){ box.classList.add('dragging'); rx=-14; spinTimer=setInterval(function(){ry-=.6;apply();},16); return; }
+    var t=views[v]; var cur=((ry%360)+360)%360, tgt=((t[1]%360)+360)%360, d=tgt-cur;
+    if(d>180)d-=360; if(d<-180)d+=360; ry+=d; rx=t[0]; apply();
+  });});
+  var drag=null;
+  stage.addEventListener('pointerdown',function(e){ stopSpin(); drag={x:e.clientX,y:e.clientY,rx:rx,ry:ry}; box.classList.add('dragging'); stage.setPointerCapture(e.pointerId); press(''); });
+  stage.addEventListener('pointermove',function(e){ if(!drag)return; ry=drag.ry+(e.clientX-drag.x)*.4; rx=Math.max(-90,Math.min(90,drag.rx-(e.clientY-drag.y)*.3)); apply(); });
+  function end(){ drag=null; box.classList.remove('dragging'); }
+  stage.addEventListener('pointerup',end); stage.addEventListener('pointercancel',end);
+  window.addEventListener('resize',apply);
+  apply();
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+{
+  const T = window.THREE, PI = Math.PI;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const rrect = (w, h, r) => {
+    const s = new T.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -PI / 2, 0);
+    s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, PI / 2);
+    s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, PI / 2, PI);
+    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, PI, 1.5 * PI);
+    return s;
+  };
+  // average normals of coincident vertices so extruded curves shade smoothly (creases > 60° kept)
+  const smooth = (geo) => {
+    const pos = geo.attributes.position, nor = geo.attributes.normal, n = pos.count;
+    const map = new Map(), key = (i) => `${Math.round(pos.getX(i) * 1e4)},${Math.round(pos.getY(i) * 1e4)},${Math.round(pos.getZ(i) * 1e4)}`;
+    for (let i = 0; i < n; i++) { const k = key(i); (map.get(k) || map.set(k, []).get(k)).push(i); }
+    const out = new Float32Array(n * 3), a = new T.Vector3(), b = new T.Vector3(), s = new T.Vector3();
+    for (const ids of map.values()) {
+      for (const i of ids) {
+        a.fromBufferAttribute(nor, i); s.set(0, 0, 0);
+        for (const j of ids) { b.fromBufferAttribute(nor, j); if (a.dot(b) > 0.5) s.add(b); }
+        s.normalize(); out[i * 3] = s.x; out[i * 3 + 1] = s.y; out[i * 3 + 2] = s.z;
+      }
+    }
+    geo.setAttribute('normal', new T.BufferAttribute(out, 3));
+    return geo;
+  };
+  const extrude = (shape, depth, bevel, seg = 4) => smooth(new T.ExtrudeGeometry(shape,
+    { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: seg, curveSegments: 40 }));
+
+  // ---------- one viewer: renderer, studio light, orbit camera, numbered pins ----------
+  const makeViewer = (host, cfg) => {
+    if (T.ColorManagement) T.ColorManagement.legacyMode = false;
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    host.appendChild(renderer.domElement);
+
+    const scene = new T.Scene();
+    const cam = new T.PerspectiveCamera(30, 4 / 3, 0.1, 100);
+    const target = new T.Vector3(...cfg.target);
+
+    const pm = new T.PMREMGenerator(renderer);
+    const es = new T.Scene();
+    es.add(new T.Mesh(new T.BoxGeometry(20, 12, 20), new T.MeshBasicMaterial({ color: 0x5a6274, side: T.BackSide })));
+    const panel = (w, h, c, pos, rot) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide }));
+      m.position.set(...pos); m.rotation.set(...rot); es.add(m);
+    };
+    panel(10, 6, 0xffffff, [0, 5.8, 0], [PI / 2, 0, 0]);
+    panel(6, 4, 0xfff0dc, [-9.8, 2, 2], [0, PI / 2, 0]);
+    panel(5, 3, 0xffffff, [4, 2, 9.8], [0, PI, 0]);
+    panel(4, 3, 0xdfe8ff, [6, 2, -9.8], [0, 0, 0]);
+    scene.environment = pm.fromScene(es, 0.04).texture;
+
+    scene.add(new T.HemisphereLight(0xffffff, 0x334466, 0.35));
+    const keyL = new T.DirectionalLight(0xfff4e6, 1.1);
+    keyL.position.set(3, 6, 4); keyL.castShadow = true;
+    keyL.shadow.mapSize.set(1024, 1024);
+    Object.assign(keyL.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
+    keyL.shadow.radius = 6; keyL.shadow.bias = -0.0006; keyL.shadow.normalBias = 0.03;
+    scene.add(keyL);
+    const rimL = new T.DirectionalLight(0xc9d8ff, 0.5); rimL.position.set(-4, 3, -4); scene.add(rimL);
+    const ground = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: 0.35 }));
+    ground.rotation.x = -PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+    const std = (o) => new T.MeshStandardMaterial(o);
+    const M = {
+      ivory: std({ color: 0xefe8dc, roughness: 0.62 }),
+      gold: std({ color: 0xd2b07a, metalness: 1, roughness: 0.3 }),
+      goldBrushed: std({ color: 0xc9a76b, metalness: 1, roughness: 0.42 }),
+      goldShell: std({ color: 0xd2b07a, metalness: 1, roughness: 0.3, side: T.DoubleSide }),
+      orange: new T.MeshPhysicalMaterial({ color: 0xe8613c, roughness: 0.35, clearcoat: 0.6 }),
+      black: std({ color: 0x05080f, roughness: 0.25 }),
+      glass: new T.MeshPhysicalMaterial({ color: 0x0a1224, roughness: 0.08, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.04 }),
+      navyGloss: new T.MeshPhysicalMaterial({ color: 0x10264b, roughness: 0.25, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08 }),
+      lensRing: std({ color: 0x1b2438, metalness: 0.6, roughness: 0.3 }),
+      lens: new T.MeshPhysicalMaterial({ color: 0x0d1830, roughness: 0.04, metalness: 0.3, clearcoat: 1 }),
+      ir: std({ color: 0x3a1414, emissive: 0x551010, roughness: 0.3 }),
+      cable: std({ color: 0xcfc8bc, roughness: 0.8 }),
+      navy: std({ color: 0x0b1f3f, roughness: 0.5 }),
+    };
+    const root = new T.Group(); scene.add(root);
+    const add = (geo, mat, x = 0, y = 0, z = 0, parent = root) => {
+      const m = new T.Mesh(geo, mat); m.position.set(x, y, z);
+      m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+    };
+
+    const api = cfg.build({ scene, root, add, M, std, renderer });
+
+    const anchors = api.anchors.map((a, i) => {
+      const el = document.createElement('span');
+      el.className = 'pin'; el.textContent = i + 1; el.setAttribute('aria-hidden', 'true');
+      host.appendChild(el);
+      return { ...a, el };
+    });
+
+    const home = cfg.home;
+    let th = home.th, ph = home.ph, rad = home.r, vth = 0, vph = 0;
+    let spin = !reduce, drag = null, w = 1, h = 1;
+    const place = () => {
+      cam.position.set(target.x + rad * Math.sin(ph) * Math.sin(th), target.y + rad * Math.cos(ph), target.z + rad * Math.sin(ph) * Math.cos(th));
+      cam.lookAt(target);
+    };
+    const spinBtn = document.getElementById(cfg.spin);
+    const setSpin = (v) => { spin = v; spinBtn.setAttribute('aria-pressed', String(v)); };
+    setSpin(spin);
+    spinBtn.addEventListener('click', () => setSpin(!spin));
+    document.getElementById(cfg.reset).addEventListener('click', () => { th = home.th; ph = home.ph; rad = home.r; vth = vph = 0; });
+
+    const clampPh = (v) => Math.min(1.5, Math.max(0.25, v));
+    host.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY }; vth = vph = 0; setSpin(false);
+      host.setPointerCapture(e.pointerId);
+    });
+    host.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      vth = -(e.clientX - drag.x) * 0.008; vph = -(e.clientY - drag.y) * 0.006;
+      th += vth; ph = clampPh(ph + vph);
+      drag = { x: e.clientX, y: e.clientY };
+    });
+    const up = () => { drag = null; };
+    host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+    host.addEventListener('wheel', (e) => {
+      e.preventDefault(); rad = Math.min(cfg.zoom[1], Math.max(cfg.zoom[0], rad * (1 + e.deltaY * 0.001)));
+    }, { passive: false });
+    host.addEventListener('keydown', (e) => {
+      const k = e.key; let used = true;
+      if (k === 'ArrowLeft') th += 0.2; else if (k === 'ArrowRight') th -= 0.2;
+      else if (k === 'ArrowUp') ph = clampPh(ph - 0.12); else if (k === 'ArrowDown') ph = clampPh(ph + 0.12);
+      else if (k === '+' || k === '=') rad = Math.max(cfg.zoom[0], rad * 0.9); else if (k === '-') rad = Math.min(cfg.zoom[1], rad * 1.1);
+      else used = false;
+      if (used) { e.preventDefault(); setSpin(false); }
+    });
+
+    const ro = new ResizeObserver(() => {
+      w = host.clientWidth; h = host.clientHeight;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    });
+    ro.observe(host);
+    let onScreen = true;
+    const io = new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; });
+    io.observe(host);
+
+    const p = new T.Vector3(), n = new T.Vector3(), toCam = new T.Vector3();
+    const frame = (t) => {
+      requestAnimationFrame(frame);
+      if (!onScreen) return;
+      if (spin) th += 0.004;
+      else if (!drag) { th += vth; ph = clampPh(ph + vph); vth *= 0.92; vph *= 0.92; }
+      if (api.update) api.update(t);
+      place();
+      root.updateMatrixWorld();
+      renderer.render(scene, cam);
+      anchors.forEach((a) => {
+        const obj = a.on || root;
+        p.set(...a.p()); obj.localToWorld(p);
+        n.set(...a.n).transformDirection(obj.matrixWorld);
+        toCam.copy(cam.position).sub(p);
+        const vis = (a.show ? a.show() : true) && toCam.dot(n) > 0;
+        p.project(cam);
+        a.el.style.transform = `translate(${(p.x + 1) / 2 * w}px, ${(1 - p.y) / 2 * h}px)`;
+        a.el.style.opacity = vis ? 1 : 0;
+      });
+    };
+    place();
+    host.classList.add('ready');
+    requestAnimationFrame(frame);
+  };
+
+  // ---------- CareSight Hub ----------
+  const buildHub = ({ scene, root, add, M, std, renderer }) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    const fx = cv.getContext('2d');
+    fx.fillStyle = '#6f675d'; fx.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 2600; i++) {
+      fx.fillStyle = ['#5d564d', '#857c70', '#686057', '#7a7166'][i % 4];
+      fx.fillRect((i * 37) % 128, (i * 61 + (i >> 7) * 3) % 128, 2, 1);
+    }
+    const tex = new T.CanvasTexture(cv);
+    tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(7, 7);
+    tex.encoding = T.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const fabric = std({ map: tex, roughness: 0.95 });
+
+    const W = 3.0, D = 1.4;
+    const slab = (y0, h, b, mat, inset = 0) => {
+      const k = b + inset;
+      const geo = extrude(rrect(W - 2 * k, D - 2 * k, D / 2 - k), Math.max(0.001, h - 2 * b), b, 8);
+      geo.rotateX(-PI / 2);
+      const m = add(geo, mat, 0, y0 + b, 0); m.receiveShadow = false; return m;
+    };
+    slab(0, 0.13, 0.03, M.goldBrushed, 0.14);
+    const glowM = new T.MeshBasicMaterial({ color: 0xffd7a0, toneMapped: false });
+    slab(0.1, 0.04, 0, glowM, 0.1);
+    slab(0.12, 0.9, 0.06, fabric);
+    slab(0.97, 0.45, 0.21, M.ivory);
+    const TOP = 1.42;
+
+    // glass clock display
+    const GY = 0.6, GZ = D / 2;
+    add(extrude(rrect(1.56, 0.46, 0.23), 0.02, 0.012), M.glass, 0, GY, GZ);
+    const dc = document.createElement('canvas'); dc.width = 1024; dc.height = 300;
+    const dx = dc.getContext('2d');
+    const dTex = new T.CanvasTexture(dc); dTex.encoding = T.sRGBEncoding; dTex.anisotropy = 8;
+    const screen = new T.Mesh(new T.PlaneGeometry(1.56, 0.457), new T.MeshBasicMaterial({ map: dTex, transparent: true, toneMapped: false }));
+    screen.position.set(0, GY, GZ + 0.034); root.add(screen);
+
+    // top: camera stem + head (centre back), help button (right), mute (left)
+    add(new T.CylinderGeometry(0.17, 0.19, 0.03, 48), M.gold, 0, TOP + 0.005, -0.12);
+    add(new T.CylinderGeometry(0.075, 0.09, 0.34, 32), M.goldBrushed, 0, TOP + 0.17, -0.12);
+    const HY = TOP + 0.34 + 0.22;
+    const head = new T.Group(); head.position.set(0, HY, -0.12); head.rotation.x = 0.1; root.add(head);
+    const hg = new T.CapsuleGeometry(0.24, 0.62, 12, 48); hg.rotateZ(PI / 2);
+    add(hg, M.navyGloss, 0, 0, 0, head);
+    [-0.31, 0.31].forEach((x) => { const r = new T.TorusGeometry(0.242, 0.011, 10, 64); r.rotateY(PI / 2); add(r, M.gold, x, 0, 0, head); });
+    const lr = new T.CylinderGeometry(0.12, 0.12, 0.03, 48); lr.rotateX(PI / 2);
+    add(lr, M.lensRing, -0.1, 0, 0.235, head);
+    const lens = add(new T.SphereGeometry(0.085, 40, 20), M.lens, -0.1, 0, 0.25, head); lens.scale.z = 0.4;
+    const irg = new T.CylinderGeometry(0.03, 0.03, 0.02, 20); irg.rotateX(PI / 2);
+    add(irg, M.ir, -0.36, 0, 0.215, head);
+    add(new T.SphereGeometry(0.02, 12, 8), std({ color: 0x3ddc84, emissive: 0x3ddc84, emissiveIntensity: 1 }), 0.12, 0.15, 0.18, head);
+    const shutter = new T.Group(); head.add(shutter);
+    const sg = new T.CylinderGeometry(0.29, 0.29, 0.3, 48, 1, true, -0.85, 1.7); sg.rotateZ(PI / 2);
+    add(sg, M.goldShell, 0, 0, 0, shutter);
+    add(new T.BoxGeometry(0.04, 0.12, 0.02), std({ color: 0xf3eee6, roughness: 0.5 }), 0, 0, 0.29, shutter);
+    const SH_OPEN = 0.17, SH_CLOSED = -0.1;
+    let shTarget = SH_OPEN; shutter.position.x = SH_OPEN;
+
+    const BX = 0.82, BZ = 0.06;
+    add(new T.LatheGeometry([[0.31, 0], [0.43, 0], [0.43, 0.045], [0.415, 0.065], [0.325, 0.065], [0.31, 0.045]].map(([x, y]) => new T.Vector2(x, y)), 96), M.gold, BX, TOP - 0.01, BZ);
+    add(new T.CylinderGeometry(0.28, 0.29, 0.06, 64), M.orange, BX, TOP + 0.02, BZ);
+    const dome = add(new T.SphereGeometry(0.28, 64, 24, 0, PI * 2, 0, PI / 2), M.orange, BX, TOP + 0.05, BZ); dome.scale.y = 0.14;
+    const bc = document.createElement('canvas'); bc.width = bc.height = 256;
+    const bx = bc.getContext('2d');
+    const bTex = new T.CanvasTexture(bc); bTex.encoding = T.sRGBEncoding;
+    const label = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), new T.MeshBasicMaterial({ map: bTex, transparent: true, toneMapped: false }));
+    label.rotation.x = -PI / 2; label.position.set(BX, TOP + 0.092, BZ); root.add(label);
+    const hole = new T.CylinderGeometry(0.022, 0.022, 0.02, 16);
+    [[-0.5, 0.3], [-0.5, -0.3], [0.32, 0.36], [0.32, -0.34]].forEach(([x, z]) => add(hole, M.black, x, TOP - 0.004, z));
+    add(new T.CylinderGeometry(0.085, 0.09, 0.03, 40), std({ color: 0xd9d0c1, roughness: 0.6 }), -0.95, TOP - 0.005, 0.05);
+
+    // status glow on the table
+    const hc = document.createElement('canvas'); hc.width = hc.height = 256;
+    const hx = hc.getContext('2d');
+    const gr = hx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    hx.fillStyle = gr; hx.fillRect(0, 0, 256, 256);
+    const haloM = new T.MeshBasicMaterial({ map: new T.CanvasTexture(hc), color: 0xffd7a0, transparent: true, opacity: 0.4, depthWrite: false, toneMapped: false });
+    const halo = new T.Mesh(new T.PlaneGeometry(5, 2.9), haloM);
+    halo.rotation.x = -PI / 2; halo.position.y = 0.004; halo.renderOrder = -1; scene.add(halo);
+
+    const cable = (pts, plugMat, plugSize, end) => {
+      add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q))), 64, 0.04, 12, false), M.cable);
+      add(new T.BoxGeometry(...plugSize), plugMat, ...end);
+    };
+    cable([[0.7, 0.2, -0.66], [0.8, 0.1, -1.1], [1.3, 0.04, -1.6], [2.0, 0.04, -1.8]], M.orange, [0.34, 0.09, 0.2], [2.15, 0.05, -1.8]);
+    cable([[-0.7, 0.2, -0.66], [-0.8, 0.1, -1.2], [-1.4, 0.04, -1.7], [-2.0, 0.04, -1.9]], M.navy, [0.4, 0.2, 0.28], [-2.2, 0.1, -1.9]);
+
+    // display + state
+    const days = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+    const states = [{ n: 'ปกติ', c: 0xffd7a0, o: 0.4 }, { n: 'กำลังฟัง', c: 0xf2894f, o: 0.7 }, { n: 'แจ้งเตือน', c: 0xff3b30, o: -1 }];
+    let si = 0;
+    const line = (txt, size, weight, fam, color, y) => {
+      let f = `${weight} ${size}px ${fam}`; dx.font = f;
+      const wd = dx.measureText(txt).width, k = wd > 860 ? 860 / wd : 1;
+      dx.font = `${weight} ${Math.floor(size * k)}px ${fam}`; dx.fillStyle = color; dx.textAlign = 'center'; dx.fillText(txt, 512, y);
+    };
+    const thai = '"Noto Sans Thai", sans-serif';
+    const drawScreen = () => {
+      dx.clearRect(0, 0, 1024, 300);
+      const now = new Date(), closed = shTarget === SH_CLOSED;
+      if (si === 0) {
+        line(String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), 160, 600, 'Inter, sans-serif', '#F7F3EC', 182);
+        line(closed ? 'ปิดกล้องอยู่' : 'วัน' + days[now.getDay()] + ' · ดูแลอยู่', 54, 500, thai, closed ? '#ffb08f' : '#E6D3AE', 262);
+      } else if (si === 1) {
+        line('กำลังฟังค่ะ', 120, 600, thai, '#F7F3EC', 172);
+        line('พูดได้เลยค่ะ', 54, 500, thai, '#ffb08f', 256);
+      } else {
+        line('แจ้งลูกหลานแล้ว', 110, 600, thai, '#F7F3EC', 166);
+        line('ความช่วยเหลือกำลังมา', 54, 500, thai, '#ff8a80', 252);
+      }
+      dTex.needsUpdate = true;
+    };
+    const drawButton = () => {
+      bx.clearRect(0, 0, 256, 256); bx.fillStyle = '#fff'; bx.textAlign = 'center';
+      bx.font = '600 50px "Noto Sans Thai", sans-serif'; bx.fillText('ช่วยด้วย', 128, 150);
+      bTex.needsUpdate = true;
+    };
+    drawScreen(); drawButton();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawScreen(); drawButton(); });
+    setInterval(drawScreen, 30000);
+
+    const shBtn = document.getElementById('dvShutter');
+    shBtn.addEventListener('click', () => {
+      const closing = shTarget === SH_OPEN;
+      shTarget = closing ? SH_CLOSED : SH_OPEN;
+      shBtn.setAttribute('aria-pressed', String(closing));
+      shBtn.textContent = closing ? 'เปิดกล้อง' : 'ปิดกล้อง';
+      drawScreen();
+    });
+    const lightBtn = document.getElementById('dvLight');
+    const setState = () => {
+      const s = states[si];
+      haloM.color.setHex(s.c); glowM.color.setHex(s.c);
+      haloM.opacity = s.o < 0 ? 0.7 : s.o;
+      lightBtn.textContent = 'สถานะ: ' + s.n;
+      drawScreen();
+    };
+    lightBtn.addEventListener('click', () => { si = (si + 1) % states.length; setState(); });
+    setState();
+
+    return {
+      anchors: [
+        { p: () => [-0.86, GY + 0.2, GZ + 0.03], n: [0, 0, 1] },
+        { on: head, p: () => [-0.34, -0.2, 0.16], n: [0, -0.3, 1] },
+        { p: () => [-0.9, 0.24, GZ], n: [0, 0, 1] },
+        { p: () => [-0.5, TOP + 0.01, 0.3], n: [0, 1, 0] },
+        { p: () => [1.75, 0.0, 0.7], n: [0, 1, 0] },
+        { p: () => [BX + 0.2, TOP + 0.1, BZ + 0.15], n: [0, 1, 0] },
+      ],
+      update: (t) => {
+        shutter.position.x += (shTarget - shutter.position.x) * (reduce ? 1 : 0.12);
+        if (states[si].o < 0 && !reduce) haloM.opacity = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(t / 160));
+      },
+    };
+  };
+
+  // ---------- add-on room camera ----------
+  const buildCam = ({ scene, root, add, M, std }) => {
+    const stand = new T.Group(); root.add(stand);
+    add(new T.LatheGeometry([[0, 0], [0.46, 0], [0.48, 0.03], [0.46, 0.07], [0, 0.07]].map(([x, y]) => new T.Vector2(x, y)), 96), M.goldBrushed, 0, 0, 0, stand);
+    add(new T.CylinderGeometry(0.045, 0.055, 0.36, 32), M.gold, 0, 0.25, 0, stand);
+    add(new T.SphereGeometry(0.095, 32, 20), M.gold, 0, 0.47, 0, stand);
+    add(new T.TubeGeometry(new T.CatmullRomCurve3([[0, 0.04, -0.4], [0, 0.03, -0.9], [0.4, 0.02, -1.4], [1.0, 0.02, -1.6]].map((q) => new T.Vector3(...q))), 48, 0.025, 10, false), M.cable, 0, 0, 0, stand);
+
+    const wall = new T.Group(); wall.visible = false; root.add(wall);
+    add(new T.BoxGeometry(3.2, 2.8, 0.06), std({ color: 0x1d3560, roughness: 0.9 }), 0, 1.2, -0.75, wall);
+    const plate = new T.CylinderGeometry(0.22, 0.22, 0.04, 48); plate.rotateX(PI / 2);
+    add(plate, M.goldBrushed, 0, 1.2, -0.7, wall);
+    const arm = new T.CylinderGeometry(0.04, 0.04, 0.2, 24); arm.rotateX(PI / 2);
+    add(arm, M.gold, 0, 1.2, -0.6, wall);
+
+    const body = new T.Group(); root.add(body);
+    const shell = add(new T.SphereGeometry(0.55, 72, 48), M.ivory, 0, 0, 0, body); shell.scale.set(1, 0.95, 0.68);
+    const face = new T.CylinderGeometry(0.4, 0.4, 0.03, 72); face.rotateX(PI / 2);
+    add(face, M.glass, 0, 0, 0.385, body);
+    add(new T.TorusGeometry(0.405, 0.028, 16, 96), M.gold, 0, 0, 0.385, body);
+    const lr = new T.CylinderGeometry(0.11, 0.11, 0.03, 48); lr.rotateX(PI / 2);
+    add(lr, M.lensRing, 0, 0.08, 0.405, body);
+    const lens = add(new T.SphereGeometry(0.075, 40, 20), M.lens, 0, 0.08, 0.415, body); lens.scale.z = 0.4;
+    const irg = new T.CylinderGeometry(0.025, 0.025, 0.02, 20); irg.rotateX(PI / 2);
+    add(irg, M.ir, -0.22, 0.08, 0.402, body); add(irg, M.ir, 0.22, 0.08, 0.402, body);
+    const holeG = new T.CylinderGeometry(0.014, 0.014, 0.01, 12); holeG.rotateX(PI / 2);
+    for (let i = -3; i <= 3; i++) add(holeG, std({ color: 0x3a4a6e, roughness: 0.5 }), i * 0.05, -0.17, 0.402, body);
+    add(new T.SphereGeometry(0.018, 12, 8), std({ color: 0x3ddc84, emissive: 0x3ddc84, emissiveIntensity: 1 }), 0, -0.25, 0.402, body);
+    const slider = add(extrude(rrect(0.24, 0.24, 0.08), 0.015, 0.008), M.gold, 0.25, 0.08, 0.418, body);
+    const SL_OPEN = 0.25, SL_CLOSED = 0;
+    let slTarget = SL_OPEN;
+
+    let wallMode = false;
+    const setMount = () => {
+      stand.visible = !wallMode; wall.visible = wallMode;
+      if (wallMode) { body.position.set(0, 1.2, -0.18); body.rotation.set(0.22, 0, 0); }
+      else { body.position.set(0, 0.98, 0); body.rotation.set(0, 0, 0); }
+    };
+    setMount();
+    const mBtn = document.getElementById('acMount');
+    mBtn.addEventListener('click', () => {
+      wallMode = !wallMode; setMount();
+      mBtn.setAttribute('aria-pressed', String(wallMode));
+      mBtn.textContent = wallMode ? 'ดูแบบตั้งโต๊ะ' : 'ดูแบบติดผนัง';
+    });
+    const sBtn = document.getElementById('acShutter');
+    sBtn.addEventListener('click', () => {
+      const closing = slTarget === SL_OPEN;
+      slTarget = closing ? SL_CLOSED : SL_OPEN;
+      sBtn.setAttribute('aria-pressed', String(closing));
+      sBtn.textContent = closing ? 'เปิดกล้อง' : 'ปิดกล้อง';
+    });
+
+    return {
+      anchors: [
+        { on: body, p: () => [-0.22, 0.2, 0.41], n: [0, 0, 1] },
+        { on: body, p: () => [slider.position.x + 0.1, -0.02, 0.43], n: [0, 0, 1] },
+        { on: body, p: () => [0.2, -0.17, 0.41], n: [0, 0, 1] },
+        { p: () => (wallMode ? [0.3, 1.2, -0.66] : [0.34, 0.07, 0.3]), n: [0, 0.6, 1] },
+      ],
+      update: () => { slider.position.x += (slTarget - slider.position.x) * (reduce ? 1 : 0.12); },
+    };
+  };
+
+  const hubHost = document.getElementById('dev3d'), camHost = document.getElementById('cam3d');
+  if (T) {
+    try {
+      makeViewer(hubHost, { build: buildHub, target: [0, 0.95, 0], home: { th: 0.42, ph: 1.2, r: 7.4 }, zoom: [4, 12], spin: 'dvSpin', reset: 'dvReset' });
+    } catch (err) { console.error(err); hubHost.classList.remove('ready'); }
+    try {
+      makeViewer(camHost, { build: buildCam, target: [0, 0.85, 0], home: { th: 0.5, ph: 1.25, r: 4.6 }, zoom: [2.5, 8], spin: 'acSpin', reset: 'acReset' });
+    } catch (err) { console.error(err); camHost.classList.remove('ready'); }
+  }
+}
+</script>
+</body>
+</html>
