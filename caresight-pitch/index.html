@@ -1,0 +1,1739 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareSight · เสนอศูนย์ Wellness มหาวิทยาลัยแม่ฟ้าหลวง</title>
+<meta name="description" content="CareSight กล้อง AI บนทีวี เฝ้าการล้มและโค้ชออกกำลังกายผู้สูงอายุ โดยทีม CareSight · ARIC มหาวิทยาลัยแม่ฟ้าหลวง">
+<meta property="og:title" content="CareSight · รู้ทันทีเมื่อล้ม ป้องกันการล้มซ้ำ">
+<meta property="og:image" content="img/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F9FBFC;--sky:#E8EFF8;--peach:#F0E2DA;--navy:#0A2147;--navy2:#242B49;--blue:#3F5686;--or:#F26337;--ort:#C2410C;--g1:#E73F3A;--g2:#ED8452;--ink:#0A2147;--m:#3d4a66;--m2:#5b6680;--ln:#d5deea;--k:1;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#dfe6ef;overflow:hidden}
+body{font-family:"Noto Sans Thai",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--k));background:var(--bg);overflow:hidden}
+.s{position:absolute;inset:0;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s linear .7s}
+.s.on{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
+h1,h2,h3,h4,.pf{font-family:"Prompt",sans-serif;font-weight:500}
+h1,h2,h3,h4{text-wrap:balance}
+p,li{text-wrap:pretty}
+.nw{white-space:nowrap}
+
+/* motion */
+.a{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*1ms)}
+.a.l{transform:translateX(-40px)}.a.r{transform:translateX(40px)}.a.z{transform:scale(.94)}
+.a.m{clip-path:inset(0 0 100% 0);transform:translateY(18px);transition:clip-path 1s var(--ease),transform 1s var(--ease),opacity .4s;transition-delay:calc(var(--d,0)*1ms)}
+.s.on .a{opacity:1;transform:none;clip-path:inset(-10% -10% -20% -10%)}
+.kb{animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes pu{from{transform:scale(1);opacity:.9}to{transform:scale(3.2);opacity:0}}
+@keyframes fl{to{stroke-dashoffset:-28}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+
+/* step-by-step (หน้า 2, 5, 6) */
+.s [data-st]{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.s [data-st].in{opacity:1;transform:none}
+.s svg [data-st]{transform:none}
+.s path.draw[data-st]{opacity:1;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1.1s var(--ease)}
+.s path.draw[data-st].in{stroke-dashoffset:0}
+.hint{position:absolute;right:96px;top:96px;font-size:18px;color:var(--m2);display:flex;gap:8px;align-items:center}
+.hint i{width:10px;height:10px;border-radius:50%;background:var(--ln)}
+.hint i.in{background:var(--or)}
+
+/* type */
+.hd{position:absolute;left:96px;top:80px;width:1280px}
+.kick{font-family:"Prompt",sans-serif;font-size:22px;font-weight:500;color:var(--ort);letter-spacing:.06em}
+h2{margin-top:12px;font-size:62px;font-weight:300;line-height:1.22;letter-spacing:-.01em;color:var(--navy)}
+h2 b{font-weight:600;color:var(--navy)}
+h2 b,h2 em{white-space:nowrap}
+h2 em{font-style:normal;font-weight:600;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:16px;font-size:25px;line-height:1.6;color:var(--m)}
+.src{position:absolute;left:96px;right:96px;bottom:30px;font-size:14.5px;line-height:1.5;color:var(--m2)}
+.pg{position:absolute;right:96px;bottom:30px;font-family:"Prompt",sans-serif;font-size:15px;color:var(--m2)}
+.tag{display:inline-block;font-family:"Prompt",sans-serif;font-size:17px;font-weight:500;color:var(--ort);background:var(--peach);padding:6px 16px;border-radius:999px}
+
+/* ===== 1 cover ===== */
+.s.cov{background:var(--navy);color:#fff}
+.cvbg{position:absolute;inset:0;overflow:hidden}
+.cvbg img{width:100%;height:100%;object-fit:cover;display:block;transform-origin:60% 40%}
+.s.on .cvbg img{animation:cvz 7s var(--ease) both,kb 18s ease-in-out 7s infinite alternate}
+@keyframes cvz{from{transform:scale(1.2)}to{transform:scale(1)}}
+.cvsh{position:absolute;inset:0;background:
+ linear-gradient(90deg,rgba(6,22,50,.96) 0%,rgba(6,22,50,.88) 30%,rgba(6,22,50,.45) 48%,rgba(6,22,50,0) 62%),
+ linear-gradient(0deg,rgba(6,22,50,.85) 0%,rgba(6,22,50,0) 32%)}
+.s.on .cvsh{animation:fi 1.6s ease both}
+.cvp{position:absolute;inset:0;pointer-events:none}
+.cvp i{position:absolute;bottom:-20px;width:6px;height:6px;border-radius:50%;background:#ffc59f;box-shadow:0 0 12px 3px rgba(242,99,55,.5);opacity:0}
+.s.on .cvp i{animation:rise 9s linear infinite}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.85}80%{opacity:.5}100%{transform:translateY(-760px);opacity:0}}
+.cvtop{position:absolute;left:96px;top:48px;display:flex;align-items:center;gap:28px;background:rgba(255,255,255,.95);padding:12px 32px 12px 18px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.28)}
+.cvtop img{height:68px;width:auto;display:block}
+.cvtop .mfu{height:70px}
+.cvtop .bn{font-family:"Prompt",sans-serif;font-size:30px;font-weight:600;color:var(--navy);letter-spacing:-.01em;line-height:1}
+.cvtop .bn small{display:block;font-size:14px;font-weight:400;color:var(--m2);letter-spacing:.04em;margin-top:4px}
+.cvtop .sep{width:1px;height:46px;background:#cdd6e3}
+.cvhead{position:absolute;left:96px;top:222px;width:900px}
+.cvhead .kick{font-size:22px;letter-spacing:.16em;color:#ffb48f}
+.cov h1{margin-top:20px;font-size:108px;line-height:1.16;font-weight:300;letter-spacing:-.015em;color:#fff}
+.cov h1 span{display:block}
+.cov h1 b{font-weight:600}
+.cov h1 em{font-style:normal;font-weight:600;background:linear-gradient(90deg,#ff6a48,#ffa06e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cov .tl{margin-top:26px;font-size:28px;line-height:1.55;color:rgba(255,255,255,.88);width:760px}
+.cvnet{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.cvnet .beam{fill:url(#beamG);opacity:0}
+.s.on .cvnet .beam{animation:beam 3.2s ease-in-out 1.4s infinite alternate}
+@keyframes beam{from{opacity:.15}to{opacity:.55}}
+.cvnet .bone{stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.0;filter:drop-shadow(0 0 6px rgba(255,170,130,.9))}
+.s.on .cvnet .bone{animation:bone .5s ease forwards;animation-delay:calc(var(--d)*1ms)}
+@keyframes bone{to{opacity:.85}}
+.cvnet .jt{fill:#ff8a5c;stroke:#fff;stroke-width:3;opacity:0}
+.s.on .cvnet .jt{animation:bone .4s ease forwards;animation-delay:calc(var(--d)*1ms)}
+.cvnet .ring{fill:none;stroke:#ff8a5c;stroke-width:2.5;transform-box:fill-box;transform-origin:center}
+.s.on .cvnet .ring{animation:pu 2.4s ease-out 2.6s infinite}
+.cvping{position:absolute;left:1360px;top:600px;width:440px;display:flex;gap:16px;align-items:center;padding:18px 22px;border-radius:18px;background:rgba(255,255,255,.95);color:var(--navy);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.cvping .ic{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--g1),var(--g2));display:grid;place-items:center}
+.cvping .ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cvping b{display:block;font-family:"Prompt",sans-serif;font-size:21px;font-weight:600}
+.cvping span{display:block;font-size:18px;color:var(--m);margin-top:2px}
+.cvspk{position:absolute;left:96px;bottom:84px;width:820px;padding:22px 30px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cvspk small{display:block;font-size:18px;color:#ffb48f;letter-spacing:.06em}
+.cvspk b{display:block;font-family:"Prompt",sans-serif;font-size:34px;font-weight:500;line-height:1.3;color:#fff;margin-top:4px}
+.cov .by{position:absolute;left:96px;bottom:34px;font-size:19px;color:rgba(255,255,255,.78)}
+.cov .by b{color:#fff;font-weight:600}
+
+/* ===== 2 SPIN ===== */
+.spin{position:absolute;left:96px;right:96px;top:330px;bottom:96px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.sp{position:relative;border-radius:18px;background:#fff;border:1px solid var(--ln);overflow:hidden;display:flex;flex-direction:column}
+.sp .im{height:250px;position:relative;overflow:hidden}
+.sp .im img{width:100%;height:100%;object-fit:cover;display:block}
+.sp .bd{padding:22px 28px 26px;display:flex;flex-direction:column;flex:1}
+.sp .lt{display:flex;align-items:center;gap:12px;font-family:"Prompt",sans-serif;font-size:19px;font-weight:500;color:var(--blue)}
+.sp .lt i{font-style:normal;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:24px;font-weight:600}
+.sp h3{font-size:27px;line-height:1.38;font-weight:500;margin-top:16px;color:var(--navy)}
+.sp .num{font-family:"Prompt",sans-serif;font-size:64px;font-weight:600;line-height:1.1;color:var(--navy);margin-top:12px;letter-spacing:-.01em}
+.sp .num small{font-size:30px;font-weight:500;margin-left:6px}
+.sp p{font-size:20px;line-height:1.55;color:var(--m);margin-top:8px}
+.sp .two{display:flex;gap:20px;margin-top:12px}
+.sp .two div{flex:1}
+.sp .two .num{font-size:54px;margin-top:0}
+.sp .two p{font-size:18px;margin-top:2px}
+.sp.i .num{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp.n{background:var(--navy);border-color:var(--navy);color:#fff}
+.sp.n .im{height:100%;position:absolute;inset:0}
+.sp.n .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,33,71,.1) 10%,rgba(10,33,71,.92) 58%)}
+.sp.n .bd{position:relative;margin-top:auto;flex:none}
+.sp.n .lt{color:#ffb48f}.sp.n .lt i{background:linear-gradient(135deg,var(--g1),var(--g2))}
+.sp.n h3{color:#fff;font-size:30px}
+.sp.n p{color:rgba(255,255,255,.88)}
+.sp.n .num{color:#fff;font-size:58px}
+.quote{text-wrap:balance;font-family:"Prompt",sans-serif;font-size:20px;font-weight:500;color:var(--ort);margin-top:auto;padding-top:14px;border-top:1px solid var(--ln)}
+
+/* ===== 3 target ===== */
+.tg{position:absolute;left:96px;right:96px;top:330px;bottom:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.tc{border-radius:18px;overflow:hidden;background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column}
+.tc .im{height:290px;overflow:hidden}
+.tc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.tc .bd{padding:24px 30px;display:flex;flex-direction:column;flex:1}
+.tc .no{font-family:"Prompt",sans-serif;font-size:18px;font-weight:500;color:var(--ort)}
+.tc h3{font-size:32px;line-height:1.3;margin-top:6px}
+.tc .num{font-family:"Prompt",sans-serif;font-size:50px;font-weight:600;color:var(--blue);margin-top:10px;line-height:1.1}
+.tc .num small{font-size:24px;font-weight:500;margin-left:6px}
+.tc p{font-size:20px;line-height:1.55;color:var(--m);margin-top:8px}
+.tc .who{margin-top:auto;padding-top:14px;border-top:1px solid var(--ln);font-size:18px;color:var(--m2)}
+.tc .who b{color:var(--navy);font-weight:600}
+.fam{position:absolute;right:96px;top:92px;width:470px;display:flex;gap:18px;align-items:flex-start;background:var(--peach);border-radius:18px;padding:22px 26px}
+.fam svg{flex:none;width:40px;height:40px;stroke:var(--ort);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fam b{display:block;font-family:"Prompt",sans-serif;font-size:22px;font-weight:500;color:var(--navy);line-height:1.35}
+.fam span{display:block;font-size:18px;line-height:1.5;color:var(--navy2);margin-top:4px}
+
+/* ===== 4 product ===== */
+.prd{position:absolute;left:96px;top:330px;width:900px;height:620px;border-radius:18px;overflow:hidden}
+.prd img{width:100%;height:100%;object-fit:cover;display:block}
+.prd .pin{position:absolute;display:flex;align-items:center;gap:10px;font-family:"Prompt",sans-serif;font-size:19px;font-weight:500;color:var(--navy);background:rgba(255,255,255,.95);padding:8px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(10,33,71,.18)}
+.prd .pin i{width:12px;height:12px;border-radius:50%;background:var(--or);position:relative}
+.prd .pin i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--or);animation:pu 2s ease-out infinite}
+.sk{position:absolute;left:1050px;top:300px;width:774px;height:400px;border-radius:18px;background:var(--navy);overflow:hidden}
+.sk .vid{position:absolute;left:0;top:0;width:387px;height:400px;overflow:hidden}
+.sk .vid img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.9)}
+.sk .vid::after{content:"";position:absolute;left:0;right:0;height:3px;background:#ff8a5c;box-shadow:0 0 18px 4px rgba(255,138,92,.7);top:0;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{to{top:397px}}
+.sk svg{position:absolute;left:387px;top:0;width:387px;height:400px}
+.sk .lb{position:absolute;bottom:14px;font-size:16px;color:rgba(255,255,255,.85);background:rgba(10,33,71,.7);padding:4px 12px;border-radius:999px}
+.sk .bone2{stroke:#9fc0ff;stroke-width:5;stroke-linecap:round;fill:none;stroke-dasharray:200;stroke-dashoffset:200}
+.s.on .sk .bone2{animation:dr 1.2s var(--ease) forwards;animation-delay:calc(var(--d)*1ms)}
+@keyframes dr{to{stroke-dashoffset:0}}
+.sk .jt2{fill:var(--or);stroke:#fff;stroke-width:2.5}
+.sk .arr{position:absolute;left:363px;top:176px;width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:2}
+.sk .arr svg{position:static;width:24px;height:24px;stroke:var(--navy);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.feat{position:absolute;left:1050px;top:730px;width:774px;display:grid;grid-template-columns:1fr 1fr;gap:18px 36px}
+.feat div{position:relative;padding-top:16px}
+.feat div::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease);transition-delay:calc(var(--d,0)*1ms + 200ms)}
+.s.on .feat div::before{transform:scaleX(1)}
+.feat b{display:block;font-family:"Prompt",sans-serif;font-size:23px;font-weight:500}
+.feat span{display:block;font-size:19px;line-height:1.5;color:var(--m);margin-top:2px}
+
+/* ===== 5-6 flow ===== */
+.flow{position:absolute;left:96px;right:96px;top:340px;height:440px}
+.flow svg.wire{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wire path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}
+.wire path.run{stroke:var(--or);stroke-dasharray:6 10;animation:fl 1s linear infinite;opacity:0;transition:opacity .4s .9s}
+.wire path.run.in{opacity:1}
+.node{position:absolute;top:0;width:480px}
+.node .ic{width:120px;height:120px;border-radius:30px;background:#fff;border:2px solid var(--ln);display:grid;place-items:center;position:relative;box-shadow:0 14px 40px rgba(10,33,71,.08)}
+.node .ic svg{width:60px;height:60px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.node .ic::after{content:"";position:absolute;inset:-2px;border-radius:30px;border:2px solid var(--or);opacity:0}
+.node.in .ic::after{animation:pu2 2.2s ease-out .6s infinite}
+@keyframes pu2{from{transform:scale(1);opacity:.8}to{transform:scale(1.35);opacity:0}}
+.node .n{font-family:"Prompt",sans-serif;font-size:20px;font-weight:500;color:var(--ort);margin-top:26px}
+.node h3{font-size:34px;line-height:1.3;margin-top:4px}
+.node p{font-size:21px;line-height:1.6;color:var(--m);margin-top:10px;width:440px}
+.node .shot{margin-top:18px;width:420px;height:200px;border-radius:14px;overflow:hidden;border:1px solid var(--ln)}
+.node .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.say{display:inline-block;margin-top:14px;font-family:"Prompt",sans-serif;font-size:22px;font-weight:500;color:var(--navy);background:var(--sky);padding:10px 18px;border-radius:16px 16px 16px 4px}
+.phone{margin-top:16px;width:320px;border-radius:20px;background:var(--navy);padding:14px;box-shadow:0 16px 40px rgba(10,33,71,.2)}
+.phone .bub{background:#fff;border-radius:14px;padding:12px 16px;font-size:18px;line-height:1.5;color:var(--navy)}
+.phone .bub b{display:block;font-family:"Prompt",sans-serif;color:var(--ort);font-size:18px}
+.phone small{display:block;color:rgba(255,255,255,.7);font-size:14px;margin:0 4px 8px}
+.dash{margin-top:16px;width:420px;border-radius:16px;background:#fff;border:1px solid var(--ln);padding:16px 18px;box-shadow:0 14px 40px rgba(10,33,71,.08)}
+.dash .row{display:flex;align-items:center;gap:12px;font-size:17px;color:var(--m);padding:6px 0;border-bottom:1px solid #eef2f7}
+.dash .row:last-child{border:0}
+.dash .row b{flex:1;color:var(--navy);font-weight:500}
+.dash .bar{width:120px;height:10px;border-radius:5px;background:var(--sky);overflow:hidden}
+.dash .bar i{display:block;height:100%;background:var(--blue);border-radius:5px}
+.dash .dot{width:12px;height:12px;border-radius:50%}
+.pdpa{position:absolute;left:96px;right:96px;bottom:92px;display:flex;gap:20px;align-items:center;background:var(--navy);color:#fff;border-radius:18px;padding:22px 34px}
+.pdpa h4{font-size:24px;font-weight:500;flex:none;margin-right:12px}
+.pdpa div{flex:1;display:flex;gap:14px;align-items:center;font-size:20px;line-height:1.45;color:rgba(255,255,255,.9)}
+.pdpa svg{flex:none;width:34px;height:34px;stroke:#ffb48f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== 7 impact innovation ===== */
+.cyc{position:absolute;left:96px;top:300px;width:700px;height:700px}
+.cyc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cyc .rg{fill:none;stroke:var(--ln);stroke-width:3}
+.cyc .rgo{fill:none;stroke:var(--or);stroke-width:5;stroke-linecap:round;stroke-dasharray:1600;stroke-dashoffset:1600}
+.s.on .cyc .rgo{animation:dr2 2.4s var(--ease) .5s forwards}
+@keyframes dr2{to{stroke-dashoffset:0}}
+.cyc .orb{fill:var(--or)}
+.cyc .ctr{position:absolute;left:200px;top:250px;width:300px;text-align:center}
+.cyc .ctr b{display:block;font-family:"Prompt",sans-serif;font-size:40px;font-weight:600;line-height:1.25;color:var(--navy)}
+.cyc .ctr span{display:block;font-size:19px;color:var(--m);margin-top:8px}
+.cyc .st4{position:absolute;width:250px;text-align:center}
+.cyc .st4 i{display:block;margin:0 auto;width:66px;height:66px;border-radius:50%;background:var(--navy);color:#fff;font-family:"Prompt",sans-serif;font-style:normal;font-size:28px;font-weight:600;line-height:66px}
+.cyc .st4 b{display:inline-block;background:var(--bg);padding:4px 12px;border-radius:10px;font-family:"Prompt",sans-serif;font-size:23px;font-weight:500;margin-top:10px;line-height:1.3}
+.imp{position:absolute;left:900px;right:96px;top:330px;display:flex;flex-direction:column;gap:30px}
+.imp .it{display:flex;gap:30px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid var(--ln)}
+.imp .big{flex:none;width:250px;font-family:"Prompt",sans-serif;font-size:84px;font-weight:600;line-height:1;color:var(--navy);letter-spacing:-.02em}
+.imp .big small{font-size:40px;margin-left:4px}
+.imp .it:first-child .big{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.imp h3{font-size:28px;line-height:1.35}
+.imp p{font-size:20px;line-height:1.55;color:var(--m);margin-top:6px}
+
+/* ===== 8 positioning ===== */
+.map2{position:absolute;left:96px;top:300px;width:1120px;height:690px}
+.map2 .pl{position:absolute;left:70px;top:0;right:0;bottom:60px;border-radius:18px;background:linear-gradient(135deg,#fff 0%,#fff 50%,var(--sky) 100%);border:1px solid var(--ln)}
+.map2 .ax{position:absolute;background:var(--ln)}
+.map2 .ax.x{left:0;right:0;top:50%;height:2px}
+.map2 .ax.y{top:0;bottom:0;left:50%;width:2px}
+.map2 .lx{position:absolute;left:70px;right:0;bottom:16px;display:flex;justify-content:space-between;font-size:18px;color:var(--m2)}
+.map2 .lx b{color:var(--navy);font-weight:600}
+.map2 .ly{position:absolute;left:0;top:0;bottom:60px;width:60px}
+.map2 .ly span{position:absolute;left:30px;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font-size:18px;color:var(--m2)}
+.map2 .ly b{color:var(--navy);font-weight:600}
+.chip{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:8px 14px;box-shadow:0 8px 22px rgba(10,33,71,.08);font-size:16px;color:var(--m);white-space:nowrap}
+.chip img{height:34px;width:auto;display:block}
+.chip.dk{background:#1d3a66;border-color:#1d3a66}
+.chip.dk span{color:#fff}
+.chip span{line-height:1.3}
+.chip span b{display:block;color:var(--navy);font-size:16px;font-weight:600}
+.chip.dk span b{color:#fff}
+.chip.me{background:var(--navy);border:0;padding:14px 22px 14px 14px;box-shadow:0 18px 50px rgba(10,33,71,.35);z-index:2}
+.chip.me img{height:54px;background:#fff;border-radius:10px;padding:3px}
+.chip.me span b{color:#fff;font-size:24px;font-family:"Prompt",sans-serif}
+.chip.me span{color:#ffb48f;font-size:16px}
+.chip.me::before{content:"";position:absolute;inset:0;border-radius:14px;border:3px solid var(--or);animation:pu2 2.2s ease-out 1.6s infinite}
+.drop{opacity:0;transform:translate(-50%,-120%)!important;transition:opacity .6s var(--ease),transform .8s cubic-bezier(.2,1.4,.3,1);transition-delay:calc(var(--d,0)*1ms)}
+.s.on .drop{opacity:1;transform:translate(-50%,-50%)!important}
+.why{position:absolute;left:1290px;right:96px;top:300px}
+.why h4{font-size:26px;font-weight:500;margin-bottom:10px}
+.why .w{padding:18px 0;border-bottom:1px solid var(--ln);display:flex;gap:16px}
+.why .w svg{flex:none;width:30px;height:30px;stroke:var(--or);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:4px}
+.why .w b{display:block;font-family:"Prompt",sans-serif;font-size:23px;font-weight:500}
+.why .w span{display:block;font-size:19px;line-height:1.5;color:var(--m);margin-top:2px}
+.why .hon{margin-top:22px;background:var(--peach);border-radius:14px;padding:18px 22px;font-size:19px;line-height:1.55;color:var(--navy2)}
+.why .hon b{font-weight:600;color:var(--ort)}
+
+/* ===== 9 take-off ===== */
+.s.full{background:var(--navy);color:#fff}
+.fbg{position:absolute;inset:0;overflow:hidden}
+.fbg img{width:100%;height:100%;object-fit:cover;display:block}
+.fsh{position:absolute;inset:0}
+.s9 .fsh{background:linear-gradient(90deg,rgba(6,22,50,.94) 0%,rgba(6,22,50,.8) 34%,rgba(6,22,50,.2) 60%,rgba(6,22,50,0) 75%),linear-gradient(0deg,rgba(6,22,50,.75) 0%,rgba(6,22,50,0) 30%)}
+.s9 .hd h2,.s14 .hd h2{color:#fff}
+.s9 .hd h2 b{color:#fff}
+.s9 .kick,.s14 .kick{color:#ffb48f}
+.s9 .sub{color:rgba(255,255,255,.88);width:760px}
+.path9{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}
+.path9 .tr{fill:none;stroke:#ffb48f;stroke-width:3;stroke-dasharray:3 12;stroke-linecap:round}
+.s.on .path9 .tr{animation:fl 1s linear infinite}
+.path9 .pt{fill:#fff}
+.path9 .pr{fill:none;stroke:#ffb48f;stroke-width:2;transform-box:fill-box;transform-origin:center}
+.s.on .path9 .pr{animation:pu 2.4s ease-out infinite}
+.lbl9{position:absolute;font-family:"Prompt",sans-serif;font-size:20px;font-weight:500;color:#fff;background:rgba(10,33,71,.75);border:1px solid rgba(255,255,255,.3);padding:8px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+.lbl9.to{background:linear-gradient(90deg,var(--g1),var(--g2));border:0}
+.tri9{position:absolute;left:96px;bottom:90px;width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tri9 div{padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tri9 b{display:block;font-family:"Prompt",sans-serif;font-size:22px;font-weight:500}
+.tri9 span{display:block;font-size:18px;line-height:1.5;color:rgba(255,255,255,.85);margin-top:4px}
+
+/* ===== 10 alignment ===== */
+.al{position:absolute;left:96px;right:96px;top:310px}
+.al .hdr{display:grid;grid-template-columns:660px 1fr 660px;font-family:"Prompt",sans-serif;font-size:19px;font-weight:500;color:var(--m2);margin-bottom:14px}
+.al .hdr span:last-child{padding-left:0}
+.al .row{display:grid;grid-template-columns:660px 1fr 660px;align-items:center;margin-bottom:22px}
+.al .lc,.al .rc{border-radius:16px;padding:18px 24px;min-height:128px;display:flex;flex-direction:column;justify-content:center}
+.al .lc{background:#fff;border:1px solid var(--ln)}
+.al .rc{background:var(--sky)}
+.al .lc b,.al .rc b{font-family:"Prompt",sans-serif;font-size:24px;font-weight:500;line-height:1.35}
+.al .lc span,.al .rc span{font-size:19px;line-height:1.5;color:var(--m);margin-top:4px}
+.al .lc em{font-style:normal;font-family:"Prompt",sans-serif;font-weight:600;color:var(--ort)}
+.al .cn{position:relative;height:4px;margin:0 18px}
+.al .cn::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--or) 0 8px,transparent 8px 16px);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease);transition-delay:calc(var(--d,0)*1ms + 300ms)}
+.s.on .al .cn::before{transform:scaleX(1)}
+.al .cn::after{content:"";position:absolute;right:-6px;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--or);opacity:0;transition:opacity .3s;transition-delay:calc(var(--d,0)*1ms + 1100ms)}
+.s.on .al .cn::after{opacity:1}
+
+/* ===== 11 jigsaw ===== */
+.jig{position:absolute;left:150px;top:330px;width:640px;height:640px}
+.pc{position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;transition:transform 1.1s cubic-bezier(.2,1.2,.3,1),opacity .6s;transition-delay:calc(var(--d,0)*1ms)}
+.pc b{font-family:"Prompt",sans-serif;font-size:58px;font-weight:600;line-height:1}
+.pc span{font-family:"Prompt",sans-serif;font-size:22px;font-weight:500;line-height:1.3;margin-top:6px;padding:0 50px}
+.s:not(.on) .pc{opacity:0}
+.s:not(.on) .pc.p1{transform:translate(-120px,-90px) rotate(-14deg)}
+.s:not(.on) .pc.p2{transform:translate(140px,-70px) rotate(12deg)}
+.s:not(.on) .pc.p3{transform:translate(-130px,90px) rotate(10deg)}
+.s:not(.on) .pc.p4{transform:translate(120px,110px) rotate(-12deg)}
+.jig .core{position:absolute;left:265px;top:265px;width:110px;height:110px;border-radius:50%;background:#fff;box-shadow:0 10px 30px rgba(10,33,71,.3);display:grid;place-items:center;z-index:3}
+.jig .core img{width:86px}
+.ways{position:absolute;left:900px;right:96px;top:330px;display:flex;flex-direction:column;gap:20px}
+.ways .wy{display:flex;gap:22px;align-items:flex-start}
+.ways .wy i{flex:none;width:52px;height:52px;border-radius:14px;font-style:normal;font-family:"Prompt",sans-serif;font-size:24px;font-weight:600;color:#fff;display:grid;place-items:center}
+.ways b{display:block;font-family:"Prompt",sans-serif;font-size:27px;font-weight:500;line-height:1.3}
+.ways span{display:block;font-size:20px;line-height:1.55;color:var(--m);margin-top:2px}
+.ways .plus{margin-top:6px;padding:16px 22px;border-radius:14px;background:var(--sky);font-size:19px;line-height:1.5;color:var(--navy2)}
+
+/* ===== 12 better faster cheaper ===== */
+.bfc{position:absolute;left:96px;right:96px;top:320px;bottom:110px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.bf{border-radius:20px;padding:34px 34px 30px;background:#fff;border:1px solid var(--ln);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.bf::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--navy)}
+.bf.c2::before{background:var(--blue)}
+.bf.c3::before{background:linear-gradient(90deg,var(--g1),var(--g2))}
+.bf .w{font-family:"Prompt",sans-serif;font-size:44px;font-weight:600;color:var(--navy)}
+.bf .w small{display:block;font-size:19px;font-weight:400;color:var(--m2);margin-top:2px}
+.bf .num{font-family:"Prompt",sans-serif;font-size:78px;font-weight:600;line-height:1.05;color:var(--navy);margin-top:22px;letter-spacing:-.02em}
+.bf .num small{font-size:30px;font-weight:500;margin-left:6px}
+.bf.c3 .num{background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bf h3{font-size:25px;line-height:1.4;font-weight:500;margin-top:8px}
+.bf p{font-size:19px;line-height:1.55;color:var(--m);margin-top:10px}
+.bf .vs{margin-top:auto;padding-top:16px;border-top:1px solid var(--ln);display:flex;gap:12px;font-size:18px;line-height:1.5;color:var(--m)}
+.bf .vs b{flex:none;font-family:"Prompt",sans-serif;font-weight:500;color:var(--ort)}
+
+/* ===== 13 co-partnership ===== */
+.cp{position:absolute;left:96px;right:96px;top:310px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.cp div{padding:24px 26px;border-radius:18px;background:#fff;border:1px solid var(--ln);position:relative}
+.cp svg{width:44px;height:44px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cp b{display:block;font-family:"Prompt",sans-serif;font-size:25px;font-weight:500;margin-top:14px;line-height:1.3}
+.cp span{display:block;font-size:19px;line-height:1.55;color:var(--m);margin-top:6px}
+.tl13{position:absolute;left:96px;right:96px;top:690px;height:300px;border-radius:20px;background:var(--navy);color:#fff;padding:30px 40px}
+.tl13 h4{font-size:24px;font-weight:500;color:#ffb48f}
+.tl13 .line{position:absolute;left:40px;right:40px;top:122px;height:3px;background:rgba(255,255,255,.2)}
+.tl13 .line i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--g1),var(--g2));transition:width 2.2s var(--ease) .6s}
+.s.on .tl13 .line i{width:100%}
+.tl13 .ph3{position:absolute;left:40px;right:40px;top:104px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.tl13 .ph3 div{padding-top:40px;position:relative}
+.tl13 .ph3 div::before{content:"";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--or)}
+.tl13 .ph3 small{display:block;font-family:"Prompt",sans-serif;font-size:19px;color:#ffb48f}
+.tl13 .ph3 b{display:block;font-family:"Prompt",sans-serif;font-size:26px;font-weight:500;margin-top:2px}
+.tl13 .ph3 span{display:block;font-size:19px;line-height:1.5;color:rgba(255,255,255,.85);margin-top:4px}
+
+/* ===== 14 auntie ===== */
+.s14{background:var(--bg)}
+.s14 .im14{position:absolute;left:0;top:0;width:900px;height:1080px;overflow:hidden}
+.s14 .im14 img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block}
+.s14 .im14::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,22,50,.85) 0%,rgba(6,22,50,0) 45%)}
+.s14 .hd{left:990px;width:840px}
+.s14 .hd h2{color:var(--navy)}
+.s14 .kick{color:var(--ort)}
+.s14 .cap14{position:absolute;left:72px;bottom:64px;width:760px;color:#fff;z-index:2}
+.s14 .cap14 small{font-size:19px;color:#ffb48f}
+.s14 .cap14 b{display:block;font-family:"Prompt",sans-serif;font-size:36px;font-weight:500;line-height:1.35;margin-top:6px}
+.day{position:absolute;left:990px;right:96px;top:330px}
+.day .ev{display:grid;grid-template-columns:110px 1fr;gap:22px;position:relative;padding-bottom:24px}
+.day .ev::before{content:"";position:absolute;left:126px;top:12px;bottom:-4px;width:2px;background:var(--ln)}
+.day .ev:last-child::before{display:none}
+.day .ev time{font-family:"Prompt",sans-serif;font-size:26px;font-weight:600;color:var(--navy);text-align:right}
+.day .ev div{padding-left:36px;position:relative}
+.day .ev div::before{content:"";position:absolute;left:-15px;top:9px;width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--blue)}
+.day .ev.al2 div::before{border-color:var(--or)}
+.day .ev b{display:block;font-family:"Prompt",sans-serif;font-size:24px;font-weight:500;line-height:1.35}
+.day .ev span{display:block;font-size:19px;line-height:1.55;color:var(--m);margin-top:3px}
+.day .ev.al2 b{color:var(--ort)}
+
+/* ===== 15 thank you ===== */
+.s15{background:var(--navy);color:#fff}
+.s15 .bgi{position:absolute;inset:0;overflow:hidden}
+.s15 .bgi img{width:100%;height:100%;object-fit:cover;display:block}
+.s15 .bgi::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,22,50,.97) 0%,rgba(6,22,50,.9) 30%,rgba(6,22,50,.35) 52%,rgba(6,22,50,0) 64%)}
+.s15 .brand{position:absolute;left:96px;top:64px;display:flex;align-items:center;gap:18px;background:#fff;border-radius:999px;padding:10px 28px 10px 12px;box-shadow:0 10px 30px rgba(10,33,71,.18)}
+.s15 .brand img{height:54px}
+.s15 .brand b{font-family:"Prompt",sans-serif;font-size:21px;font-weight:500;color:var(--navy)}
+.s15 .brand span{display:block;font-size:15px;color:var(--m2)}
+.s15 .role{position:absolute;background:rgba(255,255,255,.94);color:var(--navy);font-family:"Prompt",sans-serif;font-size:19px;font-weight:500;padding:7px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(10,33,71,.22);white-space:nowrap}
+.s15 .role::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--or);margin-right:9px;vertical-align:2px}
+.s15 .ty{position:absolute;left:96px;top:560px;width:1728px}
+.s15 .ty h2{font-size:128px;font-weight:600;line-height:1.05;color:#fff;letter-spacing:-1px}
+.s15 .ty h2 em{font-style:normal;background:linear-gradient(90deg,#ff6a48,#ffa06e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s15 .ty p{font-size:28px;line-height:1.5;color:rgba(255,255,255,.88);margin-top:14px;width:1300px}
+.nx{position:absolute;left:96px;right:96px;top:840px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.nx div{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center;padding:22px 26px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+.nx i{grid-row:span 2;font-style:normal;font-family:"Prompt",sans-serif;font-size:56px;font-weight:600;line-height:1;background:linear-gradient(90deg,#ff6a48,#ffa06e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nx b{display:block;font-family:"Prompt",sans-serif;font-size:26px;font-weight:500}
+.nx span{display:block;font-size:18px;line-height:1.5;color:rgba(255,255,255,.8);margin-top:4px}
+
+/* ===== 16 Q&A ===== */
+.s16{background:var(--navy);color:#fff}
+.s16 .bgi{position:absolute;inset:-40px;background:url(img/team.jpg) center/cover;filter:blur(10px) saturate(.8)}
+.s16 .veil{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(10,33,71,.78) 0%,rgba(6,22,50,.94) 70%)}
+.s16 .wm{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);text-align:center;font-family:"Prompt",sans-serif;font-size:560px;font-weight:700;line-height:1;color:rgba(255,255,255,.045);letter-spacing:-10px;white-space:nowrap}
+.qa{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.qa .cube{width:140px;height:140px;border-radius:34px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.35);display:grid;place-items:center}
+.qa .cube img{width:110px}
+.s.on .qa .cube{animation:pop 1.2s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes pop{from{transform:scale(.4) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.qa h2{font-size:150px;font-weight:600;margin-top:36px;line-height:1.1;color:#fff}
+.qa h2 em{font-style:normal;font-weight:600;background:linear-gradient(90deg,#ff6a48,#ffa06e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.qa p{font-size:30px;color:rgba(255,255,255,.86);margin-top:16px}
+.qa .tags{display:flex;gap:14px;margin-top:44px;flex-wrap:wrap;justify-content:center;width:1300px}
+.s16 .tag{font-size:22px;padding:10px 24px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff}
+.qa .foot{margin-top:56px;font-size:20px;color:rgba(255,255,255,.62);letter-spacing:.5px}
+
+
+/* ===== 5–6 CareSight Hub (เครื่องสำหรับบ้าน) ===== */
+.v3card{position:absolute;left:96px;top:320px;width:1010px;height:676px;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#24406f 0%,#132c55 45%,#0A2147 100%);box-shadow:0 24px 60px rgba(10,33,71,.22)}
+.v3{position:absolute;left:0;top:0;right:0;bottom:84px;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
+.v3:active{cursor:grabbing}
+.v3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.v3[hidden]{display:none}
+.v3 .fb{position:absolute;inset:40px;display:grid;place-items:center}
+.v3 .fb svg{width:70%;height:auto}
+.v3.ready .fb{display:none}
+.p3{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;color:var(--navy);font:600 17px/34px "Prompt",sans-serif;text-align:center;box-shadow:0 0 0 3px var(--or),0 6px 14px rgba(0,0,0,.35);pointer-events:none;transition:opacity .25s}
+.v3hint{position:absolute;left:28px;top:22px;display:flex;align-items:center;gap:10px;font-size:17px;color:rgba(255,255,255,.75);pointer-events:none}
+.v3hint svg{width:22px;height:22px;stroke:#ffb48f;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.v3bar{position:absolute;left:0;right:0;bottom:0;height:84px;display:flex;align-items:center;gap:12px;padding:0 22px;background:rgba(255,255,255,.06);border-top:1px solid rgba(255,255,255,.12)}
+.v3bar .seg{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}
+.v3bar button{font-family:"Prompt",sans-serif;font-size:18px;font-weight:500;color:#fff;background:none;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+.v3bar .seg button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+.v3bar .sw{margin-left:auto}
+.v3bar .sw,.v3bar .sw2{border:1px solid rgba(255,255,255,.3)}
+.v3bar .sw[aria-pressed="true"],.v3bar .sw2[aria-pressed="true"]{background:linear-gradient(90deg,var(--g1),var(--g2));border-color:transparent}
+.v3bar button:focus-visible{outline:3px solid #ffb48f;outline-offset:2px}
+.hubl{position:absolute;left:1166px;right:96px;top:318px}
+.hubl[hidden]{display:none}
+.hubl .it{display:grid;grid-template-columns:46px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.hubl .it:last-of-type{border-bottom:0}
+.hubl .it i{font-style:normal;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font-family:"Prompt",sans-serif;font-size:20px;font-weight:600;display:grid;place-items:center;margin-top:2px}
+.hubl b{display:block;font-family:"Prompt",sans-serif;font-size:24px;font-weight:500;line-height:1.3}
+.hubl span{display:block;font-size:18.5px;line-height:1.5;color:var(--m);margin-top:2px}
+.hubl .pv{margin-top:14px;display:flex;gap:14px;align-items:flex-start;background:var(--peach);border-radius:16px;padding:16px 20px;font-size:18px;line-height:1.5;color:var(--navy2)}
+.hubl .pv svg{flex:none;width:30px;height:30px;stroke:var(--ort);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hubl .pv b{display:inline;font-size:18px;font-weight:600;color:var(--ort)}
+
+.boxc{position:absolute;left:96px;top:300px;width:640px;height:700px;border-radius:22px;background:linear-gradient(180deg,#fff 0%,var(--sky) 100%);border:1px solid var(--ln);overflow:hidden}
+.boxc .v3.bx{bottom:96px}
+.boxc .v3.bx .fb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bxtop{position:absolute;left:22px;right:18px;top:16px;display:flex;align-items:center;justify-content:space-between;font-size:17px;color:var(--m2);pointer-events:none}
+.bxtop span{display:flex;gap:8px;align-items:center}
+.bxtop svg{width:20px;height:20px;stroke:var(--or);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bxtop button{pointer-events:auto;font-family:"Prompt",sans-serif;font-size:16px;font-weight:500;color:var(--navy);background:#fff;border:1px solid var(--ln);border-radius:999px;padding:7px 16px;cursor:pointer}
+.bxtop button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.boxc .cap{position:absolute;left:28px;right:28px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;font-size:18px;color:var(--m)}
+.boxc .cap b{display:block;font-family:"Prompt",sans-serif;font-size:22px;font-weight:500;color:var(--navy)}
+.stp{position:absolute;left:790px;right:96px;top:300px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.stp article{border-radius:20px;background:#fff;border:1px solid var(--ln);overflow:hidden;display:flex;flex-direction:column}
+.stp .pic{height:200px;background:#F4EFE7;display:grid;place-items:center}
+.stp .pic svg{width:86%;height:auto}
+.stp .bd{padding:18px 22px 22px}
+.stp .t{display:flex;align-items:center;gap:12px}
+.stp .t i{font-style:normal;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;font-family:"Prompt",sans-serif;font-size:20px;font-weight:600;display:grid;place-items:center}
+.stp .t b{font-family:"Prompt",sans-serif;font-size:30px;font-weight:600;color:var(--navy)}
+.stp .t small{margin-left:auto;font-family:"Prompt",sans-serif;font-size:17px;font-weight:500;color:var(--ort);background:var(--peach);padding:4px 12px;border-radius:999px}
+.stp p{font-size:18.5px;line-height:1.55;color:var(--m);margin-top:10px}
+.inb{position:absolute;left:790px;right:96px;top:748px;display:grid;grid-template-columns:1.15fr 1fr;gap:26px}
+.inb > div{border-radius:20px;padding:22px 26px}
+.inb .ib{background:#fff;border:1px solid var(--ln)}
+.inb h4{font-size:22px;font-weight:500;color:var(--navy)}
+.inb ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+.inb li{display:flex;gap:12px;align-items:baseline;font-size:18px;line-height:1.45;color:var(--m)}
+.inb li em{flex:none;font-style:normal;font-family:"Prompt",sans-serif;font-size:15px;font-weight:600;color:var(--navy);background:linear-gradient(135deg,#E9D6AE,#C2A06A);border-radius:999px;padding:1px 10px}
+.inb li b{color:var(--navy);font-weight:600}
+.inb .ad{background:var(--navy);color:#fff;display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center}
+.inb .ad svg{width:92px;height:110px}
+.inb .ad h4{color:#fff}
+.inb .ad p{font-size:18px;line-height:1.5;color:rgba(255,255,255,.85);margin-top:6px}
+.inb .ad p b{color:#ffb48f;font-weight:500}
+.s .lnk{color:var(--ort);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+
+/* UI */
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:var(--or);z-index:50;transition:width .6s var(--ease)}
+#ui{position:fixed;right:22px;bottom:20px;z-index:60;display:flex;align-items:center;gap:4px;padding:5px 8px;background:rgba(255,255,255,.95);border:1px solid #cfd8e4;border-radius:999px;box-shadow:0 4px 18px rgba(10,33,71,.12);opacity:.8;transition:opacity .3s}
+#ui:hover{opacity:1}
+#ui button,#ui a{width:42px;height:42px;border:0;background:none;color:var(--navy);border-radius:50%;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+#ui button:hover,#ui a:hover{background:var(--sky)}
+#ui svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ui .ct{font-family:"Prompt",sans-serif;font-size:15px;font-weight:500;color:var(--navy);min-width:62px;text-align:center}
+#ui .sep{width:1px;height:22px;background:#d5deea;margin:0 4px}
+#ui a.pdf{width:auto;padding:0 14px;border-radius:999px;gap:6px;display:flex;font-family:"Prompt",sans-serif;font-size:15px;font-weight:500}
+#notes{position:fixed;left:22px;bottom:20px;z-index:60;max-width:600px;background:#fff;border:1px solid #cfd8e4;border-radius:12px;padding:14px 18px;font-size:16px;line-height:1.6;color:var(--navy);box-shadow:0 4px 18px rgba(10,33,71,.12);display:none}
+#notes.show{display:block}
+#notes b{display:block;font-family:"Prompt",sans-serif;font-size:13px;letter-spacing:.08em;color:var(--ort);margin-bottom:4px}
+body.shot #ui,body.shot #prog,body.shot #notes{display:none!important}
+body.shot *,body.shot *::before,body.shot *::after{transition:none!important;animation:none!important}
+body.shot .cvnet .bone{opacity:.85}
+body.shot .cvnet .jt{opacity:1}
+body.shot .sk .bone2,body.shot .cyc .rgo{stroke-dashoffset:0}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+
+<!-- 1 · ปก -->
+<section class="s cov" data-n="1">
+  <div class="cvbg"><img src="img/cover.jpg" alt="คุณยายนั่งเก้าอี้ยืดแขนหน้าทีวีที่มีกล้องเล็กติดอยู่ด้านบน ในห้องนั่งเล่นยามค่ำ"></div>
+  <div class="cvsh"></div>
+  <div class="cvp"><i style="left:6%;animation-delay:0s"></i><i style="left:14%;animation-delay:2.4s"></i><i style="left:22%;animation-delay:5.1s"></i><i style="left:31%;animation-delay:1.3s"></i><i style="left:40%;animation-delay:6.6s"></i><i style="left:9%;animation-delay:7.8s"></i><i style="left:27%;animation-delay:3.7s"></i><i style="left:36%;animation-delay:8.4s"></i></div>
+  <svg class="cvnet" viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs><linearGradient id="beamG" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a6e" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a6e" stop-opacity="0"/></linearGradient></defs>
+    <polygon class="beam" points="1690,92 1700,100 1180,880 860,560"/>
+    <g>
+      <line class="bone" style="--d:900" x1="1010" y1="330" x2="1030" y2="415"/>
+      <line class="bone" style="--d:1000" x1="920" y1="450" x2="1130" y2="440"/>
+      <line class="bone" style="--d:1100" x1="920" y1="450" x2="1110" y2="475"/>
+      <line class="bone" style="--d:1200" x1="1110" y1="475" x2="1300" y2="490"/>
+      <line class="bone" style="--d:1100" x1="1130" y1="440" x2="1205" y2="690"/>
+      <line class="bone" style="--d:1200" x1="1205" y1="690" x2="1050" y2="480"/>
+      <line class="bone" style="--d:1300" x1="920" y1="450" x2="910" y2="820"/>
+      <line class="bone" style="--d:1300" x1="1130" y1="440" x2="1110" y2="820"/>
+      <line class="bone" style="--d:1400" x1="910" y1="820" x2="1110" y2="820"/>
+      <line class="bone" style="--d:1500" x1="1110" y1="820" x2="1340" y2="940"/>
+      <line class="bone" style="--d:1500" x1="910" y1="820" x2="1200" y2="910"/>
+      <circle class="jt" style="--d:800" cx="1010" cy="330" r="10"/>
+      <circle class="jt" style="--d:900" cx="1030" cy="415" r="8"/>
+      <circle class="jt" style="--d:1000" cx="920" cy="450" r="8"/>
+      <circle class="jt" style="--d:1000" cx="1130" cy="440" r="8"/>
+      <circle class="jt" style="--d:1150" cx="1110" cy="475" r="7"/>
+      <circle class="jt" style="--d:1250" cx="1300" cy="490" r="8"/>
+      <circle class="jt" style="--d:1150" cx="1205" cy="690" r="7"/>
+      <circle class="jt" style="--d:1250" cx="1050" cy="480" r="7"/>
+      <circle class="jt" style="--d:1350" cx="910" cy="820" r="8"/>
+      <circle class="jt" style="--d:1350" cx="1110" cy="820" r="8"/>
+      <circle class="jt" style="--d:1550" cx="1340" cy="940" r="8"/>
+      <circle class="jt" style="--d:1550" cx="1200" cy="910" r="8"/>
+    </g>
+    <circle class="ring" cx="1690" cy="96" r="14"/>
+  </svg>
+  <div class="cvtop a" style="--d:200">
+    <img src="logos/caresight-cube.png" alt="ตราสัญลักษณ์ CareSight">
+    <div class="bn">CareSight<small>FALL DETECTION · AI COACH</small></div>
+    <span class="sep"></span>
+    <img class="mfu" src="logos/mfu-logo-800px.png" alt="ตรามหาวิทยาลัยแม่ฟ้าหลวง">
+  </div>
+  <div class="cvhead">
+    <div class="kick a" style="--d:400">INNOVATION PITCH · MFU WELLNESS CENTER</div>
+    <h1><span class="a m" style="--d:600">เมื่อเกิดการล้ม</span><span class="a m" style="--d:850"><b>รู้ทันที</b></span><span class="a m" style="--d:1100"><em>ป้องกันซ้ำทุกวัน</em></span></h1>
+    <p class="tl a" style="--d:1500">กล้อง AI บนทีวี ตรวจจับการล้มตลอดคืน และเป็นโค้ชออกกำลังกายให้ผู้สูงอายุทุกวัน ในอุปกรณ์เดียว</p>
+  </div>
+  <div class="cvping a r" style="--d:2600">
+    <div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg></div>
+    <div><b>ท่ายกแขน ครบ 5 ครั้ง</b><span>คะแนนวันนี้ส่งถึงลูกสาวแล้ว</span></div>
+  </div>
+  <div class="cvspk a" style="--d:1900">
+    <small>เสนอต่อ</small>
+    <b>ศูนย์ Wellness มหาวิทยาลัยแม่ฟ้าหลวง</b>
+  </div>
+  <p class="by a" style="--d:2100">โดย <b>ทีม CareSight</b> · ARIC มหาวิทยาลัยแม่ฟ้าหลวง</p>
+</section>
+
+<!-- 2 · Problem SPIN -->
+<section class="s" data-n="2" data-steps="3">
+  <div class="hd">
+    <div class="kick a" style="--d:100">ปัญหา · มองแบบ SPIN</div>
+    <h2 class="a m" style="--d:250">นอกจาก NCD<br><b>การหกล้มคือภัยคุกคามชีวิตผู้สูงอายุ</b></h2>
+  </div>
+  <div class="hint"><i class="h0 in"></i><i data-h="1"></i><i data-h="2"></i><i data-h="3"></i></div>
+  <div class="spin">
+    <div class="sp a" style="--d:400">
+      <div class="im"><img src="img/night.jpg" alt="ห้องนอนมืด เก้าอี้ล้ม รองเท้าแตะกับแว่นตกพื้น" style="object-position:60% 60%"></div>
+      <div class="bd">
+        <div class="lt"><i>S</i>สถานการณ์</div>
+        <h3>การหกล้มเป็นสาเหตุการเสียชีวิตจากการบาดเจ็บ <b class="nw">อันดับ 2</b> ของผู้สูงอายุไทย</h3>
+        <div class="num">1 ใน 3</div>
+        <p>ของผู้สูงอายุเคยหกล้ม เสียชีวิตกว่า 1,500 รายต่อปี</p>
+      </div>
+    </div>
+    <div class="sp" data-st="1">
+      <div class="bd">
+        <div class="lt"><i>P</i>ต้นเหตุ</div>
+        <h3>NCD เพิ่มความเสี่ยงการหกล้ม และพบมากในผู้สูงอายุไทย</h3>
+        <div class="two">
+          <div><div class="num">62.9<small>%</small></div><p>ความดันโลหิตสูง</p></div>
+          <div><div class="num">20.8<small>%</small></div><p>เบาหวาน</p></div>
+        </div>
+        <p style="margin-top:18px">เบาหวานเพิ่มโอกาสล้ม <b>1.59 เท่า</b> ผู้ใช้อินซูลิน <b>2.62 เท่า</b></p>
+        <div class="quote">ศูนย์ให้บริการดูแลกลุ่ม NCD การป้องกันการล้มจึงเป็นก้าวถัดไป</div>
+      </div>
+    </div>
+    <div class="sp i" data-st="2">
+      <div class="bd">
+        <div class="lt"><i>I</i>หากไม่ได้รับการแก้ไข</div>
+        <h3>ตรวจพบล่าช้า นำไปสู่กระดูกสะโพกหักและภาวะติดเตียง</h3>
+        <div class="num">16 ถึง 31<small>%</small></div>
+        <p>ของผู้สูงอายุไทยที่สะโพกหัก เสียชีวิตภายใน 1 ปี</p>
+        <p>ภาครัฐมีค่ารักษาผู้บาดเจ็บจากการล้มราว <b>2,700 ล้านบาทต่อปี</b></p>
+        <div class="quote">"1 สัปดาห์ กว่าจะมีคนพบ" ข่าวยะลา ม.ค. 2569</div>
+      </div>
+    </div>
+    <div class="sp n" data-st="3">
+      <div class="im"><img src="img/auntie-silhouette.jpg" alt="คุณป้ายืนรับแสงเช้าข้างหน้าต่าง" style="object-position:84% 30%"></div>
+      <div class="bd">
+        <div class="lt"><i>N</i>ทางออกที่ต้องการ</div>
+        <h3>ฝึกร่างกายทุกวันเพื่อป้องกันการล้ม และเมื่อล้มต้องรู้ทันที ช่วยเหลือทัน จึงรักษาชีวิตไว้ได้</h3>
+        <div class="num">ลด 23%</div>
+        <p>การออกกำลังกายลดอัตราการล้มของผู้สูงอายุได้ราวหนึ่งในสี่ (Cochrane)</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">ที่มา: กรมควบคุมโรค (ข่าว พ.ย. 2564) · แนวหน้า 11 ก.ย. 2569 · NHES 7 ผ่าน Thai PBS · Europe PMC 38413865 · Osteoporos Sarcopenia 2016 / J Clin Densitom 2010 · สยามนิวส์ 26 ม.ค. 2569 · Cochrane CD012424 (2019)</p>
+</section>
+
+<!-- 3 · Target -->
+<section class="s" data-n="3">
+  <div class="hd">
+    <div class="kick a" style="--d:100">กลุ่มเป้าหมาย</div>
+    <h2 class="a m" style="--d:250">3 กลุ่มที่ <b>ต้องการการเฝ้าระวัง</b> แม้อยู่ตามลำพัง</h2>
+  </div>
+  <div class="fam a r" style="--d:1000"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg><div><b>ทุกกลุ่ม: ลูกหลานวิดีโอคอลผ่านทีวีได้</b><span>ลดภาวะซึมเศร้า และเพิ่มความใกล้ชิดในครอบครัว</span></div></div>
+  <div class="tg">
+    <div class="tc a" style="--d:400">
+      <div class="im"><img class="kb" src="img/auntie-silhouette.jpg" alt="ผู้สูงอายุอยู่บ้านคนเดียว" style="object-position:86% 30%"></div>
+      <div class="bd">
+        <div class="no">กลุ่ม 1</div>
+        <h3>ผู้สูงอายุอยู่บ้านคนเดียว</h3>
+        <div class="num" data-to="1.4" data-dec="1" data-suf="ล้านคน">1.4<small>ล้านคน</small></div>
+        <p>เสี่ยงล้มในเวลากลางคืนโดยไม่มีผู้พบเห็น ลูกหลานอยู่ห่างไกล และไม่มีกำลังจ้างผู้ดูแลประจำบ้าน</p>
+        <div class="who">ผู้จ่าย: <b>ครอบครัว</b></div>
+      </div>
+    </div>
+    <div class="tc a" style="--d:600">
+      <div class="im"><img class="kb" src="img/carehome.jpg" alt="ทางเดินสถานดูแลผู้สูงอายุยามค่ำ มีเจ้าหน้าที่เดินตรวจ"></div>
+      <div class="bd">
+        <div class="no">กลุ่ม 2</div>
+        <h3>สถานดูแลผู้สูงอายุ</h3>
+        <div class="num" data-to="1200" data-suf="แห่ง">1,200<small>แห่ง</small></div>
+        <p>ผู้ดูแล 1 คนต่อผู้พึ่งพิง 4 คน ศูนย์ขยายการดูแลถึงผู้รับบริการที่บ้านได้ ไม่จำกัดพื้นที่ให้บริการ</p>
+        <div class="who">ผู้จ่าย: <b>สถานดูแล · โรงพยาบาล</b></div>
+      </div>
+    </div>
+    <div class="tc a" style="--d:800">
+      <div class="im"><img class="kb" src="img/wellness.jpg" alt="ผู้สูงอายุออกกำลังกายกับเจ้าหน้าที่ในศูนย์สุขภาพ" style="object-position:40% 50%"></div>
+      <div class="bd">
+        <div class="no">กลุ่ม 3</div>
+        <h3>ผู้ฟื้นฟูร่างกาย และผู้ป่วย NCD</h3>
+        <div class="num" data-to="835" data-suf="คลินิกกายภาพ">835<small>คลินิกกายภาพ</small></div>
+        <p>ต้องฝึกต่อเนื่องที่บ้านทุกวัน แต่ขาดผู้นับท่าและวัดผล</p>
+        <div class="who">ผู้จ่าย: <b>คลินิก · ศูนย์สุขภาพ</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">ที่มา: Thai PBS 21 ก.ค. 2569 · กรมอนามัย (ThaiPR 4 มิ.ย. 2568) · Hfocus · เด็ค CareSight v5 หน้า 12</p>
+</section>
+
+<!-- 4 · Product -->
+<section class="s" data-n="4">
+  <div class="hd">
+    <div class="kick a" style="--d:100">ผลิตภัณฑ์</div>
+    <h2 class="a m" style="--d:250">กล้องเดียว 2 หน้าที่<br><b>ตรวจจับการล้ม</b> และ <em>โค้ชออกกำลังกาย</em></h2>
+  </div>
+  <div class="prd a z" style="--d:400">
+    <img class="kb" src="img/device.jpg" alt="กล้องเล็กสีดำติดบนทีวี ต่อสายกับกล่องประมวลผลบนตู้ไม้">
+    <div class="pin" style="left:150px;top:96px"><i></i>กล้องอินฟราเรด มองเห็นแม้ในที่มืด</div>
+    <div class="pin" style="left:520px;top:520px"><i></i>Jetson Orin Nano ประมวลผลในห้อง</div>
+  </div>
+  <div class="sk a r" style="--d:700">
+    <div class="vid"><img src="img/sw-coach.jpg" alt="หน้าจอซอฟต์แวร์ CareSight จริง ขณะนับท่าออกกำลังกาย"></div>
+    <div class="arr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+    <svg viewBox="0 0 387 400" aria-hidden="true">
+      <path class="bone2" style="--d:900" d="M193 70 L193 120"/>
+      <path class="bone2" style="--d:1000" d="M140 135 L246 135"/>
+      <path class="bone2" style="--d:1100" d="M140 135 L95 70 L80 20"/>
+      <path class="bone2" style="--d:1100" d="M246 135 L292 70 L306 20"/>
+      <path class="bone2" style="--d:1200" d="M150 135 L160 250 L226 250 L236 135"/>
+      <path class="bone2" style="--d:1300" d="M160 250 L150 320 L145 385"/>
+      <path class="bone2" style="--d:1300" d="M226 250 L238 320 L243 385"/>
+      <circle class="jt2" cx="193" cy="50" r="22" fill="none" style="fill:none;stroke:#9fc0ff;stroke-width:5"/>
+      <circle class="jt2" cx="140" cy="135" r="7"/><circle class="jt2" cx="246" cy="135" r="7"/>
+      <circle class="jt2" cx="95" cy="70" r="7"/><circle class="jt2" cx="292" cy="70" r="7"/>
+      <circle class="jt2" cx="80" cy="20" r="7"/><circle class="jt2" cx="306" cy="20" r="7"/>
+      <circle class="jt2" cx="160" cy="250" r="7"/><circle class="jt2" cx="226" cy="250" r="7"/>
+      <circle class="jt2" cx="150" cy="320" r="7"/><circle class="jt2" cx="238" cy="320" r="7"/>
+    </svg>
+    <span class="lb" style="left:14px">ภาพในห้อง</span>
+    <span class="lb" style="left:401px">ส่งออกเฉพาะโครงร่างและคะแนน</span>
+  </div>
+  <div class="feat">
+    <div class="a" style="--d:900"><b>ไม่ต้องสวมใส่อุปกรณ์</b><span>ผู้สูงอายุใช้ชีวิตได้ตามปกติ ไม่มีปัญหาลืมชาร์จหรือลืมสวม</span></div>
+    <div class="a" style="--d:1000"><b>ต่อทีวีเดิมด้วย HDMI</b><span>ทีวีทำหน้าที่โค้ช และสอบถามอาการเมื่อตรวจพบเหตุ</span></div>
+    <div class="a" style="--d:1100"><b>โค้ชภาษาไทย 5 ท่า</b><span>นับจำนวนครั้ง แนะนำท่า และสรุปคะแนนรายท่า</span></div>
+    <div class="a" style="--d:1200"><b>มีฝาปิดกล้อง</b><span>วิดีโอเฝ้าระวังไม่ถูกส่งออกนอกห้อง และปิดกล้องได้ตามต้องการ</span></div>
+  </div>
+  <p class="src">ภาพหน้าจอซอฟต์แวร์จากต้นแบบที่รันบน Jetson Orin Nano (เด็ค CareSight v5 หน้า 10)</p>
+</section>
+
+<!-- 5 · Home device: CareSight Hub (3D) -->
+<section class="s" data-n="5">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D6AE"/><stop offset=".5" stop-color="#C2A06A"/><stop offset="1" stop-color="#9C7A45"/></linearGradient>
+      <symbol id="deviceMini" viewBox="0 0 120 80">
+        <rect x="24" y="72" width="72" height="4" rx="2" fill="#C2A06A"/>
+        <rect x="10" y="36" width="100" height="38" rx="18" fill="#A0978A"/>
+        <rect x="11" y="22" width="98" height="24" rx="12" fill="#F3EEE6"/>
+        <rect x="78" y="18" width="22" height="5" rx="2.5" fill="#C2A06A"/>
+        <rect x="56" y="12" width="6" height="12" fill="#C2A06A"/>
+        <rect x="36" y="0" width="48" height="15" rx="7.5" fill="#10264b"/>
+        <circle cx="54" cy="7.5" r="4" fill="#000" stroke="#3a4766"/>
+        <rect x="62" y="1" width="12" height="13" rx="5" fill="#C2A06A"/>
+        <rect x="28" y="46" width="64" height="18" rx="9" fill="#0b1426"/>
+      </symbol>
+      <symbol id="camArt" viewBox="0 0 200 240">
+        <ellipse cx="100" cy="226" rx="70" ry="8" fill="#000" opacity=".18"/>
+        <rect x="40" y="208" width="120" height="16" rx="8" fill="url(#gGold)"/>
+        <rect x="94" y="150" width="12" height="62" rx="4" fill="url(#gGold)"/>
+        <ellipse cx="100" cy="92" rx="86" ry="82" fill="#F1EBE1"/>
+        <circle cx="100" cy="92" r="64" fill="url(#gGold)"/>
+        <circle cx="100" cy="92" r="58" fill="#0b1426"/>
+        <circle cx="100" cy="80" r="17" fill="#03060c" stroke="#2c3a58" stroke-width="3"/>
+        <circle cx="95" cy="75" r="4" fill="#fff" opacity=".6"/>
+        <circle cx="68" cy="80" r="4" fill="#5a1a1a"/><circle cx="132" cy="80" r="4" fill="#5a1a1a"/>
+        <rect x="118" y="62" width="30" height="34" rx="11" fill="url(#gGold)"/>
+        <g fill="#2c3a58"><circle cx="86" cy="122" r="2.4"/><circle cx="93" cy="122" r="2.4"/><circle cx="100" cy="122" r="2.4"/><circle cx="107" cy="122" r="2.4"/><circle cx="114" cy="122" r="2.4"/></g>
+        <circle cx="100" cy="134" r="3" fill="#3ddc84"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="hd">
+    <div class="kick a" style="--d:100">ผลิตภัณฑ์สำหรับบ้าน · CareSight Hub</div>
+    <h2 class="a m" style="--d:250">วางใต้ทีวี <b>คุยได้เหมือนลำโพง</b><br>พร้อม<em>กล้องเฝ้าการล้ม</em>บนหัวเครื่อง</h2>
+  </div>
+  <div class="v3card a z" style="--d:400">
+    <div class="v3" id="hub3d" role="img" aria-label="โมเดล 3 มิติของ CareSight Hub: ตัวเครื่องทรงมนหุ้มผ้า ฝาบนสีงาช้าง จอนาฬิกากระจก หัวกล้องสีกรมท่าบนก้านสีทองพร้อมฝาปิด ปุ่มช่วยด้วยสีส้ม ลากเพื่อหมุน">
+      <div class="fb"><svg viewBox="0 0 120 80" aria-hidden="true"><use href="#deviceMini"/></svg></div>
+    </div>
+    <div class="v3" id="cam3d" hidden role="img" aria-label="โมเดล 3 มิติของกล้องเสริม: ทรงกลมสีงาช้าง หน้ากระจกขอบทอง เลนส์อินฟราเรดพร้อมฝาเลื่อนสีทอง บนขาตั้งแม่เหล็ก ลากเพื่อหมุน">
+      <div class="fb"><svg viewBox="0 0 200 240" aria-hidden="true"><use href="#camArt"/></svg></div>
+    </div>
+    <div class="v3hint"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>ลากเพื่อหมุน · เลื่อนลูกกลิ้งเพื่อซูม</div>
+    <div class="v3bar" role="group" aria-label="ควบคุมโมเดล">
+      <div class="seg" role="group" aria-label="เลือกอุปกรณ์">
+        <button type="button" id="v3Hub" aria-pressed="true">ตัวเครื่อง Hub</button>
+        <button type="button" id="v3Cam" aria-pressed="false">กล้องเสริมห้องอื่น</button>
+      </div>
+      <button type="button" class="sw" id="v3Shut" aria-pressed="false">ปิดกล้อง</button>
+      <button type="button" class="sw2" id="v3Mode" aria-pressed="false">สถานะ: ปกติ</button>
+      <button type="button" class="sw2" id="v3Spin" aria-pressed="true">หมุนอัตโนมัติ</button>
+    </div>
+  </div>
+  <div class="hubl" id="hubList">
+    <div class="it a r" style="--d:700"><i>1</i><div><b>นาฬิกาตัวใหญ่ อ่านได้จากเตียง</b><span>จอกระจกแสดงเวลาและข้อความภาษาไทยตัวโต หรี่แสงเองตอนกลางคืน</span></div></div>
+    <div class="it a r" style="--d:800"><i>2</i><div><b>หัวกล้องอินฟราเรดด้านบน</b><span>เห็นในที่มืด ก้มเงยได้ ±20° เลื่อนฝาโลหะปิดได้ด้วยนิ้วเดียว</span></div></div>
+    <div class="it a r" style="--d:900"><i>3</i><div><b>ลำโพงหุ้มผ้า พูดไทยชัด</b><span>ดังพอสำหรับผู้ที่หูตึง ถามอาการได้แม้ปิดทีวี</span></div></div>
+    <div class="it a r" style="--d:1000"><i>4</i><div><b>ไมโครโฟน 4 ตัว</b><span>ได้ยินแม้พูดเบาจากอีกฝั่งห้อง ตอบได้ว่า "ไม่เป็นไร" หรือ "ช่วยด้วย"</span></div></div>
+    <div class="it a r" style="--d:1100"><i>5</i><div><b>แสงบนโต๊ะบอกสถานะ</b><span>ขาวอุ่น = ปกติ · ส้ม = กำลังฟัง · แดงกะพริบ = กำลังแจ้งลูกหลาน</span></div></div>
+    <div class="it a r" style="--d:1200"><i>6</i><div><b>ปุ่มใหญ่ปุ่มเดียว</b><span>กดปุ่มส้มเพื่อขอความช่วยเหลือ หมุนวงแหวนทองเพื่อปรับเสียง</span></div></div>
+  </div>
+  <div class="hubl" id="camList" hidden>
+    <div class="it"><i>1</i><div><b>กล้อง IR มุมกว้าง</b><span>เห็นทั้งห้องแม้ปิดไฟ วางที่มุมห้องให้เห็นเตียงและพื้น</span></div></div>
+    <div class="it"><i>2</i><div><b>ฝาเลื่อนสีทอง</b><span>ปิดกล้องด้วยนิ้วเดียว ฮับแสดงบนจอว่าห้องนี้ปิดกล้องอยู่</span></div></div>
+    <div class="it"><i>3</i><div><b>ลำโพงและไมค์ในตัว</b><span>ถามอาการในห้องที่เกิดเหตุ "คุณยาย เป็นอะไรไหมคะ" และฟังคำตอบ</span></div></div>
+    <div class="it"><i>4</i><div><b>ขาตั้งแม่เหล็ก</b><span>ตั้งบนโต๊ะ หรือติดแผ่นแม่เหล็กบนผนังโดยไม่ต้องเจาะ</span></div></div>
+    <div class="pv"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><b>ต่อได้อีก 3 ห้อง ผ่าน Wi-Fi บ้าน</b> ภาพจากห้องนอนและห้องน้ำประมวลผลที่ฮับเท่านั้น เก็บแค่โครงร่าง ไม่มีวิดีโอออกนอกบ้าน</div></div>
+  </div>
+  <p class="src">แบบดีไซน์ผลิตภัณฑ์ (ยังไม่ใช่ต้นแบบจริง) · ภายในใช้ AI ชุดเดียวกับต้นแบบ Jetson Orin Nano</p>
+</section>
+
+<!-- 6 · Box + 3-step install -->
+<section class="s" data-n="6">
+  <div class="hd">
+    <div class="kick a" style="--d:100">แกะกล่อง ติดตั้งเอง</div>
+    <h2 class="a m" style="--d:250">ลูกหลานติดตั้งเองได้ใน <b>5 นาที</b><br><b>วาง</b> · <b>เสียบ</b> · <em>ทักทาย</em></h2>
+  </div>
+  <div class="boxc a z" style="--d:350">
+    <div class="v3 bx" id="box3dv" role="img" aria-label="โมเดล 3 มิติของกล่องบรรจุ CareSight Hub สีกรมท่า ด้านหน้ามีภาพตัวเครื่องและข้อความ อยู่คนเดียว แต่ไม่เคยอยู่ลำพัง ด้านข้างพิมพ์วิธีติดตั้ง 3 ขั้น ลากเพื่อหมุน">
+      <img class="fb" src="img/box3d.png" alt="">
+    </div>
+    <div class="bxtop"><span><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>ลากเพื่อหมุนกล่อง</span><button type="button" id="bxSpin" aria-pressed="true">หมุนอัตโนมัติ</button></div>
+    <div class="cap"><div><b>กล่อง 24 × 18 × 12 ซม.</b>เปิดฝาแล้วหยิบตามริบบิ้นเลข 1–3</div><span>ไม่ต้องเจาะ ไม่ต้องใช้เครื่องมือ</span></div>
+  </div>
+  <div class="stp">
+    <article class="a" style="--d:600">
+      <div class="pic">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect x="30" y="18" width="180" height="104" rx="6" fill="#0B1F3F"/><rect x="36" y="24" width="168" height="92" rx="3" fill="#183463"/>
+          <rect x="20" y="146" width="200" height="10" rx="3" fill="#cdbb9c"/><rect x="34" y="156" width="10" height="18" fill="#b8a481"/><rect x="196" y="156" width="10" height="18" fill="#b8a481"/>
+          <svg x="90" y="104" width="60" height="44" viewBox="0 0 120 80"><use href="#deviceMini"/></svg>
+          <text x="120" y="80" text-anchor="middle" font-size="12" fill="#E6D3AE" font-family="Noto Sans Thai">กึ่งกลางทีวี</text>
+          <path d="M120 88 v12" stroke="#C2A06A" stroke-width="2" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <div class="bd"><div class="t"><i>1</i><b>วาง</b><small>30 วินาที</small></div>
+        <p>วางบนชั้นใต้ทีวี ตรงกึ่งกลาง ให้หน้าจอหันเข้าหาห้อง</p></div>
+    </article>
+    <article class="a" style="--d:750">
+      <div class="pic">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect x="14" y="24" width="120" height="72" rx="5" fill="#0B1F3F"/><rect x="138" y="44" width="16" height="22" rx="2" fill="#0B1F3F"/>
+          <svg x="30" y="110" width="80" height="54" viewBox="0 0 120 80"><use href="#deviceMini"/></svg>
+          <path d="M104 140 C150 140, 170 110, 160 66" fill="none" stroke="#cfc8bc" stroke-width="4" stroke-linecap="round"/>
+          <rect x="152" y="54" width="14" height="14" rx="3" fill="#E8613C"/>
+          <path d="M104 150 C170 160, 200 150, 206 124" fill="none" stroke="#cfc8bc" stroke-width="4" stroke-linecap="round"/>
+          <rect x="196" y="112" width="20" height="14" rx="3" fill="#0B1F3F"/>
+          <rect x="190" y="90" width="32" height="22" rx="5" fill="#fff" stroke="#e4dccd"/><circle cx="201" cy="101" r="2.4" fill="#0B1F3F"/><circle cx="211" cy="101" r="2.4" fill="#0B1F3F"/>
+          <text x="160" y="42" text-anchor="middle" font-size="12" fill="#B8441F" font-family="Noto Sans Thai" font-weight="700">ทีวี</text>
+          <text x="206" y="146" text-anchor="middle" font-size="12" fill="#0B1F3F" font-family="Noto Sans Thai" font-weight="700">ปลั๊กไฟ</text>
+        </svg>
+      </div>
+      <div class="bd"><div class="t"><i>2</i><b>เสียบ</b><small>1 นาที</small></div>
+        <p>หัว<b style="color:var(--ort)">สีส้ม</b>เสียบ HDMI ทีวี หัว<b style="color:var(--navy)">สีกรมท่า</b>เสียบปลั๊กไฟ สีตรงกับปลายทาง ไม่มีทางเสียบผิด</p></div>
+    </article>
+    <article class="a" style="--d:900">
+      <div class="pic">
+        <svg viewBox="0 0 240 180" aria-hidden="true">
+          <rect x="14" y="20" width="150" height="96" rx="6" fill="#0B1F3F"/>
+          <rect x="24" y="30" width="56" height="56" rx="4" fill="#fff"/>
+          <g fill="#0B1F3F"><rect x="29" y="35" width="14" height="14"/><rect x="61" y="35" width="14" height="14"/><rect x="29" y="67" width="14" height="14"/><rect x="48" y="40" width="6" height="6"/><rect x="50" y="56" width="8" height="8"/><rect x="62" y="62" width="6" height="12"/><rect x="47" y="72" width="8" height="6"/></g>
+          <text x="90" y="50" font-size="12" fill="#F7F3EC" font-family="Noto Sans Thai">สแกนด้วย</text>
+          <text x="90" y="68" font-size="13" fill="#E6D3AE" font-family="Prompt" font-weight="600">LINE</text>
+          <rect x="176" y="70" width="44" height="80" rx="8" fill="#fff" stroke="#0B1F3F" stroke-width="3"/><rect x="183" y="82" width="30" height="30" fill="#EFE8DC"/>
+          <path d="M190 96 l5 5 10-10" fill="none" stroke="#C2A06A" stroke-width="3" stroke-linecap="round"/>
+          <rect x="24" y="128" width="146" height="34" rx="17" fill="#fff" stroke="#e4dccd"/>
+          <text x="97" y="150" text-anchor="middle" font-size="13" fill="#0B1F3F" font-family="Noto Sans Thai">"สวัสดีค่ะ คุณยาย"</text>
+        </svg>
+      </div>
+      <div class="bd"><div class="t"><i>3</i><b>ทักทาย</b><small>3 นาที</small></div>
+        <p>เครื่องทักเป็นภาษาไทยและแสดง QR บนทีวี ลูกหลานสแกนด้วย LINE เพื่อเชื่อม Wi-Fi</p></div>
+    </article>
+  </div>
+  <div class="inb">
+    <div class="ib a" style="--d:1100">
+      <h4>ในกล่อง เรียงตามลำดับการติดตั้ง</h4>
+      <ul>
+        <li><em>1</em><span><b>CareSight Hub</b> พร้อมสาย HDMI ต่อติดมาแล้ว</span></li>
+        <li><em>2</em><span><b>อะแดปเตอร์ไฟ USB-C</b> หัวสีกรมท่า</span></li>
+        <li><em>3</em><span><b>แผ่นกันลื่น และสติกเกอร์ยินยอม</b> ตาม PDPA</span></li>
+        <li><em>QS</em><span><b>การ์ดเริ่มต้นใช้งาน</b> ภาพ 3 ขั้น ตัวอักษรใหญ่</span></li>
+      </ul>
+    </div>
+    <div class="ad a" style="--d:1250">
+      <svg viewBox="0 0 200 240" aria-hidden="true"><use href="#camArt"/></svg>
+      <div><h4>กล้องเสริม ขายแยก</h4><p>ห้องนอน · ห้องน้ำ ต่อกับฮับใน 3 ขั้น ฮับพูดว่า <b>"เพิ่มกล้องห้องนอนแล้วค่ะ"</b></p></div>
+    </div>
+  </div>
+  <p class="src">ดูแบบกล่อง แบบคลี่ และสเปกฉบับเต็ม: <a class="lnk" href="https://cnacha-mfu.github.io/caresight-box/" target="_blank" rel="noopener">cnacha-mfu.github.io/caresight-box</a></p>
+</section>
+
+<!-- 5 · Solution 1 -->
+<section class="s" data-n="7" data-steps="2">
+  <div class="hd">
+    <div class="kick a" style="--d:100">วิธีทำงาน · 1 ใน 2</div>
+    <h2 class="a m" style="--d:250">ภายในห้อง:<br><b>ตรวจจับ</b> → <b>วิเคราะห์</b> → <em>ตอบสนองทันที</em></h2>
+  </div>
+  <div class="hint"><i class="h0 in"></i><i data-h="1"></i><i data-h="2"></i></div>
+  <div class="flow">
+    <svg class="wire" viewBox="0 0 1728 440" aria-hidden="true">
+      <path class="draw" data-st="1" style="--len:470" d="M150 60 L620 60"/>
+      <path class="run" data-st="1" d="M150 60 L620 60"/>
+      <path class="draw" data-st="2" style="--len:470" d="M770 60 L1240 60"/>
+      <path class="run" data-st="2" d="M770 60 L1240 60"/>
+    </svg>
+    <div class="node in a" style="left:0;--d:400">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/><circle cx="9.5" cy="12" r="2.2"/></svg></div>
+      <div class="n">ขั้น 1</div>
+      <h3>กล้องอินฟราเรดบนทีวี</h3>
+      <p>บันทึกภาพได้ทั้งกลางวันและกลางคืน โดยไม่ต้องเปิดไฟหรือสวมอุปกรณ์</p>
+    </div>
+    <div class="node" data-st="1" style="left:620px">
+      <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M8 9l4 1 4-1M9 21l3-8 3 8"/></svg></div>
+      <div class="n">ขั้น 2</div>
+      <h3>Jetson แปลงภาพเป็นโครงร่าง</h3>
+      <p>AI ประมวลผลในเครื่อง วิเคราะห์ท่าทางจากจุดข้อต่อ จำแนกการล้ม การลุกจากเตียง และการออกกำลังกาย</p>
+    </div>
+    <div class="node" data-st="2" style="left:1240px">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <div class="n">ขั้น 3</div>
+      <h3>ทีวีโค้ช และสอบถามอาการทันที</h3>
+      <div class="say">"คุณยาย เป็นอะไรไหมคะ"</div>
+      <div class="shot"><img src="img/sw-coach.jpg" alt="หน้าจอโค้ชออกกำลังกายของ CareSight"></div>
+    </div>
+  </div>
+  <p class="src">ขั้นตอนตามเด็ค CareSight v5 หน้า 9</p>
+</section>
+
+<!-- 6 · Solution 2 -->
+<section class="s" data-n="8" data-steps="3">
+  <div class="hd">
+    <div class="kick a" style="--d:100">วิธีทำงาน · 2 ใน 2</div>
+    <h2 class="a m" style="--d:250">ภายนอกห้อง: <b>ส่งเฉพาะเหตุการณ์</b> ถึงผู้เกี่ยวข้อง</h2>
+  </div>
+  <div class="hint"><i class="h0 in"></i><i data-h="1"></i><i data-h="2"></i><i data-h="3"></i></div>
+  <div class="flow" style="height:400px">
+    <svg class="wire" viewBox="0 0 1728 400" aria-hidden="true">
+      <path class="draw" data-st="1" style="--len:470" d="M150 60 L620 60"/>
+      <path class="run" data-st="1" d="M150 60 L620 60"/>
+      <path class="draw" data-st="2" style="--len:470" d="M770 60 L1240 60"/>
+      <path class="run" data-st="2" d="M770 60 L1240 60"/>
+    </svg>
+    <div class="node in a" style="left:0;--d:400">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h10M10 6l6 6-6 6"/><path d="M19 5v14"/></svg></div>
+      <div class="n">ขั้น 4</div>
+      <h3>ส่งเหตุการณ์และคะแนนถึงศูนย์</h3>
+      <p>"ล้ม ห้อง 204 เวลา 02:14" หรือ "ทำท่าครบ 5 ท่า" ส่งถึงศูนย์ Wellness เพื่อติดตามดูแล ไม่มีภาพเฝ้าระวังส่งออกนอกห้อง</p>
+    </div>
+    <div class="node" data-st="1" style="left:620px">
+      <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+      <div class="n">ขั้น 5</div>
+      <h3>แจ้งเตือนทาง LINE และอีเมล ถึงญาติและเจ้าหน้าที่</h3>
+      <div class="phone"><small>CareSight · ตอนนี้</small><div class="bub"><b>ตรวจพบการล้ม</b>ห้อง 204 · 02:14 น.<br>ไม่มีเสียงตอบรับจากผู้สูงอายุ</div></div>
+    </div>
+    <div class="node" data-st="2" style="left:1240px">
+      <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 16v-4M12 16V8M17 16v-6"/></svg></div>
+      <div class="n">ขั้น 6</div>
+      <h3>แดชบอร์ดผู้ดูแล และวิดีโอคอล</h3>
+      <div class="dash">
+        <div class="row"><span class="dot" style="background:var(--or)"></span><b>ห้อง 204</b>แจ้งล้ม 02:14</div>
+        <div class="row"><span class="dot" style="background:var(--blue)"></span><b>ห้อง 107</b><span class="bar"><i style="width:82%"></i></span></div>
+        <div class="row"><span class="dot" style="background:var(--blue)"></span><b>ห้อง 112</b><span class="bar"><i style="width:64%"></i></span></div>
+      </div>
+      <p>ลูกหลานวิดีโอคอลหาผู้สูงอายุผ่านทีวีได้ทุกเมื่อ</p>
+    </div>
+  </div>
+  <div class="pdpa" data-st="3">
+    <h4>ออกแบบตาม PDPA</h4>
+    <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>วิดีโอเฝ้าระวังอยู่ในห้องเท่านั้น</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5 5l14 14"/></svg>มีฝาปิดกล้องเมื่อต้องการ</div>
+    <div><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>ขอความยินยอมก่อนติดตั้ง</div>
+  </div>
+  <p class="src">ขั้นตอนและหลัก PDPA ตามเด็ค CareSight v5 หน้า 9</p>
+</section>
+
+<!-- 7 · Impact innovation -->
+<section class="s" data-n="9">
+  <div class="hd">
+    <div class="kick a" style="--d:100">นวัตกรรม</div>
+    <h2 class="a m" style="--d:250">จาก <b>รับมือหลังล้ม</b> สู่ <em>ป้องกันก่อนล้ม</em></h2>
+    <p class="sub a" style="--d:400">แก้ 2 ปัญหาในคราวเดียว: ออกกำลังกายเพื่อควบคุม NCD และป้องกันการล้มเพื่อลดการเสียชีวิต</p>
+  </div>
+  <div class="cyc">
+    <svg viewBox="0 0 700 700" aria-hidden="true">
+      <circle class="rg" cx="350" cy="350" r="250"/>
+      <circle class="rgo" cx="350" cy="350" r="250" transform="rotate(-90 350 350)"/>
+      <circle class="orb" r="11"><animateMotion dur="6s" repeatCount="indefinite" path="M350 100 A250 250 0 1 1 349.9 100"/></circle>
+    </svg>
+    <div class="ctr a z" style="--d:500"><b>วงจรป้องกัน<br>การล้มซ้ำ</b><span>อุปกรณ์เดียว ทำงานต่อเนื่องทุกวัน</span></div>
+    <div class="st4 a" style="left:225px;top:40px;--d:700"><i>1</i><b>ประเมินความเสี่ยง</b></div>
+    <div class="st4 a" style="left:470px;top:300px;--d:900"><i>2</i><b>โค้ชฝึกกำลัง<br>และการทรงตัว</b></div>
+    <div class="st4 a" style="left:225px;top:560px;--d:1100"><i>3</i><b>วัดผล ทุกสัปดาห์</b></div>
+    <div class="st4 a" style="left:-20px;top:300px;--d:1300"><i>4</i><b>ลดการล้มซ้ำ</b></div>
+  </div>
+  <div class="imp">
+    <div class="it a r" style="--d:600"><div class="big" data-to="23" data-suf="%">23<small>%</small></div><div><h3>ออกกำลังกายลดอัตราการล้ม</h3><p>หลักฐานระดับสูงจาก Cochrane และลดได้ถึง 34% เมื่อฝึกหลายรูปแบบร่วมกัน</p></div></div>
+    <div class="it a r" style="--d:800"><div class="big" data-to="2" data-suf="งาน">2<small>งาน</small></div><div><h3>ในกล้องตัวเดียว</h3><p>เฝ้าระวังการล้มในเวลากลางคืน และเป็นโค้ชในเวลากลางวัน โดยไม่ต้องลงทุน 2 ระบบ</p></div></div>
+    <div class="it a r" style="--d:1000"><div class="big" data-to="5" data-suf="ท่า">5<small>ท่า</small></div><div><h3>โค้ชภาษาไทย วัดผลได้</h3><p>ย่ำเท้ายกเข่า · ย่อเข่า · ยกขาข้าง · ยกแขน · เอียงตัว พร้อมคะแนนรายท่า</p></div></div>
+  </div>
+  <p class="src">ที่มา: Sherrington C. et al., Cochrane CD012424 (2019) · เด็ค CareSight v5 หน้า 10 ถึง 11</p>
+</section>
+
+<!-- 8 · Positioning -->
+<section class="s" data-n="10">
+  <div class="hd">
+    <div class="kick a" style="--d:100">ตำแหน่งในตลาด</div>
+    <h2 class="a m" style="--d:250">ตำแหน่งที่ยังว่าง: <b>ตรวจจับการล้ม</b><br>และ<em>โค้ชป้องกันการล้ม</em></h2>
+  </div>
+  <div class="map2">
+    <div class="pl a" style="--d:300"><div class="ax x"></div><div class="ax y"></div></div>
+    <div class="ly"><span style="top:12%">มี <b>โค้ชออกกำลังกาย + วัดผล</b></span><span style="top:88%">ไม่มีโค้ช</span></div>
+    <div class="lx"><span>ไม่ตรวจจับการล้ม</span><span><b>ตรวจจับการล้ม + แจ้งเตือนอัตโนมัติ</b></span></div>
+    <div class="chip drop" style="left:300px;top:150px;--d:600"><img src="logos/comp/mahidol.svg" alt="ตรามหาวิทยาลัยมหิดล"><span><b>แอปลุก-นั่ง</b>ม.มหิดล · มีโค้ช ไม่เฝ้าระวัง</span></div>
+    <div class="chip drop" style="left:780px;top:250px;--d:750"><img src="logos/comp/mtec.svg" alt="โลโก้ MTEC"><span><b>Gunther-Janine</b>MTEC สวทช. · ยังเป็นรุ่นทดลอง</span></div>
+    <div class="chip drop dk" style="left:300px;top:540px;--d:900"><img src="logos/comp/dinsaw.png" alt="โลโก้ Dinsaw"><span>หุ่นยนต์ดูแล ไม่ตรวจจับการล้ม ไม่มีโค้ช</span></div>
+    <div class="chip drop" style="left:380px;top:420px;--d:1000"><img src="logos/comp/hss.svg" alt="ตรากรมสนับสนุนบริการสุขภาพ"><span><b>CareCamera</b>สบส. · แจ้งชีพจร ไม่ตรวจจับการล้ม</span></div>
+    <div class="chip drop" style="left:625px;top:420px;--d:1100"><img src="logos/comp/nec.svg" alt="โลโก้ NEC"></div>
+    <div class="chip drop" style="left:880px;top:420px;--d:1200"><img src="logos/comp/hikvision.svg" alt="โลโก้ Hikvision"></div>
+    <div class="chip drop" style="left:700px;top:520px;--d:1300"><img src="logos/comp/dahua.svg" alt="โลโก้ Dahua"></div>
+    <div class="chip drop" style="left:900px;top:520px;--d:1400"><img src="logos/comp/msu.svg" alt="ตรามหาวิทยาลัยมหาสารคาม"><span><b>งานวิจัย</b>ม.มหาสารคาม</span></div>
+    <div class="chip me drop" style="left:880px;top:110px;--d:1700"><img src="logos/caresight-cube.png" alt="CareSight"><span><b>CareSight</b>ตรวจจับการล้ม + โค้ช + LINE</span></div>
+  </div>
+  <div class="why">
+    <h4 class="a" style="--d:400">จุดแตกต่างจากคู่แข่ง</h4>
+    <div class="w a" style="--d:600"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><div><b>แจ้งเตือนทาง LINE</b><span>NEC และ CareCamera ยังไม่มี</span></div></div>
+    <div class="w a" style="--d:750"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><div><b>โค้ชออกกำลังกาย + วัดผล</b><span>ยังไม่มีรายใดในตารางเปรียบเทียบ</span></div></div>
+    <div class="w a" style="--d:900"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><div><b>ฝาปิดกล้อง ไม่ส่งภาพเฝ้าระวัง</b><span>ส่งออกเฉพาะเหตุการณ์และคะแนน</span></div></div>
+    <div class="w a" style="--d:1000"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><div><b>มีผู้ดูแลรับเรื่อง 24 ชม.</b><span>ญาติและเจ้าหน้าที่ศูนย์รับแจ้งเตือนทุกช่วงเวลา</span></div></div>
+    <div class="hon a" style="--d:1100">Hikvision และ Dinsaw <b>ขายจริงในไทยแล้ว</b> ส่วน MTEC ยังเป็นรุ่นทดลอง CareSight ยังไม่วางจำหน่าย จึงต้องการเริ่มต้นกับพันธมิตรด้านสุขภาพเชิงป้องกัน</div>
+  </div>
+  <p class="src">ตำแหน่งและความสามารถตามเด็ค CareSight v5 หน้า 13 ถึง 14 · โลโก้จากแหล่งทางการขององค์กร</p>
+</section>
+
+<!-- 9 · Take-off -->
+<section class="s full s9" data-n="11">
+  <div class="fbg"><img class="kb" src="img/wellness.jpg" alt="ผู้สูงอายุยืนทรงตัวยกเข่ากับเจ้าหน้าที่ในศูนย์สุขภาพที่สว่างและมองเห็นภูเขา"></div>
+  <div class="fsh"></div>
+  <svg class="path9" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="tr" d="M180 640 C 600 640, 900 360, 1380 300"/>
+    <circle class="pt" r="9"><animateMotion dur="3.4s" repeatCount="indefinite" path="M180 640 C 600 640, 900 360, 1380 300"/></circle>
+    <circle class="pr" cx="1380" cy="300" r="14"/>
+  </svg>
+  <div class="hd">
+    <div class="kick a" style="--d:200">TAKE-OFF</div>
+    <h2 class="a m" style="--d:400">จากห้องแล็บ ARIC <b>สู่ศูนย์ Wellness มฟล.</b></h2>
+    <p class="sub a" style="--d:700">ARIC สร้างนวัตกรรมต้นแบบได้แล้ว สิ่งที่ยังขาดคือพันธมิตรที่มีผู้ใช้งานจริง CareSight จึงขอเป็น<b style="color:#ffb48f;font-weight:500">พันธมิตรกับศูนย์ Wellness มฟล.</b> ภายใต้มหาวิทยาลัยเดียวกัน</p>
+  </div>
+  <div class="lbl9 a" style="left:130px;top:670px;--d:900">ARIC · ต้นแบบพร้อมทดสอบ</div>
+  <div class="lbl9 to a" style="left:1300px;top:230px;--d:1300">MFU Wellness · ใช้จริง</div>
+  <div class="tri9">
+    <div class="a" style="--d:1500"><b>ผู้ใช้จริง</b><span>ผู้สูงอายุและผู้ป่วย NCD ที่ศูนย์ดูแลอยู่</span></div>
+    <div class="a" style="--d:1650"><b>ผู้เชี่ยวชาญจริง</b><span>ทีมฟื้นฟูและวิทยาศาสตร์การกีฬาของศูนย์</span></div>
+    <div class="a" style="--d:1800"><b>ข้อมูลจริง</b><span>ผลก่อนและหลังการใช้งาน สำหรับต่อยอดงานวิจัยร่วม</span></div>
+  </div>
+</section>
+
+<!-- 10 · Alignment -->
+<section class="s" data-n="12">
+  <div class="hd">
+    <div class="kick a" style="--d:100">สอดคล้องกับศูนย์</div>
+    <h2 class="a m" style="--d:250">บริการของศูนย์ CareSight <b>ขยายถึงบ้าน</b></h2>
+  </div>
+  <div class="al">
+    <div class="hdr a" style="--d:300"><span>ทิศทางและบริการของศูนย์</span><span></span><span>CareSight เติมอะไร</span></div>
+    <div class="row">
+      <div class="lc a l" style="--d:400"><b>บริการป้องกันโรค</b><span><em>187,015 ครั้ง</em> ระหว่างปี 2561 ถึง 2568</span></div>
+      <div class="cn" style="--d:400"></div>
+      <div class="rc a r" style="--d:600"><b>ป้องกันต่อเนื่องที่บ้าน</b><span>ผู้รับบริการได้รับการโค้ชและเฝ้าระวังทุกวันหลังกลับบ้าน</span></div>
+    </div>
+    <div class="row">
+      <div class="lc a l" style="--d:700"><b>NCD-Free Community</b><span>ผู้ร่วม <em>300+ คน</em> ตามกรอบ 3E2R (10 เม.ย. 2569)</span></div>
+      <div class="cn" style="--d:700"></div>
+      <div class="rc a r" style="--d:900"><b>ผู้ป่วย NCD เสี่ยงล้ม</b><span>ฝึกออกกำลังกายที่บ้าน วัดผลทุกสัปดาห์ และส่งข้อมูลกลับศูนย์</span></div>
+    </div>
+    <div class="row">
+      <div class="lc a l" style="--d:1000"><b>ฟื้นฟูกายใจ · วิทยาศาสตร์การกีฬา</b><span>ยิม สระ โยคะ พิลาทิส ชะลอวัย</span></div>
+      <div class="cn" style="--d:1000"></div>
+      <div class="rc a r" style="--d:1200"><b>ข้อมูลท่าและคะแนนสะสมรายเดือน</b><span>ผู้เชี่ยวชาญเห็นพัฒนาการเดือนต่อเดือน แม้ผู้รับบริการไม่ได้มาที่ศูนย์</span></div>
+    </div>
+    <div class="row">
+      <div class="lc a l" style="--d:1300"><b>GMS Wellness Hub · เสาวิจัยนวัตกรรม</b><span>เป้าหมายศูนย์กลางสุขภาพของอนุภูมิภาค</span></div>
+      <div class="cn" style="--d:1300"></div>
+      <div class="rc a r" style="--d:1500"><b>นวัตกรรมของ มฟล.</b><span>พัฒนาโดย ARIC ทดสอบในศูนย์ของมหาวิทยาลัย</span></div>
+    </div>
+  </div>
+  <p class="src">ที่มา: เว็บไซต์และเพจศูนย์ Wellness มฟล. · ข่าว NCD-Free Community 10 เม.ย. 2569 · ข้อมูลบริการป้องกัน 2561 ถึง 2568</p>
+</section>
+
+<!-- 11 · Extend -->
+<section class="s" data-n="13">
+  <div class="hd">
+    <div class="kick a" style="--d:100">ศูนย์ต่อยอดได้</div>
+    <h2 class="a m" style="--d:250">นวัตกรรมเดียว <b>ต่อยอดได้ 4 แนวทาง</b></h2>
+  </div>
+  <div class="jig" id="jig">
+    <div class="core a z" style="--d:1400"><img src="logos/caresight-cube.png" alt="CareSight"></div>
+  </div>
+  <div class="ways">
+    <div class="wy a r" style="--d:500"><i style="background:var(--navy)">1</i><div><b>แพ็กเกจดูแลต่อที่บ้าน</b><span>ตรวจสุขภาพที่ศูนย์ แล้วติดตามผลและโค้ชต่อเนื่องที่บ้าน</span></div></div>
+    <div class="wy a r" style="--d:700"><i style="background:var(--blue)">2</i><div><b>ฟื้นฟูทางไกล</b><span>ผู้เชี่ยวชาญกำหนดท่าและติดตามคะแนนจากศูนย์</span></div></div>
+    <div class="wy a r" style="--d:900"><i style="background:var(--or)">3</i><div><b>วิจัยและตีพิมพ์ร่วม</b><span>ข้อมูลการทรงตัวและการล้มของผู้สูงอายุไทย ต่อยอดสู่ทุนวิจัย</span></div></div>
+    <div class="wy a r" style="--d:1100"><i style="background:#5b7bb0">4</i><div><b>Wellness Tourism เชียงราย</b><span>โปรแกรมพำนักระยะยาวสำหรับผู้สูงอายุ สอดรับ Chiang Rai Wellness City</span></div></div>
+    <div class="plus a" style="--d:1300">รวมถึงหลักสูตรอบรมผู้ดูแลผู้สูงอายุของศูนย์ สามารถใช้ CareSight เป็นสื่อการสอนได้ทันที</div>
+  </div>
+</section>
+
+<!-- 12 · Better faster cheaper -->
+<section class="s" data-n="14">
+  <div class="hd">
+    <div class="kick a" style="--d:100">ถ้าศูนย์ใช้ CareSight</div>
+    <h2 class="a m" style="--d:250"><b>ดีกว่า</b> · <b>เร็วกว่า</b> · <em>ถูกกว่า</em></h2>
+  </div>
+  <div class="bfc">
+    <div class="bf a" style="--d:400">
+      <div class="w">ดีกว่า<small>ป้องกันก่อนล้ม</small></div>
+      <div class="num" data-to="23" data-suf="%">23<small>%</small></div>
+      <h3>อัตราการล้มลดลง เมื่อผู้สูงอายุออกกำลังกายสม่ำเสมอ</h3>
+      <p>ผู้รับบริการที่กลับบ้านแล้วยังออกกำลังกายทุกวัน ด้วยโค้ชบนทีวีที่นับท่าและวัดผลทุกสัปดาห์ ศูนย์เห็นผลชัดเจน</p>
+      <div class="vs"><b>เดิม</b>แนะนำท่าให้ฝึกเองที่บ้าน โดยไม่สามารถติดตามผลได้</div>
+    </div>
+    <div class="bf c2 a" style="--d:600">
+      <div class="w">เร็วกว่า<small>ทราบทันทีเมื่อเกิดการล้ม</small></div>
+      <div class="num">ทันที</div>
+      <h3>LINE ถึงญาติและเจ้าหน้าที่ ตั้งแต่วินาทีที่ระบบตรวจพบ</h3>
+      <p>เรียกรถพยาบาลหรือติดต่อญาติได้ทันที ลดระยะเวลาที่ผู้ล้มต้องรอความช่วยเหลือ ซึ่งเป็นช่วงที่อันตรายที่สุด</p>
+      <div class="vs"><b>เดิม</b>ตรวจเยี่ยมทุก 1 ถึง 2 ชม. บางกรณี "1 สัปดาห์ กว่าจะมีคนพบ"</div>
+    </div>
+    <div class="bf c3 a" style="--d:800">
+      <div class="w">ถูกกว่า<small>ไม่ต้องจัดผู้เฝ้าระวังตลอด 24 ชม.</small></div>
+      <div class="num" data-to="25000" data-suf="บาท">25,000<small>บาท</small></div>
+      <h3>ต่อจุด ชำระครั้งเดียว + ค่าบำรุงรักษารายปี 3,000 บาท</h3>
+      <p>เฉลี่ยราว 250 บาทต่อเดือน เทียบกับค่ารักษาผู้บาดเจ็บจากการล้มที่ภาครัฐจ่ายราว 2,700 ล้านบาทต่อปี โดยครึ่งหนึ่งเป็นกรณีสะโพกหัก</p>
+      <div class="vs"><b>เดิม</b>จ้างผู้ดูแลประจำบ้านหรือเข้าพักในสถานดูแล ค่าใช้จ่ายสูง ผู้มีทุนทรัพย์จำกัดจึงขาดโอกาสได้รับการดูแล</div>
+    </div>
+  </div>
+  <p class="src">ที่มา: Cochrane CD012424 (2019) · สยามนิวส์ 26 ม.ค. 2569 · แนวหน้า 11 ก.ย. 2569 · ราคาจากแผนธุรกิจ CareSight</p>
+</section>
+
+<!-- 13 · Co-partnership -->
+<section class="s" data-n="15">
+  <div class="hd">
+    <div class="kick a" style="--d:100">Co-partnership</div>
+    <h2 class="a m" style="--d:250">มากกว่าการจำหน่าย <b>คือการเติบโตร่วมกัน</b></h2>
+  </div>
+  <div class="cp">
+    <div class="a" style="--d:400"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><b>ติดตั้ง อบรม และบำรุงรักษารายไตรมาส</b><span>ทีมงานตรวจสอบอุปกรณ์และปรับมุมกล้องทุก 3 เดือน</span></div>
+    <div class="a" style="--d:550"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg><b>ดูแลและอัปเดตโมเดล AI</b><span>เพิ่มความแม่นยำจากข้อมูลการใช้งานจริงในศูนย์</span></div>
+    <div class="a" style="--d:700"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><b>พัฒนานวัตกรรมร่วม</b><span>ศูนย์ Wellness และศูนย์วิจัย ARIC ออกแบบท่าและฟีเจอร์ใหม่ร่วมกัน</span></div>
+    <div class="a" style="--d:850"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/></svg><b>ยื่นสิทธิบัตรและวิจัยร่วม</b><span>ผลงานจากการใช้งานจริงเป็นกรรมสิทธิ์ร่วมของทั้งสองฝ่าย</span></div>
+  </div>
+  <div class="tl13 a" style="--d:1000">
+    <h4>แผน Pilot 3 ระยะ · 4 เดือน</h4>
+    <div class="line"><i></i></div>
+    <div class="ph3">
+      <div><small>เดือนที่ 1</small><b>ติดตั้ง 5 จุด</b><span>อบรมเจ้าหน้าที่ และขอความยินยอมผู้ใช้</span></div>
+      <div><small>เดือนที่ 2 ถึง 3</small><b>ใช้งานจริงและเก็บข้อมูล</b><span>วัดการล้มจำลอง การแจ้งเตือนผิดต่อคืน และผลลุก-นั่ง</span></div>
+      <div><small>เดือนที่ 4</small><b>สรุปผลร่วม</b><span>พิจารณาขยายบริการร่วมกัน</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 · Auntie case -->
+<section class="s s14" data-n="16">
+  <div class="im14 a" style="--d:0"><img class="kb" src="img/auntie-happy.jpg" alt="คุณป้าหัวเราะโบกมือขณะวิดีโอคอลกับลูกสาว"></div>
+  <div class="cap14 a" style="--d:1600"><small>เช้าวันถัดมา</small><b>"แม่ไม่เป็นไรแล้ว ลูกไม่ต้องห่วง"</b></div>
+  <div class="hd">
+    <div class="kick a" style="--d:200">หนึ่งวันของคุณป้า</div>
+    <h2 class="a m" style="--d:350">อยู่คนเดียว <b>แต่ไม่เคยอยู่ลำพัง</b></h2>
+  </div>
+  <div class="day">
+    <div class="ev a" style="--d:600"><time>08:00</time><div><b>ทีวีชวนออกกำลังกาย 5 ท่า</b><span>คุณป้าทำครบทุกท่า คะแนนส่งถึงลูกสาวที่ทำงานในกรุงเทพฯ</span></div></div>
+    <div class="ev a" style="--d:800"><time>ทุกเสาร์</time><div><b>ทดสอบลุก-นั่ง กราฟพัฒนาการดีขึ้น</b><span>เจ้าหน้าที่ศูนย์ปรับท่าให้เหมาะกับสภาพร่างกายของคุณป้า</span></div></div>
+    <div class="ev al2 a" style="--d:1000"><time>02:14</time><div><b>ลุกเข้าห้องน้ำและหกล้ม</b><span>ทีวีสอบถามอาการ แต่คุณป้าไม่สามารถตอบได้</span></div></div>
+    <div class="ev al2 a" style="--d:1200"><time>02:15</time><div><b>LINE ถึงลูกสาวและเจ้าหน้าที่</b><span>"คุณป้าหกล้ม" ศูนย์ส่งรถไปช่วยเหลือทันที ไม่ต้องรอจนถึงเช้า</span></div></div>
+  </div>
+</section>
+
+<!-- 15 · Thank you -->
+<section class="s s15" data-n="17">
+  <div class="bgi a z" style="--d:0"><img class="kb" src="img/team.jpg" alt="ผู้สูงอายุ แพทย์ นักกายภาพบำบัด และนักเทคโนโลยี ยืนเคียงกันในศูนย์สุขภาพ"></div>
+  <div class="brand a" style="--d:200"><img src="logos/caresight-cube.png" alt="CareSight"><div><b>ทีม CareSight</b><span>ARIC มหาวิทยาลัยแม่ฟ้าหลวง</span></div><img src="logos/mfu-logo-800px.png" alt="ตรามหาวิทยาลัยแม่ฟ้าหลวง" style="height:50px"></div>
+  <span class="role a" style="--d:500;left:572px;top:300px">นักพัฒนา AI</span>
+  <span class="role a" style="--d:600;left:930px;top:400px">แพทย์</span>
+  <span class="role a" style="--d:700;left:1236px;top:478px">ผู้สูงอายุ</span>
+  <span class="role a" style="--d:800;left:1410px;top:300px">นักกายภาพบำบัด</span>
+  <span class="role a" style="--d:900;left:1630px;top:430px">นักวิทยาศาสตร์ข้อมูล</span>
+  <div class="ty">
+    <h2 class="a m" style="--d:300">ขอบคุณ<em>ครับ</em></h2>
+    <p class="a" style="--d:500">ผู้สูงอายุ แพทย์ นักกายภาพบำบัด และนักเทคโนโลยี ร่วมกันสร้างการดูแลที่ป้องกันการล้มได้จริง</p>
+  </div>
+  <div class="nx">
+    <div class="a" style="--d:1000"><i>01</i><b>สาธิตอุปกรณ์จริงที่ศูนย์</b><span>ทดสอบการล้มจำลองและโค้ช 5 ท่า</span></div>
+    <div class="a" style="--d:1150"><i>02</i><b>คัดเลือกผู้ใช้ Pilot 5 จุด</b><span>จากผู้สูงอายุและผู้ป่วย NCD ของศูนย์</span></div>
+    <div class="a" style="--d:1300"><i>03</i><b>ลงนามบันทึกความเข้าใจ</b><span>กำหนดขอบเขตวิจัย ข้อมูล และสิทธิบัตรร่วม</span></div>
+  </div>
+</section>
+
+<!-- 16 · Q&A -->
+<section class="s s16" data-n="18">
+  <div class="bgi"></div><div class="veil"></div>
+  <div class="wm">Q&amp;A</div>
+  <div class="qa">
+    <div class="cube"><img src="logos/caresight-cube.png" alt="CareSight"></div>
+    <h2 class="a m" style="--d:400">ถาม <em>ตอบ</em></h2>
+    <p class="a" style="--d:600">ยินดีรับฟังทุกคำถาม เพื่อออกแบบ Pilot ให้ตรงกับความต้องการของศูนย์</p>
+    <div class="tags">
+      <span class="tag a" style="--d:800">ความแม่นยำของ AI</span>
+      <span class="tag a" style="--d:880">PDPA และความเป็นส่วนตัว</span>
+      <span class="tag a" style="--d:960">การติดตั้ง</span>
+      <span class="tag a" style="--d:1040">ราคาและการบำรุงรักษา</span>
+      <span class="tag a" style="--d:1120">งานวิจัยร่วม</span>
+    </div>
+    <div class="foot a" style="--d:1300">ทีม CareSight · ARIC มหาวิทยาลัยแม่ฟ้าหลวง</div>
+  </div>
+</section>
+
+</div>
+
+<nav id="ui" aria-label="ควบคุมสไลด์">
+  <button id="bPrev" aria-label="ก่อนหน้า"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <span class="ct" id="ct">01 / 18</span>
+  <button id="bNext" aria-label="ถัดไป"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <span class="sep"></span>
+  <button id="bFs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <a class="pdf" href="CareSight-MFU-Wellness.pdf" download aria-label="ดาวน์โหลด PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF</a>
+  <a class="pdf" href="CareSight-MFU-Wellness.pptx" download aria-label="ดาวน์โหลด PowerPoint"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PPTX</a>
+</nav>
+<aside id="notes" aria-live="polite"></aside>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
+// CareSight Hub 3D models (slide 5)
+{
+  const T = window.THREE, PI = Math.PI;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const rrect = (w, h, r) => {
+    const s = new T.Shape(), x = -w / 2, y = -h / 2;
+    s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.absarc(x + w - r, y + r, r, -PI / 2, 0);
+    s.lineTo(x + w, y + h - r); s.absarc(x + w - r, y + h - r, r, 0, PI / 2);
+    s.lineTo(x + r, y + h); s.absarc(x + r, y + h - r, r, PI / 2, PI);
+    s.lineTo(x, y + r); s.absarc(x + r, y + r, r, PI, 1.5 * PI);
+    return s;
+  };
+  // average normals of coincident vertices so extruded curves shade smoothly (creases > 60° kept)
+  const smooth = (geo) => {
+    const pos = geo.attributes.position, nor = geo.attributes.normal, n = pos.count;
+    const map = new Map(), key = (i) => `${Math.round(pos.getX(i) * 1e4)},${Math.round(pos.getY(i) * 1e4)},${Math.round(pos.getZ(i) * 1e4)}`;
+    for (let i = 0; i < n; i++) { const k = key(i); (map.get(k) || map.set(k, []).get(k)).push(i); }
+    const out = new Float32Array(n * 3), a = new T.Vector3(), b = new T.Vector3(), s = new T.Vector3();
+    for (const ids of map.values()) {
+      for (const i of ids) {
+        a.fromBufferAttribute(nor, i); s.set(0, 0, 0);
+        for (const j of ids) { b.fromBufferAttribute(nor, j); if (a.dot(b) > 0.5) s.add(b); }
+        s.normalize(); out[i * 3] = s.x; out[i * 3 + 1] = s.y; out[i * 3 + 2] = s.z;
+      }
+    }
+    geo.setAttribute('normal', new T.BufferAttribute(out, 3));
+    return geo;
+  };
+  const extrude = (shape, depth, bevel, seg = 4) => smooth(new T.ExtrudeGeometry(shape,
+    { depth, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: seg, curveSegments: 40 }));
+
+  // ---------- viewer for a slide: renders only while its slide is on screen ----------
+  const makeViewer = (host, cfg) => {
+    if (T.ColorManagement) T.ColorManagement.legacyMode = false;
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.outputEncoding = T.sRGBEncoding;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    host.appendChild(renderer.domElement);
+
+    const scene = new T.Scene();
+    const cam = new T.PerspectiveCamera(30, 16 / 9, 0.1, 100);
+    const target = new T.Vector3(...cfg.target);
+
+    const pm = new T.PMREMGenerator(renderer);
+    const es = new T.Scene();
+    es.add(new T.Mesh(new T.BoxGeometry(20, 12, 20), new T.MeshBasicMaterial({ color: 0x5a6274, side: T.BackSide })));
+    const panel = (w, h, c, pos, rot) => {
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide }));
+      m.position.set(...pos); m.rotation.set(...rot); es.add(m);
+    };
+    panel(10, 6, 0xffffff, [0, 5.8, 0], [PI / 2, 0, 0]);
+    panel(6, 4, 0xfff0dc, [-9.8, 2, 2], [0, PI / 2, 0]);
+    panel(5, 3, 0xffffff, [4, 2, 9.8], [0, PI, 0]);
+    panel(4, 3, 0xdfe8ff, [6, 2, -9.8], [0, 0, 0]);
+    scene.environment = pm.fromScene(es, 0.04).texture;
+
+    scene.add(new T.HemisphereLight(0xffffff, 0x334466, 0.35));
+    const keyL = new T.DirectionalLight(0xfff4e6, 1.1);
+    keyL.position.set(3, 6, 4); keyL.castShadow = true;
+    keyL.shadow.mapSize.set(1024, 1024);
+    Object.assign(keyL.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
+    keyL.shadow.radius = 6; keyL.shadow.bias = -0.0006; keyL.shadow.normalBias = 0.03;
+    scene.add(keyL);
+    const rimL = new T.DirectionalLight(0xc9d8ff, 0.6); rimL.position.set(-4, 3, -4); scene.add(rimL);
+    const ground = new T.Mesh(new T.PlaneGeometry(30, 30), new T.ShadowMaterial({ opacity: 0.45 }));
+    ground.rotation.x = -PI / 2; ground.receiveShadow = true; scene.add(ground);
+
+    const std = (o) => new T.MeshStandardMaterial(o);
+    const M = {
+      ivory: std({ color: 0xefe8dc, roughness: 0.62 }),
+      gold: std({ color: 0xd2b07a, metalness: 1, roughness: 0.3 }),
+      goldBrushed: std({ color: 0xc9a76b, metalness: 1, roughness: 0.42 }),
+      goldShell: std({ color: 0xd2b07a, metalness: 1, roughness: 0.3, side: T.DoubleSide }),
+      orange: new T.MeshPhysicalMaterial({ color: 0xe8613c, roughness: 0.35, clearcoat: 0.6 }),
+      black: std({ color: 0x05080f, roughness: 0.25 }),
+      glass: new T.MeshPhysicalMaterial({ color: 0x0a1224, roughness: 0.08, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.04 }),
+      navyGloss: new T.MeshPhysicalMaterial({ color: 0x10264b, roughness: 0.25, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08 }),
+      lensRing: std({ color: 0x1b2438, metalness: 0.6, roughness: 0.3 }),
+      lens: new T.MeshPhysicalMaterial({ color: 0x0d1830, roughness: 0.04, metalness: 0.3, clearcoat: 1 }),
+      ir: std({ color: 0x3a1414, emissive: 0x551010, roughness: 0.3 }),
+      cable: std({ color: 0xcfc8bc, roughness: 0.8 }),
+      navy: std({ color: 0x0b1f3f, roughness: 0.5 }),
+    };
+    const root = new T.Group(); scene.add(root);
+    const add = (geo, mat, x = 0, y = 0, z = 0, parent = root) => {
+      const m = new T.Mesh(geo, mat); m.position.set(x, y, z);
+      m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+    };
+
+    const api = cfg.build({ scene, root, add, M, std, renderer });
+    const anchors = api.anchors.map((a, i) => {
+      const el = document.createElement('span');
+      el.className = 'p3'; el.textContent = i + 1; el.setAttribute('aria-hidden', 'true');
+      host.appendChild(el);
+      return { ...a, el };
+    });
+
+    const home = cfg.home;
+    let th = home.th, ph = home.ph, rad = home.r, vth = 0, vph = 0;
+    let spin = !reduce, drag = null, w = 1, h = 1;
+    const place = () => {
+      cam.position.set(target.x + rad * Math.sin(ph) * Math.sin(th), target.y + rad * Math.cos(ph), target.z + rad * Math.sin(ph) * Math.cos(th));
+      cam.lookAt(target);
+    };
+    const clampPh = (v) => Math.min(1.5, Math.max(0.25, v));
+    host.addEventListener('pointerdown', (e) => {
+      drag = { x: e.clientX, y: e.clientY }; vth = vph = 0; spin = false; cfg.onSpin(false);
+      host.setPointerCapture(e.pointerId);
+    });
+    host.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      vth = -(e.clientX - drag.x) * 0.008; vph = -(e.clientY - drag.y) * 0.006;
+      th += vth; ph = clampPh(ph + vph);
+      drag = { x: e.clientX, y: e.clientY };
+    });
+    const up = () => { drag = null; };
+    host.addEventListener('pointerup', up); host.addEventListener('pointercancel', up);
+    host.addEventListener('wheel', (e) => {
+      e.preventDefault(); rad = Math.min(cfg.zoom[1], Math.max(cfg.zoom[0], rad * (1 + e.deltaY * 0.001)));
+    }, { passive: false });
+
+    const resize = () => {
+      w = host.clientWidth; h = host.clientHeight;
+      if (!w || !h) return;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    };
+    new ResizeObserver(resize).observe(host);
+    const slide = host.closest('.s');
+
+    const p = new T.Vector3(), n = new T.Vector3(), toCam = new T.Vector3();
+    const frame = (t) => {
+      requestAnimationFrame(frame);
+      if (!slide.classList.contains('on') || host.hidden) return;
+      if (spin) th += 0.004;
+      else if (!drag) { th += vth; ph = clampPh(ph + vph); vth *= 0.92; vph *= 0.92; }
+      if (api.update) api.update(t);
+      place();
+      root.updateMatrixWorld();
+      renderer.render(scene, cam);
+      anchors.forEach((a) => {
+        const obj = a.on || root;
+        p.set(...a.p()); obj.localToWorld(p);
+        n.set(...a.n).transformDirection(obj.matrixWorld);
+        toCam.copy(cam.position).sub(p);
+        const vis = toCam.dot(n) > 0;
+        p.project(cam);
+        a.el.style.transform = `translate(${(p.x + 1) / 2 * w}px, ${(1 - p.y) / 2 * h}px)`;
+        a.el.style.opacity = vis ? 1 : 0;
+      });
+    };
+    place(); resize();
+    host.classList.add('ready');
+    requestAnimationFrame(frame);
+    return {
+      ctl: api.ctl,
+      setSpin: (v) => { spin = v; },
+      getSpin: () => spin,
+      reset: () => { th = home.th; ph = home.ph; rad = home.r; vth = vph = 0; },
+    };
+  };
+
+  // ---------- CareSight Hub ----------
+  const buildHub = ({ scene, root, add, M, std, renderer }) => {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    const fx = cv.getContext('2d');
+    fx.fillStyle = '#6f675d'; fx.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 2600; i++) {
+      fx.fillStyle = ['#5d564d', '#857c70', '#686057', '#7a7166'][i % 4];
+      fx.fillRect((i * 37) % 128, (i * 61 + (i >> 7) * 3) % 128, 2, 1);
+    }
+    const tex = new T.CanvasTexture(cv);
+    tex.wrapS = tex.wrapT = T.RepeatWrapping; tex.repeat.set(7, 7);
+    tex.encoding = T.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    const fabric = std({ map: tex, roughness: 0.95 });
+
+    const W = 3.0, D = 1.4;
+    const slab = (y0, h, b, mat, inset = 0) => {
+      const k = b + inset;
+      const geo = extrude(rrect(W - 2 * k, D - 2 * k, D / 2 - k), Math.max(0.001, h - 2 * b), b, 8);
+      geo.rotateX(-PI / 2);
+      const m = add(geo, mat, 0, y0 + b, 0); m.receiveShadow = false; return m;
+    };
+    slab(0, 0.13, 0.03, M.goldBrushed, 0.14);
+    const glowM = new T.MeshBasicMaterial({ color: 0xffd7a0, toneMapped: false });
+    slab(0.1, 0.04, 0, glowM, 0.1);
+    slab(0.12, 0.9, 0.06, fabric);
+    slab(0.97, 0.45, 0.21, M.ivory);
+    const TOP = 1.42;
+
+    // glass clock display
+    const GY = 0.6, GZ = D / 2;
+    add(extrude(rrect(1.56, 0.46, 0.23), 0.02, 0.012), M.glass, 0, GY, GZ);
+    const dc = document.createElement('canvas'); dc.width = 1024; dc.height = 300;
+    const dx = dc.getContext('2d');
+    const dTex = new T.CanvasTexture(dc); dTex.encoding = T.sRGBEncoding; dTex.anisotropy = 8;
+    const screen = new T.Mesh(new T.PlaneGeometry(1.56, 0.457), new T.MeshBasicMaterial({ map: dTex, transparent: true, toneMapped: false }));
+    screen.position.set(0, GY, GZ + 0.034); root.add(screen);
+
+    // top: camera stem + head (centre back), help button (right), mute (left)
+    add(new T.CylinderGeometry(0.17, 0.19, 0.03, 48), M.gold, 0, TOP + 0.005, -0.12);
+    add(new T.CylinderGeometry(0.075, 0.09, 0.34, 32), M.goldBrushed, 0, TOP + 0.17, -0.12);
+    const HY = TOP + 0.34 + 0.22;
+    const head = new T.Group(); head.position.set(0, HY, -0.12); head.rotation.x = 0.1; root.add(head);
+    const hg = new T.CapsuleGeometry(0.24, 0.62, 12, 48); hg.rotateZ(PI / 2);
+    add(hg, M.navyGloss, 0, 0, 0, head);
+    [-0.31, 0.31].forEach((x) => { const r = new T.TorusGeometry(0.242, 0.011, 10, 64); r.rotateY(PI / 2); add(r, M.gold, x, 0, 0, head); });
+    const lr = new T.CylinderGeometry(0.12, 0.12, 0.03, 48); lr.rotateX(PI / 2);
+    add(lr, M.lensRing, -0.1, 0, 0.235, head);
+    const lens = add(new T.SphereGeometry(0.085, 40, 20), M.lens, -0.1, 0, 0.25, head); lens.scale.z = 0.4;
+    const irg = new T.CylinderGeometry(0.03, 0.03, 0.02, 20); irg.rotateX(PI / 2);
+    add(irg, M.ir, -0.36, 0, 0.215, head);
+    add(new T.SphereGeometry(0.02, 12, 8), std({ color: 0x3ddc84, emissive: 0x3ddc84, emissiveIntensity: 1 }), 0.12, 0.15, 0.18, head);
+    const shutter = new T.Group(); head.add(shutter);
+    const sg = new T.CylinderGeometry(0.29, 0.29, 0.3, 48, 1, true, -0.85, 1.7); sg.rotateZ(PI / 2);
+    add(sg, M.goldShell, 0, 0, 0, shutter);
+    add(new T.BoxGeometry(0.04, 0.12, 0.02), std({ color: 0xf3eee6, roughness: 0.5 }), 0, 0, 0.29, shutter);
+    const SH_OPEN = 0.17, SH_CLOSED = -0.1;
+    let shTarget = SH_OPEN; shutter.position.x = SH_OPEN;
+
+    const BX = 0.82, BZ = 0.06;
+    add(new T.LatheGeometry([[0.31, 0], [0.43, 0], [0.43, 0.045], [0.415, 0.065], [0.325, 0.065], [0.31, 0.045]].map(([x, y]) => new T.Vector2(x, y)), 96), M.gold, BX, TOP - 0.01, BZ);
+    add(new T.CylinderGeometry(0.28, 0.29, 0.06, 64), M.orange, BX, TOP + 0.02, BZ);
+    const dome = add(new T.SphereGeometry(0.28, 64, 24, 0, PI * 2, 0, PI / 2), M.orange, BX, TOP + 0.05, BZ); dome.scale.y = 0.14;
+    const bc = document.createElement('canvas'); bc.width = bc.height = 256;
+    const bx = bc.getContext('2d');
+    const bTex = new T.CanvasTexture(bc); bTex.encoding = T.sRGBEncoding;
+    const label = new T.Mesh(new T.PlaneGeometry(0.42, 0.42), new T.MeshBasicMaterial({ map: bTex, transparent: true, toneMapped: false }));
+    label.rotation.x = -PI / 2; label.position.set(BX, TOP + 0.092, BZ); root.add(label);
+    const hole = new T.CylinderGeometry(0.022, 0.022, 0.02, 16);
+    [[-0.5, 0.3], [-0.5, -0.3], [0.32, 0.36], [0.32, -0.34]].forEach(([x, z]) => add(hole, M.black, x, TOP - 0.004, z));
+    add(new T.CylinderGeometry(0.085, 0.09, 0.03, 40), std({ color: 0xd9d0c1, roughness: 0.6 }), -0.95, TOP - 0.005, 0.05);
+
+    // status glow on the table
+    const hc = document.createElement('canvas'); hc.width = hc.height = 256;
+    const hx = hc.getContext('2d');
+    const gr = hx.createRadialGradient(128, 128, 0, 128, 128, 128);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.45, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    hx.fillStyle = gr; hx.fillRect(0, 0, 256, 256);
+    const haloM = new T.MeshBasicMaterial({ map: new T.CanvasTexture(hc), color: 0xffd7a0, transparent: true, opacity: 0.4, depthWrite: false, toneMapped: false });
+    const halo = new T.Mesh(new T.PlaneGeometry(5, 2.9), haloM);
+    halo.rotation.x = -PI / 2; halo.position.y = 0.004; halo.renderOrder = -1; scene.add(halo);
+
+    const cable = (pts, plugMat, plugSize, end) => {
+      add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map((q) => new T.Vector3(...q))), 64, 0.04, 12, false), M.cable);
+      add(new T.BoxGeometry(...plugSize), plugMat, ...end);
+    };
+    cable([[0.7, 0.2, -0.66], [0.8, 0.1, -1.1], [1.3, 0.04, -1.6], [2.0, 0.04, -1.8]], M.orange, [0.34, 0.09, 0.2], [2.15, 0.05, -1.8]);
+    cable([[-0.7, 0.2, -0.66], [-0.8, 0.1, -1.2], [-1.4, 0.04, -1.7], [-2.0, 0.04, -1.9]], M.navy, [0.4, 0.2, 0.28], [-2.2, 0.1, -1.9]);
+
+    // display + state
+    const days = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+    const states = [{ n: 'ปกติ', c: 0xffd7a0, o: 0.4 }, { n: 'กำลังฟัง', c: 0xf2894f, o: 0.7 }, { n: 'แจ้งเตือน', c: 0xff3b30, o: -1 }];
+    let si = 0;
+    const line = (txt, size, weight, fam, color, y) => {
+      let f = `${weight} ${size}px ${fam}`; dx.font = f;
+      const wd = dx.measureText(txt).width, k = wd > 860 ? 860 / wd : 1;
+      dx.font = `${weight} ${Math.floor(size * k)}px ${fam}`; dx.fillStyle = color; dx.textAlign = 'center'; dx.fillText(txt, 512, y);
+    };
+    const thai = '"Noto Sans Thai", sans-serif';
+    const drawScreen = () => {
+      dx.clearRect(0, 0, 1024, 300);
+      const now = new Date(), closed = shTarget === SH_CLOSED;
+      if (si === 0) {
+        line(String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0'), 160, 600, '"Prompt", sans-serif', '#F7F3EC', 182);
+        line(closed ? 'ปิดกล้องอยู่' : 'วัน' + days[now.getDay()] + ' · ดูแลอยู่', 54, 500, thai, closed ? '#ffb08f' : '#E6D3AE', 262);
+      } else if (si === 1) {
+        line('กำลังฟังค่ะ', 120, 600, thai, '#F7F3EC', 172);
+        line('พูดได้เลยค่ะ', 54, 500, thai, '#ffb08f', 256);
+      } else {
+        line('แจ้งลูกหลานแล้ว', 110, 600, thai, '#F7F3EC', 166);
+        line('ความช่วยเหลือกำลังมา', 54, 500, thai, '#ff8a80', 252);
+      }
+      dTex.needsUpdate = true;
+    };
+    const drawButton = () => {
+      bx.clearRect(0, 0, 256, 256); bx.fillStyle = '#fff'; bx.textAlign = 'center';
+      bx.font = '600 50px "Noto Sans Thai", sans-serif'; bx.fillText('ช่วยด้วย', 128, 150);
+      bTex.needsUpdate = true;
+    };
+    drawScreen(); drawButton();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawScreen(); drawButton(); });
+    setInterval(drawScreen, 30000);
+
+    const setState = () => {
+      const s = states[si];
+      haloM.color.setHex(s.c); glowM.color.setHex(s.c);
+      haloM.opacity = s.o < 0 ? 0.7 : s.o;
+      drawScreen();
+    };
+    setState();
+    const ctl = {
+      shutter: () => { shTarget = shTarget === SH_OPEN ? SH_CLOSED : SH_OPEN; drawScreen(); return shTarget === SH_CLOSED; },
+      isClosed: () => shTarget === SH_CLOSED,
+      mode: () => { si = (si + 1) % states.length; setState(); return 'สถานะ: ' + states[si].n; },
+      modeLabel: () => 'สถานะ: ' + states[si].n,
+    };
+
+    return {
+      ctl,
+      anchors: [
+        { p: () => [-0.86, GY + 0.2, GZ + 0.03], n: [0, 0, 1] },
+        { on: head, p: () => [-0.34, -0.2, 0.16], n: [0, -0.3, 1] },
+        { p: () => [-0.9, 0.24, GZ], n: [0, 0, 1] },
+        { p: () => [-0.5, TOP + 0.01, 0.3], n: [0, 1, 0] },
+        { p: () => [1.75, 0.0, 0.7], n: [0, 1, 0] },
+        { p: () => [BX + 0.2, TOP + 0.1, BZ + 0.15], n: [0, 1, 0] },
+      ],
+      update: (t) => {
+        shutter.position.x += (shTarget - shutter.position.x) * (reduce ? 1 : 0.12);
+        if (states[si].o < 0 && !reduce) haloM.opacity = 0.35 + 0.5 * (0.5 + 0.5 * Math.sin(t / 160));
+      },
+    };
+  };
+
+  // ---------- add-on room camera ----------
+  const buildCam = ({ scene, root, add, M, std }) => {
+    const stand = new T.Group(); root.add(stand);
+    add(new T.LatheGeometry([[0, 0], [0.46, 0], [0.48, 0.03], [0.46, 0.07], [0, 0.07]].map(([x, y]) => new T.Vector2(x, y)), 96), M.goldBrushed, 0, 0, 0, stand);
+    add(new T.CylinderGeometry(0.045, 0.055, 0.36, 32), M.gold, 0, 0.25, 0, stand);
+    add(new T.SphereGeometry(0.095, 32, 20), M.gold, 0, 0.47, 0, stand);
+    add(new T.TubeGeometry(new T.CatmullRomCurve3([[0, 0.04, -0.4], [0, 0.03, -0.9], [0.4, 0.02, -1.4], [1.0, 0.02, -1.6]].map((q) => new T.Vector3(...q))), 48, 0.025, 10, false), M.cable, 0, 0, 0, stand);
+
+    const wall = new T.Group(); wall.visible = false; root.add(wall);
+    add(new T.BoxGeometry(3.2, 2.8, 0.06), std({ color: 0x1d3560, roughness: 0.9 }), 0, 1.2, -0.75, wall);
+    const plate = new T.CylinderGeometry(0.22, 0.22, 0.04, 48); plate.rotateX(PI / 2);
+    add(plate, M.goldBrushed, 0, 1.2, -0.7, wall);
+    const arm = new T.CylinderGeometry(0.04, 0.04, 0.2, 24); arm.rotateX(PI / 2);
+    add(arm, M.gold, 0, 1.2, -0.6, wall);
+
+    const body = new T.Group(); root.add(body);
+    const shell = add(new T.SphereGeometry(0.55, 72, 48), M.ivory, 0, 0, 0, body); shell.scale.set(1, 0.95, 0.68);
+    const face = new T.CylinderGeometry(0.4, 0.4, 0.03, 72); face.rotateX(PI / 2);
+    add(face, M.glass, 0, 0, 0.385, body);
+    add(new T.TorusGeometry(0.405, 0.028, 16, 96), M.gold, 0, 0, 0.385, body);
+    const lr = new T.CylinderGeometry(0.11, 0.11, 0.03, 48); lr.rotateX(PI / 2);
+    add(lr, M.lensRing, 0, 0.08, 0.405, body);
+    const lens = add(new T.SphereGeometry(0.075, 40, 20), M.lens, 0, 0.08, 0.415, body); lens.scale.z = 0.4;
+    const irg = new T.CylinderGeometry(0.025, 0.025, 0.02, 20); irg.rotateX(PI / 2);
+    add(irg, M.ir, -0.22, 0.08, 0.402, body); add(irg, M.ir, 0.22, 0.08, 0.402, body);
+    const holeG = new T.CylinderGeometry(0.014, 0.014, 0.01, 12); holeG.rotateX(PI / 2);
+    for (let i = -3; i <= 3; i++) add(holeG, std({ color: 0x3a4a6e, roughness: 0.5 }), i * 0.05, -0.17, 0.402, body);
+    add(new T.SphereGeometry(0.018, 12, 8), std({ color: 0x3ddc84, emissive: 0x3ddc84, emissiveIntensity: 1 }), 0, -0.25, 0.402, body);
+    const slider = add(extrude(rrect(0.24, 0.24, 0.08), 0.015, 0.008), M.gold, 0.25, 0.08, 0.418, body);
+    const SL_OPEN = 0.25, SL_CLOSED = 0;
+    let slTarget = SL_OPEN;
+
+    let wallMode = false;
+    const setMount = () => {
+      stand.visible = !wallMode; wall.visible = wallMode;
+      if (wallMode) { body.position.set(0, 1.2, -0.18); body.rotation.set(0.22, 0, 0); }
+      else { body.position.set(0, 0.98, 0); body.rotation.set(0, 0, 0); }
+    };
+    setMount();
+    const ctl = {
+      shutter: () => { slTarget = slTarget === SL_OPEN ? SL_CLOSED : SL_OPEN; return slTarget === SL_CLOSED; },
+      isClosed: () => slTarget === SL_CLOSED,
+      mode: () => { wallMode = !wallMode; setMount(); return wallMode ? 'ดูแบบตั้งโต๊ะ' : 'ดูแบบติดผนัง'; },
+      modeLabel: () => wallMode ? 'ดูแบบตั้งโต๊ะ' : 'ดูแบบติดผนัง',
+    };
+    return {
+      ctl,
+      anchors: [
+        { on: body, p: () => [-0.22, 0.2, 0.41], n: [0, 0, 1] },
+        { on: body, p: () => [slider.position.x + 0.1, -0.02, 0.43], n: [0, 0, 1] },
+        { on: body, p: () => [0.2, -0.17, 0.41], n: [0, 0, 1] },
+        { p: () => (wallMode ? [0.3, 1.2, -0.66] : [0.34, 0.07, 0.3]), n: [0, 0.6, 1] },
+      ],
+      update: () => { slider.position.x += (slTarget - slider.position.x) * (reduce ? 1 : 0.12); },
+    };
+  };
+
+  // ---------- one control bar for both devices ----------
+  const hubHost = document.getElementById('hub3d'), camHost = document.getElementById('cam3d');
+  const bHub = document.getElementById('v3Hub'), bCam = document.getElementById('v3Cam');
+  const bShut = document.getElementById('v3Shut'), bMode = document.getElementById('v3Mode'), bSpin = document.getElementById('v3Spin');
+  const lHub = document.getElementById('hubList'), lCam = document.getElementById('camList');
+  const V = {};
+  let curV = 'hub';
+  const onSpin = (v) => bSpin.setAttribute('aria-pressed', String(v));
+  const sync = () => {
+    const v = V[curV]; if (!v) return;
+    const closed = v.ctl.isClosed();
+    bShut.setAttribute('aria-pressed', String(closed)); bShut.textContent = closed ? 'เปิดกล้อง' : 'ปิดกล้อง';
+    bMode.textContent = v.ctl.modeLabel(); bMode.setAttribute('aria-pressed', 'false');
+    onSpin(v.getSpin());
+  };
+  const init = () => {
+    if (V.hub || V.failed || !T) return;
+    try {
+      V.hub = makeViewer(hubHost, { build: buildHub, target: [0, 0.85, 0], home: { th: 0.42, ph: 1.2, r: 7.1 }, zoom: [3.6, 11], onSpin });
+      V.cam = makeViewer(camHost, { build: buildCam, target: [0, 0.85, 0], home: { th: 0.5, ph: 1.25, r: 4.3 }, zoom: [2.4, 8], onSpin });
+    } catch (err) { console.error(err); V.failed = true; }
+    sync();
+  };
+  const show = (which) => {
+    curV = which;
+    const hub = which === 'hub';
+    hubHost.hidden = !hub; camHost.hidden = hub; lHub.hidden = !hub; lCam.hidden = hub;
+    bHub.setAttribute('aria-pressed', String(hub)); bCam.setAttribute('aria-pressed', String(!hub));
+    sync();
+  };
+  bHub.addEventListener('click', () => show('hub'));
+  bCam.addEventListener('click', () => show('cam'));
+  bShut.addEventListener('click', () => { const v = V[curV]; if (v) { v.ctl.shutter(); sync(); } });
+  bMode.addEventListener('click', () => { const v = V[curV]; if (v) { bMode.textContent = v.ctl.mode(); } });
+  bSpin.addEventListener('click', () => { const v = V[curV]; if (v) { v.setSpin(!v.getSpin()); onSpin(v.getSpin()); } });
+  window.__initHub3d = init;
+
+  // ---------- product box (slide 6): six faces from the print artwork ----------
+  const buildBox = ({ root, renderer }) => {
+    const W = 2.4, H = 1.8, D = 1.2, e = 0.001;
+    const loader = new T.TextureLoader();
+    const face = (name, w, h, pos, rot) => {
+      const tex = loader.load('img/box-' + name + '.jpg');
+      tex.encoding = T.sRGBEncoding; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, roughness: 0.5, metalness: 0.05 }));
+      m.position.set(...pos); m.rotation.set(...rot); m.castShadow = true; root.add(m);
+    };
+    face('front', W, H, [0, H / 2, D / 2 + e], [0, 0, 0]);
+    face('back', W, H, [0, H / 2, -D / 2 - e], [0, PI, 0]);
+    face('left', D, H, [-W / 2 - e, H / 2, 0], [0, -PI / 2, 0]);
+    face('right', D, H, [W / 2 + e, H / 2, 0], [0, PI / 2, 0]);
+    face('top', W, D, [0, H + e, 0], [-PI / 2, 0, 0]);
+    face('bottom', W, D, [0, -e + 0.002, 0], [PI / 2, 0, 0]);
+    // solid core so edges never show gaps
+    const core = new T.Mesh(new T.BoxGeometry(W - 0.004, H - 0.004, D - 0.004), new T.MeshStandardMaterial({ color: 0x0b1f3f, roughness: 0.6 }));
+    core.position.y = H / 2; core.castShadow = true; root.add(core);
+    return { anchors: [] };
+  };
+  const boxHost = document.getElementById('box3dv'), boxSpin = document.getElementById('bxSpin');
+  let BV = null;
+  window.__initBox3d = () => {
+    if (BV || !T || !boxHost) return;
+    try {
+      BV = makeViewer(boxHost, { build: buildBox, target: [0, 0.9, 0], home: { th: -0.6, ph: 1.22, r: 6.6 }, zoom: [4, 11],
+        onSpin: (v) => boxSpin.setAttribute('aria-pressed', String(v)) });
+      boxSpin.setAttribute('aria-pressed', String(BV.getSpin()));
+      boxSpin.addEventListener('click', () => { BV.setSpin(!BV.getSpin()); boxSpin.setAttribute('aria-pressed', String(BV.getSpin())); });
+    } catch (err) { console.error(err); }
+  };
+}
+</script>
+
+<script>
+(function(){
+const Q=new URLSearchParams(location.search);
+const SHOT=Q.get('shot')==='1';
+if(SHOT)document.body.classList.add('shot');
+
+// jigsaw 2x2 (หน้า 11)
+(function(){
+  const host=document.getElementById('jig');const s=320,m=96;
+  const E=[[0,1,1,0],[0,0,-1,-1],[-1,1,0,0],[1,0,0,-1]];
+  const C=['#0A2147','#3F5686','#F26337','#5b7bb0'];
+  const T=[['1','ดูแลต่อที่บ้าน'],['2','ฟื้นฟูทางไกล'],['3','วิจัยร่วม'],['4','Wellness<br>Tourism']];
+  function edge(x,y,ux,uy,t){const nx=uy,ny=-ux;const P=(a,b)=>[x+ux*a*s+nx*b*s*t,y+uy*a*s+ny*b*s*t].map(v=>v.toFixed(1)).join(' ');
+    if(!t)return ` L${P(1,0)}`;
+    return ` L${P(.36,0)} C${P(.42,.02)} ${P(.28,.25)} ${P(.5,.25)} C${P(.72,.25)} ${P(.58,.02)} ${P(.64,0)} L${P(1,0)}`}
+  E.forEach((e,i)=>{const x=m,y=m;
+    let d=`M${x} ${y}`+edge(x,y,1,0,e[0])+edge(x+s,y,0,1,e[1])+edge(x+s,y+s,-1,0,e[2])+edge(x,y+s,0,-1,e[3])+' Z';
+    const el=document.createElement('div');el.className='pc p'+(i+1);
+    el.style.cssText=`left:${(i%2)*s-m}px;top:${Math.floor(i/2)*s-m}px;width:${s+2*m}px;height:${s+2*m}px;background:${C[i]};clip-path:path('${d}');--d:${400+i*200}`;
+    el.innerHTML=`<b>${T[i][0]}</b><span>${T[i][1]}</span>`;host.appendChild(el)});
+})();
+
+const S=[...document.querySelectorAll('.s')];
+const N=S.length;
+let cur=-1;
+const ct=document.getElementById('ct'),prog=document.getElementById('prog'),notesEl=document.getElementById('notes');
+let NOTES=[];if(!SHOT)fetch('notes.json').then(r=>r.json()).then(j=>{NOTES=j;showNote()}).catch(()=>{});
+
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);document.documentElement.style.setProperty('--k',k)}
+addEventListener('resize',fit);fit();
+
+function fmt(v,dec){return v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})}
+function count(sec){sec.querySelectorAll('[data-to]').forEach(el=>{
+  const to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),suf=el.dataset.suf||'';
+  const small=suf?`<small>${suf}</small>`:'';
+  if(SHOT){el.innerHTML=fmt(to,dec)+small;return}
+  const t0=performance.now(),dur=1600,delay=600;
+  el.innerHTML=fmt(0,dec)+small;
+  function tick(t){const p=Math.min(1,Math.max(0,(t-t0-delay)/dur));const e=1-Math.pow(1-p,3);el.innerHTML=fmt(to*e,dec)+small;if(p<1)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);
+})}
+
+// step-by-step
+function maxStep(sec){return +(sec.dataset.steps||0)}
+function setStep(sec,k){sec._step=k;
+  sec.querySelectorAll('[data-st]').forEach(el=>el.classList.toggle('in',k>=+el.dataset.st));
+  sec.querySelectorAll('.hint [data-h]').forEach(el=>el.classList.toggle('in',k>=+el.dataset.h))}
+
+function enter(sec,fromBack){
+  if(sec.querySelector('#hub3d')&&window.__initHub3d)window.__initHub3d();
+  if(sec.querySelector('#box3dv')&&window.__initBox3d)window.__initBox3d();
+  if(sec.querySelector('[data-to]'))count(sec);
+  if(maxStep(sec))setStep(sec,(SHOT||fromBack)?maxStep(sec):0);
+}
+function leave(sec){}
+function showNote(){if(cur<0)return;const t=NOTES[cur];notesEl.innerHTML=t?`<b>โน้ตผู้พูด · ${String(cur+1).padStart(2,'0')}</b>${t}`:'<b>โน้ตผู้พูด</b>หน้านี้ไม่มีโน้ต'}
+function go(n,instant,fromBack){
+  n=Math.max(0,Math.min(N-1,n));if(n===cur)return;
+  if(cur>=0){S[cur].classList.remove('on');leave(S[cur])}
+  cur=n;const sec=S[n];
+  if(instant){sec.style.transition='none';sec.classList.add('on');sec.offsetWidth;sec.style.transition=''}else sec.classList.add('on');
+  enter(sec,fromBack);
+  ct.textContent=String(n+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
+  prog.style.width=((n+1)/N*100)+'%';
+  if(!SHOT)history.replaceState(null,'','#'+(n+1));
+  showNote();
+}
+function next(){const sec=S[cur];if(maxStep(sec)&&sec._step<maxStep(sec)){setStep(sec,sec._step+1);return}go(cur+1)}
+function prev(){const sec=S[cur];if(maxStep(sec)&&sec._step>0){setStep(sec,sec._step-1);return}go(cur-1,false,true)}
+document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()}
+document.getElementById('bFs').onclick=fs;
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1);
+  else if(e.key==='f'||e.key==='F')fs();
+  else if(e.key==='n'||e.key==='N')notesEl.classList.toggle('show');
+});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('.v3card,.boxc')?null:e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next:prev)();tx=null});
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button,.v3card,.boxc'))return;const x=e.clientX/innerWidth;if(x<.2)prev();else next()});
+
+const start=SHOT?(parseInt(Q.get('s')||'1',10)-1):(parseInt((location.hash||'#1').slice(1),10)-1||0);
+go(isNaN(start)?0:start,SHOT);
+if(SHOT){
+  const ready=()=>{const imgs=[...S[cur].querySelectorAll('img')];return imgs.every(i=>i.complete)&&document.fonts.status==='loaded'};
+  const iv=setInterval(()=>{if(ready()){clearInterval(iv);setTimeout(()=>window.__ready=true,600)}},150);
+  setTimeout(()=>window.__ready=true,15000);
+}
+})();
+</script>
+</body>
+</html>
